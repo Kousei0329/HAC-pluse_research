@@ -62,6 +62,10 @@ def main():
                          help="If >=0, save the rendered test-camera image at this index (plus "
                               "ground truth, on the first call site that needs it) alongside "
                               "--out_json, for qualitative before/after comparison figures.")
+    parser.add_argument("--save_all_images", action='store_true', default=False,
+                         help="Save every test-camera's rendered image (plus ground truth) "
+                              "instead of just --save_image_idx. Takes priority over "
+                              "--save_image_idx if both are set.")
     parser.add_argument("--save_image_dir", type=str, default=None)
     parser.add_argument("--save_all_images", action='store_true', default=False,
                          help="Save every test-camera render (plus GT) instead of just --save_image_idx, "
