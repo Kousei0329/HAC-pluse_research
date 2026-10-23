@@ -63,6 +63,10 @@ def main():
                               "ground truth, on the first call site that needs it) alongside "
                               "--out_json, for qualitative before/after comparison figures.")
     parser.add_argument("--save_image_dir", type=str, default=None)
+    parser.add_argument("--save_all_images", action='store_true', default=False,
+                         help="Save every test-camera render (plus GT) instead of just --save_image_idx, "
+                              "so the largest-difference view against another method's renders can be "
+                              "picked after the fact.")
     args = parser.parse_args()
 
     dataset = lp.extract(args)
@@ -161,7 +165,7 @@ def main():
             psnr_sum += psnr(image, gt_image).mean().item()
             ssim_sum += ssim(image, gt_image).mean().item()
             lpips_sum += lpips_fn(image, gt_image, normalize=False).detach().mean().item()
-            if idx == args.save_image_idx:
+            if args.save_all_images or idx == args.save_image_idx:
                 import torchvision
                 out_dir = args.save_image_dir or os.path.dirname(args.out_json)
                 os.makedirs(out_dir, exist_ok=True)

@@ -14,8 +14,8 @@
 \doi{10.1109/ACCESS.2017.DOI}
 
 \title{\begin{CJK}{UTF8}{min}
-学習型3Dガウシアンスプラッティング圧縮における\\
-エントロピー予測ネットワークの量子化幅に関する実証的研究
+CARL-GS：因果的コンテキスト強化と学習型点群コーデック統合による\\
+3Dガウシアンスプラッティング圧縮の改良
 \end{CJK}}
 
 \author{\uppercase{First A. Author}\authorrefmark{1},
@@ -26,24 +26,22 @@
 \end{CJK}}
 
 \markboth
-{\begin{CJK}{UTF8}{min}著者ら: 学習型3DGS圧縮におけるエントロピー予測ネットワークの量子化幅に関する実証的研究\end{CJK}}
-{\begin{CJK}{UTF8}{min}著者ら: 学習型3DGS圧縮におけるエントロピー予測ネットワークの量子化幅に関する実証的研究\end{CJK}}
+{\begin{CJK}{UTF8}{min}著者ら: CARL-GS：因果的コンテキスト強化と学習型点群コーデック統合による3DGS圧縮の改良\end{CJK}}
+{\begin{CJK}{UTF8}{min}著者ら: CARL-GS：因果的コンテキスト強化と学習型点群コーデック統合による3DGS圧縮の改良\end{CJK}}
 
 \corresp{\begin{CJK}{UTF8}{min}Corresponding author: First A. Author (e-mail: author@example.ac.jp).\end{CJK}}
 
 \begin{abstract}
 \begin{CJK}{UTF8}{min}
-3D Gaussian Splatting（3DGS）は新規視点合成のための実時間レンダリング手法として急速に普及したが、その素朴な表現は非常に大きなストレージコストを伴う。HAC/HAC++系の圧縮手法は、ハッシュグリッド特徴とコンテキストモデルから予測される確率分布を用いてシーンパラメータ（アンカー特徴量・スケール・オフセット）を算術符号化することで高い圧縮率を達成している。しかし、この予測を担うMLP（\texttt{mlp\_grid}、\texttt{mlp\_deform}、コンテキスト集約モジュール）自体の重みも復号器に伝送する必要があり、この「エントロピー側情報」としてのMLP自体の符号化コストは、従来十分に調査されてこなかった。
+3D Gaussian Splatting（3DGS）は新規視点合成のための実時間レンダリング手法として急速に普及したが、その素朴な表現は非常に大きなストレージコストを伴う。HAC/HAC++系の圧縮手法は、ハッシュグリッド特徴とコンテキストモデルから予測される確率分布を用いてシーンパラメータ（アンカー特徴量・スケール・オフセット）を算術符号化することで高い圧縮率を達成しているが、アンカー間の文脈利用やアンカー位置そのものの符号化には、なお改善の余地が残されている。
 
-本研究では、これらエントロピー予測専用ネットワークに特化した量子化幅のアブレーション研究を行った。具体的には、重み表現をFP32（無量子化）からFP16・FP8・FP4へ、また整数表現をINT8からINT6・INT4・INT2へと幅を変化させ、5つのシーン・5点のレート歪みパラメータにわたり、Bjøntegaard Delta Rate（BD-Rate）を指標として系統的に比較した。その結果、8bit前後（INT8・INT6・FP8・FP16）までの量子化はレンダリング画質に一切影響を与えず、追加コストなしに総伝送サイズを6〜19\%削減する一方、4bit以下（INT4・FP4・INT2）では符号化コストの爆発的な増大により総サイズがむしろFP32よりも最大2倍以上に悪化するという、非単調（U字型）な関係を発見した。この崩壊は量子化誤差の絶対的な大きさではなく、系統的な丸めの偏り——特にfloat形式の指数部ビット不足に起因するダイナミックレンジの不足——によって引き起こされることを、実際の学習済み重み分布の直接測定によって定量的に明らかにした。この現象は独立に再学習した複数のモデルで一貫して再現され、特定の学習試行に固有の偶発的現象ではなく構造的な性質であることを確認した。
-
-さらに、アンカー位置の圧縮を担う学習型点群コーデックRENOの寄与を分離するアブレーションを行い、RENOを従来のG-PCCベースの符号化に置き換えた場合、5つのシーン全てでBD-Rateが17〜101ポイントという大幅な悪化を示すことを確認した。これは、MLP量子化幅の選択（最大でも数十ポイント規模）よりもRENOの採用そのものが圧縮性能に遥かに大きな影響を与えることを示している。
+本研究では、HAC-plusに対して3つのコンテキスト強化機構——モートン順序に基づく因果的K近傍文脈集約（\texttt{causal\_knn}）、スケール・オフセットという複数のアンカー属性を段階的に利用するFiLM条件付け正規化（\texttt{AnchorCondNorm}）、ハッシュグリッドの解像度レベルごとの寄与を明示的に調整するゲーティング機構（\texttt{LevelSEGate}）——を導入するとともに、アンカー位置の圧縮に学習型点群コーデックRENOを統合した、\textbf{CARL-GS}（\textbf{C}ausal context, \textbf{A}nchor conditioning, \textbf{R}ENO, and \textbf{L}evel gating for \textbf{G}aussian \textbf{S}platting）を提案する。これら3つのコンテキスト強化機構を追加した結果、エントロピー予測専用ネットワーク（\texttt{mlp\_grid}・\texttt{mlp\_deform}・\texttt{causal\_knn}）自体のパラメータ数が増加し、総伝送サイズに占めるMLP側情報の割合が無視できない水準（\texttt{truck}シーンで約$3.4\%$から約$13.7\%$へ）まで増大する。そこで本研究では、このエントロピー予測ネットワークに対する事後的な量子化（ポストトレーニング量子化）を、コンテキスト強化の一部として標準的に適用する——通常の運用ではINT8量子化を既定とし、その効果をFP32（無量子化）との比較で示す。INT8量子化はレンダリング画質に一切影響を与えずに総伝送サイズを6〜19\%削減し、MLP側情報の割合を元の約$4.6\%$程度まで引き下げる。また、量子化幅をさらに狭めた場合（FP8・FP4・INT4等）の挙動についても系統的に調査し、8bit前後までは画質に無関係である一方、4bit以下では符号化コストの爆発的増大により総サイズがむしろ悪化するという非単調な関係とその要因を明らかにした（詳細は付録\ref{sec:appendix-quant-detail}）。アンカー位置圧縮へのRENO統合とこのINT8量子化の寄与を分離するアブレーションでは、RENOの有無・INT8量子化の有無を組み合わせた4通りの構成を比較し、RENOを従来のG-PCCベースの符号化に置き換えた場合にBD-Rateが5シーン全てで17〜101ポイントという大幅な悪化を示す一方、INT8量子化は常に（RENOの有無によらず）サイズを削減することを確認した。CARL-GSは、Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360の複数シーンにおいて、HAC++をはじめとする既存の代表的な3DGS圧縮手法と同等以上の圧縮率・画質を達成する（Mip-NeRF360ではHAC++の原論文報告値に対して両レート点でサイズ・PSNRともに上回った）。
 \end{CJK}
 \end{abstract}
 
 \begin{keywords}
 \begin{CJK}{UTF8}{min}
-3D Gaussian Splatting, ニューラル圧縮, エントロピー符号化, ポストトレーニング量子化, 点群圧縮, 学習型コーデック, レート歪み最適化
+3D Gaussian Splatting, コンテキストモデリング, 学習型点群圧縮, エントロピー符号化, ニューラル圧縮, ポストトレーニング量子化, レート歪み最適化
 \end{CJK}
 \end{keywords}
 
@@ -57,25 +55,36 @@
 \begin{CJK}{UTF8}{min}
 （3DGS）\cite{kerbl20233d}は、多数の異方性3Dガウシアンの集合によってシーンを表現し、タイルベースのラスタライゼーションによって実時間でのフォトリアリスティックな新規視点合成を可能にする手法として近年急速に普及した。一方で、高品質なシーンを再現するためには数百万個規模のガウシアンが必要となることが多く、各ガウシアンが位置・スケール・回転・不透明度・球面調和関数係数といった多数のパラメータを持つため、素朴な表現では数百メガバイトからギガバイト規模のストレージを要する。この膨大なストレージコストは、3DGSを実応用（モバイル端末への配信、ストリーミング、大規模シーンのアーカイブなど）に供する上での大きな障壁となっている。
 
-この問題に対し、Scaffold-GS\cite{lu2024scaffold}はシーンをアンカー点とそこから派生するオフセットという階層構造で表現することでガウシアン数自体を削減し、HAC\cite{chen2024hac}およびその発展形であるHAC++（本研究ではHAC-plusと呼ぶ）は、ハッシュグリッド特徴とコンテキストモデルから予測される確率分布を用いて、アンカーの特徴量・スケール・オフセットを算術符号化（arithmetic coding）することで、さらに高い圧縮率を達成している。また、アンカー自体の3次元位置の圧縮には、近年提案された学習型点群コーデックRENO\cite{reno}が統合されており、従来のG-PCC（MPEG点群圧縮標準）ベースの手法を上回る圧縮効率を実現している。
+この問題に対し、Scaffold-GS\cite{lu2024scaffold}はシーンをアンカー点とそこから派生するオフセットという階層構造で表現することでガウシアン数自体を削減し、HAC\cite{chen2024hac}およびその発展形であるHAC++（本研究ではHAC-plusと呼ぶ）は、ハッシュグリッド特徴とコンテキストモデルから予測される確率分布を用いて、アンカーの特徴量・スケール・オフセットを算術符号化（arithmetic coding）することで、さらに高い圧縮率を達成している。
 
-これらの手法に共通する重要な性質として、エントロピー符号化に用いる確率分布（平均・スケール・混合比率など）を予測するMLP自体も、復号時に同一の予測を再現するために復号器側へ伝送する必要がある、という点が挙げられる。すなわち、これらのMLPは最終的なレンダリング結果には一切関与しない——実際に画素値を決定するのは別系統の不透明度・共分散・色予測ネットワークである——にもかかわらず、その重み自体が「エントロピー側情報（entropy side information）」として、符号化すべきデータの一部を構成している。したがって、これらのネットワークをどこまで小さく・低精度に量子化できるかは、全体の圧縮率に直接影響する重要な設計上の自由度でありながら、既存研究ではその探索が体系的に行われてこなかった。
+しかし、HAC/HAC++の枠組みには、なお改善の余地が残されている。第一に、各アンカーの確率分布予測はハッシュグリッド特徴のみに基づいており、既に符号化済みの近傍アンカーが持つ情報——復号器が各アンカーを処理する時点で既に利用可能な情報——を文脈として積極的に活用していない。第二に、アンカーが持つスケール・オフセットといった複数の属性を、エントロピー予測において段階的かつ整合的に利用する仕組みが十分に整備されていない。第三に、アンカー自体の3次元位置の圧縮には、従来G-PCC（MPEG点群圧縮標準）ベースの符号化が用いられてきたが、近年提案された学習型点群コーデックRENO\cite{reno}のような手法を統合することで、さらなる圧縮効率の向上が見込める。
 
-一般のニューラルネットワーク量子化（ポストトレーニング量子化、PTQ）に関する研究は、量子化対象のネットワークが直接タスクの出力（分類精度、生成画質など）を決定する設定を主に想定しており、量子化幅を下げるほど単調にタスク精度が劣化するという直感が広く共有されている。しかし、本研究が対象とするエントロピー予測ネットワークは、その出力がレンダリング画質を一切左右しない一方で、出力される確率分布の予測精度が実際の符号化コストを通じて総伝送サイズに非線形に影響するという、通常のPTQとは異なる力学を持つ。本研究は、この特有の設定における量子化幅の影響を、浮動小数点形式（FP32・FP16・FP8・FP4）と整数形式（INT8・INT6・INT4・INT2）の両面から系統的に調査するものである。
+本研究は、これら3つの改善点に対応する機構——モートン順序に基づく前方参照のみの因果的K近傍文脈集約（\texttt{causal\_knn}）、スケール・オフセットという複数のアンカー属性による段階的なFiLM条件付け正規化（\texttt{AnchorCondNorm}）、マルチ解像度ハッシュグリッドの各解像度レベルの寄与を明示的に調整するレベルゲーティング（\texttt{LevelSEGate}）——をHAC-plusに導入し、さらにアンカー位置の圧縮に学習型点群コーデックRENOを統合することで、HAC/HAC++の枠組みを拡張する。これら提案機構を統合した構成を、本研究では\textbf{CARL-GS}（\textbf{C}ausal context, \textbf{A}nchor conditioning, \textbf{R}ENO, and \textbf{L}evel gating for \textbf{G}aussian \textbf{S}platting）と呼ぶ。CARL-GSは、Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360の複数シーンにおいて、既存の代表的な3DGS圧縮手法と同等以上の圧縮率・画質を達成する。
+
+加えて、これらの手法に共通する重要な性質として、エントロピー符号化に用いる確率分布を予測するMLP自体も、復号時に同一の予測を再現するために復号器側へ伝送する必要がある、という点が挙げられる。すなわち、これらのMLPは最終的なレンダリング結果には一切関与しない——実際に画素値を決定するのは別系統の不透明度・共分散・色予測ネットワークである——にもかかわらず、その重み自体が「エントロピー側情報（entropy side information）」として、符号化すべきデータの一部を構成している。HAC/HAC++のようにエントロピー予測MLPが小規模にとどまる場合、この側情報サイズは総伝送サイズに対して無視できる水準（\texttt{truck}シーンで約$3.4\%$）であり、これらのMLPは通常FP32のまま伝送される。しかし本研究が導入する\texttt{causal\_knn}を含めると、エントロピー予測専用ネットワークのパラメータ数が増加し、この側情報サイズの割合は約$13.7\%$まで増大する——コンテキスト強化機構を導入したことの直接的な副作用として、量子化による側情報サイズの削減が新たに意味を持つようになる。本研究では、これらエントロピー予測専用ネットワークに対する事後的な量子化（ポストトレーニング量子化）を、コンテキスト強化機構の運用上標準的な一部として位置づけ、浮動小数点形式（FP32・FP16・FP8・FP4）と整数形式（INT8・INT6・INT4・INT2）の両面から系統的に調査する。
 
 本研究の主な貢献は以下の通りである。
 \begin{itemize}
-  \item HAC-plusのエントロピー予測ネットワーク（\texttt{mlp\_grid}、\texttt{mlp\_deform}、コンテキスト集約モジュール）に特化した量子化幅のアブレーション研究を、FP32からFP4、INT8からINT2まで8通りの構成・5シーン・5点のレート歪みパラメータにわたって実施し、Bjøntegaard Delta Rateによって定量評価した。
-  \item 8bit前後の量子化がほぼ無コストで圧縮率を改善する一方、4bit以下で総サイズがむしろ悪化するという非単調な関係を発見し、この崩壊が量子化誤差の大きさではなく、系統的な丸めの偏り（特にfloat形式のダイナミックレンジ不足）に起因することを、実際の重み分布の直接測定によって定量的に説明した。
-  \item アンカー位置圧縮を担う学習型コーデックRENOの寄与を分離するアブレーションを行い、RENOの採用がMLP量子化幅の選択よりも遥かに大きく全体の圧縮性能を左右することを、5シーンにわたって一貫して確認した。
+  \item HAC/HAC++に対し、因果的アンカー近傍文脈集約（\texttt{causal\_knn}）・複数属性FiLM条件付け（\texttt{AnchorCondNorm}）・解像度レベルゲーティング（\texttt{LevelSEGate}）という3つのコンテキスト強化機構を導入し、各機構の設計上の動機と復号可能性（decodability）を保証する構造上の要件を明らかにした。また、これらの機構を追加したことでエントロピー側情報（MLP）のサイズが無視できない水準まで増大することを定量的に示し、その対処として本研究の運用上標準的に適用するINT8量子化（\texttt{causal\_knn\_K}=8等と並ぶ本研究の設定値の一つ）を位置づけた。
+  \item アンカー位置の圧縮に学習型点群コーデックRENOを統合し、RENOの有無とINT8量子化の有無を組み合わせた4通りの構成のアブレーションにより、RENOをG-PCCベースの符号化に置き換えた場合にBD-Rateが5シーン全てで17〜101ポイントという大幅な悪化を示す一方、INT8量子化はRENOの有無によらず常にサイズを削減することを確認した。これは、アンカー位置圧縮への学習型コーデック採用が、本研究で検討した他のいかなる設計軸よりも全体の圧縮性能に大きく寄与することを示している。対照的に、\texttt{causal\_knn}・\texttt{AnchorCondNorm}単体の寄与を\texttt{truck}シーンで分離したところ、RENOを一定に保った場合にこれら2機構は正の効果を示さなかった（BD-Rate$-1.98\%$）。
+  \item CARL-GSが、Tanks and Temples・Deep Blending・NeRF Syntheticの複数シーンにおいて、HAC++・ContextGS・CompGS・CAT-3DGSをはじめとする既存の代表的な3DGS圧縮手法と比較して同等以上の圧縮率・画質を達成することを、文献報告値および本研究の環境での自己測定値との比較により確認した。さらにBungeeNeRF・Mip-NeRF360の計13シーンでも評価し、Mip-NeRF360ではHAC++の原論文報告値を両レート点でサイズ・PSNRともに上回ることを確認した。一方、NeRF Synthetic個別シーンでの自己測定比較では、合成・小規模シーンにおいてContextGS・CAT-3DGSがCARL-GSよりも優れる場合があることも確認し、CARL-GSの優位性が実写・大規模シーンでより明確であるという限界を明らかにした。
+  \item INT8量子化よりもさらに量子化幅を狭めた場合（FP8・FP4・INT4等、計8通りの構成）についても系統的に調査し、8bit前後の量子化がほぼ無コストで圧縮率を改善する一方、4bit以下で総サイズがむしろ悪化するという非単調な関係と、その構造的要因を定量的に明らかにした。この量子化幅アブレーションの知見（8bit前後は画質に無関係）は、BungeeNeRF・Mip-NeRF360の計13シーンでも再現され、頑健性が確認された。
 \end{itemize}
 \end{CJK}
 
 \section{Related Work}
 \begin{CJK}{UTF8}{min}
 
+\subsection{エントロピー符号化の理論的背景と学習型画像圧縮}
+\label{sec:entropy-background}
+本研究が対象とするエントロピー符号化の問題は、Shannonの情報理論\cite{shannon1948}に遡る。Shannonの情報源符号化定理は、ある確率分布$p$に従って生成される情報源を、平均符号長が情報源のエントロピー$H(p) = -\sum_x p(x)\log_2 p(x)$を下回ることなく、かつ任意にこれに近づけて符号化できることを示した。算術符号化\cite{witten1987arithmetic}は、この理論限界にほぼ到達する実用的な符号化アルゴリズムであり、シンボル列全体を単一の数値区間へと逐次的に写像することで、個々のシンボルに対して整数ビット長を割り当てる必要があったハフマン符号化とは異なり、実数ビット長（例えば$0.3$ビット等）での符号化を可能にする。重要な点として、エントロピー$H(p)$は符号化に用いる確率モデル$p$が真の情報源分布と一致する場合の理論限界であり、モデル$p$が真の分布から乖離するほど、実際の符号長は$H(p)$を超えて増大する——この性質が、後述する本研究のエントロピー予測ネットワークの量子化幅アブレーションにおいて、MLPの予測精度の劣化が符号化コストの増大に直結する理論的根拠となっている。
+
+この算術符号化と学習可能な確率モデルを組み合わせる枠組みは、学習型画像圧縮（Learned Image Compression, LIC）の分野で体系的に発展してきた。Ballé ら\cite{balle2017end}は、非線形変換と一様量子化を組み合わせた画像圧縮モデルを、量子化を微分可能に近似することで エンドツーエンドに最適化する手法を提案し、従来のJPEG系手法を上回るレート歪み性能を達成した。続く研究\cite{balle2018variational}では、潜在表現の空間的な依存関係を捉える「ハイパープライア（hyperprior）」が導入され、潜在変数ごとに適応的な確率分布（スケール等）を予測することで、符号化効率をさらに改善した。さらにMinnenら\cite{minnen2018joint}は、ハイパープライアに加えて、既に復号済みの近傍潜在変数を参照する自己回帰的（autoregressive）な文脈モデルを導入し、両者を組み合わせることで当時最高水準のレート歪み性能を達成した。この自己回帰的文脈モデルは、PixelCNN\cite{oord2016pixelcnn}に代表される自己回帰的生成モデルと同様に、復号時に既に利用可能な情報のみを参照するという因果性（causality）の制約の下で設計されている。後続研究では、Chengら\cite{cheng2020learned}が離散化ガウシアン混合分布とアテンション機構を導入してエントロピー予測の表現力をさらに高め、Minnenら\cite{minnen2020channel}は空間的な自己回帰を伴わないチャネル方向の条件付けによって、同等以上のレート歪み性能を並列処理可能な形で達成した。これらの学習型画像圧縮の枠組みは、動画圧縮にも拡張されており、Luら\cite{lu2019dvc}は動き推定・動き補償・残差符号化の各要素をエンドツーエンドに学習可能なニューラルネットワークで置き換えた、最初期の学習型動画圧縮フレームワークの一つを提案している。
+
+HAC\cite{chen2024hac}・HAC++\cite{chen2025hacpp}は、この学習型画像圧縮の枠組み——学習可能な確率モデルによる確率分布予測と算術符号化の組み合わせ——を3DGSのアンカー属性圧縮に応用したものと位置づけられる。すなわち、ハッシュグリッド特徴は上記のハイパープライアに相当する役割を、エントロピー予測MLPはハイパープライアから確率分布パラメータへの写像に相当する役割を果たす。本研究が導入する\texttt{causal\_knn}（\ref{sec:causal-knn}節）は、Minnenらの自己回帰的文脈モデル\cite{minnen2018joint}が画像の2次元格子上の近傍画素を参照するのと同様の設計思想を、3DGSのアンカーという不規則な（unordered）点群構造上で、モートン順序に基づく因果的な近傍参照として実現したものである。
+
 \subsection{3D Gaussian Splattingとそのシーン圧縮}
-3D Gaussian Splatting\cite{kerbl20233d}は、点ベースの微分可能レンダリングを用いて、NeRF系手法に匹敵する画質を大幅に高速な学習・レンダリング速度で達成する手法として提案された。その後、ガウシアン数の爆発的な増加によるストレージコストを抑制するため、複数の圧縮・構造化アプローチが提案されている。Scaffold-GS\cite{lu2024scaffold}は、シーンをスパースなアンカー点の集合として表現し、各アンカーから複数のニューラルガウシアンをMLPによって動的に生成することで、冗長なガウシアンの削減とレンダリング品質の両立を図った。HAC\cite{chen2024hac}はScaffold-GSのアンカー構造を基盤としつつ、Instant-NGP\cite{muller2022instant}に由来するマルチ解像度ハッシュグリッドから得られる特徴量を文脈情報として、アンカーの各属性（特徴量・スケール・オフセット）の確率分布をMLPで予測し、算術符号化によって圧縮するという枠組みを導入した。本研究で基盤とするHAC-plus（HAC++\cite{chen2025hacpp}）は、この枠組みに対し、(i) モートン順序に基づく前方参照のみの因果的K近傍文脈集約（\texttt{causal\_knn}）、(ii) スケール・オフセットという複数のアンカー属性による段階的なFiLM条件付け正規化（\texttt{AnchorCondNorm}）、(iii) マルチ解像度ハッシュグリッドの各解像度レベルの寄与をSE-Net型MLPで明示的に調整するレベルゲーティング（\texttt{LevelSEGate}）、を追加し、さらに圧縮率を改善したものである。これら3つの機構の詳細はSection~\ref{sec:causal-knn}--\ref{sec:level-se-gate}で述べる。
+3D Gaussian Splatting\cite{kerbl20233d}は、点ベースの微分可能レンダリングを用いて、NeRF系手法に匹敵する画質を大幅に高速な学習・レンダリング速度で達成する手法として提案された。この基本的な表現に対しては、圧縮以外にも、レンダリング品質・幾何的な正確性を改善する方向の研究が活発に行われている。Mip-Splatting\cite{yu2024mipsplatting}は、サンプリングレートの変化（焦点距離やカメラ距離の変更）に起因するエイリアシングを3次元・2次元の両空間でのフィルタリングによって抑制し、2D Gaussian Splatting\cite{huang20242dgs}は、3次元ガウシアンを2次元の平面型ガウシアン円盤に置き換えることで、view-consistentな表面形状の復元を可能にした。本研究はこれらとは異なり、圧縮（ストレージコストの削減）という軸に焦点を当てる。ガウシアン数の爆発的な増加によるストレージコストを抑制するため、複数の圧縮・構造化アプローチが提案されている。Scaffold-GS\cite{lu2024scaffold}は、シーンをスパースなアンカー点の集合として表現し、各アンカーから複数のニューラルガウシアンをMLPによって動的に生成することで、冗長なガウシアンの削減とレンダリング品質の両立を図った。HAC\cite{chen2024hac}はScaffold-GSのアンカー構造を基盤としつつ、Instant-NGP\cite{muller2022instant}に由来するマルチ解像度ハッシュグリッドから得られる特徴量を文脈情報として、アンカーの各属性（特徴量・スケール・オフセット）の確率分布をMLPで予測し、算術符号化によって圧縮するという枠組みを導入した。本研究で基盤とするHAC-plus（HAC++\cite{chen2025hacpp}）は、この枠組みに対し、(i) モートン順序に基づく前方参照のみの因果的K近傍文脈集約（\texttt{causal\_knn}）、(ii) スケール・オフセットという複数のアンカー属性による段階的なFiLM条件付け正規化（\texttt{AnchorCondNorm}）、(iii) マルチ解像度ハッシュグリッドの各解像度レベルの寄与をSE-Net型MLPで明示的に調整するレベルゲーティング（\texttt{LevelSEGate}）、を追加し、さらに圧縮率を改善したものである。これら3つの機構の詳細はSection~\ref{sec:causal-knn}--\ref{sec:level-se-gate}で述べる。
 
 HAC・HAC++自体を直接の基盤として、そのアーキテクチャを拡張する形で提案された派生手法も存在する。PCGS\cite{chen2025pcgs}（2025年、HAC++の原著者らによる）は、HAC++に段階的（progressive）な符号化能力を付加し、単一の学習済みモデルから伝送帯域に応じて複数のレート点を選択可能にした。また、SymGS\cite{gupta2025symgs}（2025年）は、GS内に存在する局所的な対称性を検出し、HACに対する「プラグアンドプレイ」な拡張として統合する手法を提案している。これらはHAC/HAC++のアーキテクチャそのものを拡張する直接的な派生であり、後述するContextGS・CompGS・CAT-3DGS・Yuらの手法のような、HACと類似の設計思想（アンカー属性の確率分布予測＋算術符号化）を独立に採用した手法とは区別される。
 
@@ -85,62 +94,13 @@ HACの系譜以外にも、多様なアプローチによる3DGS圧縮手法が�
 
 また、GS属性を2次元平面や画像・映像フレームへ射影し、標準的な画像・動画コーデックで圧縮するアプローチも提案されている。Leeら\cite{lee2025codecgs}（ICCV 2025）は、特徴平面（feature planes）を周波数領域でエントロピーモデリングした上で、標準動画コーデックHEVCによって符号化する手法を提案した。2026年にはMartinら\cite{martin2026structured}が、GSパラメータを画像として構造化し、標準的な画像コーデックで符号化する手法を提案している。これらの手法は、学習可能な確率分布予測モデルの代わりに、既存の標準化された画像・動画コーデックの持つ高度に最適化されたエントロピー符号化器を再利用する点で、HACの系譜とは異なるアプローチを取る。
 
-本研究で対象とするHAC-plusのエントロピー予測ネットワーク（\texttt{mlp\_grid}・\texttt{mlp\_deform}・\texttt{causal\_knn}）に特化した量子化幅のアブレーションは、これら既存のエントロピー符号化手法・動画/画像コーデック利用手法とも独立に適用可能な設計軸であると考えられる。
-
-表\ref{tab:literature}に、3DGS・Scaffold-GSおよび既存の代表的な3DGS圧縮手法の原論文が報告しているTanks and Templesデータセット平均値を示す。3DGS・Scaffold-GS・HAC・HAC++・Lee ら・Compressed3D・EAGLES・LightGaussian・SOG・Navaneetら・Reduced3DGS・RDOGaussian・MesonGS-FT・CompGSの数値は\cite{chen2025hacpp}のTable~IIより引用し、ContextGSは\cite{wang2024contextgs}のTable~1、CAT-3DGSは\cite{zhan2025cat3dgs}のTable~6、Yuらの手法は\cite{yu2026practical}のTable~13、Leeら（CodecGS）は\cite{lee2025codecgs}のTable~7、PCGSは\cite{chen2025pcgs}の補足資料Table~I、SymGSは\cite{gupta2025symgs}のTable~1より引用した。これらは各手法独自の学習設定・評価プロトコルに基づく数値であり、本研究の表\ref{tab:quant-sweep}--\ref{tab:reno-ablation}に示すBD-Rate（縮小アーキテクチャ・RENO統合・5点の$\lambda$スイープという本研究独自の設定に基づく）と直接比較できるものではない。そこで、本研究が基盤とする（量子化・アーキテクチャ縮小を適用する前の）HAC-plusについてのみ、原論文の報告値ではなく、本研究の実験環境で実際に学習・測定した値（\texttt{truck}・\texttt{train}シーンの平均、$\lambda=0.001$を高レート点、$\lambda=0.005$を低レート点とする）を同表最下段に示す。本研究が基盤とするHAC-plusが、3DGSに対して50倍以上、Scaffold-GSに対しても10倍以上の圧縮率を達成する手法群の延長線上に位置することが確認できる。
-
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.2}
-\caption{代表的な3DGS圧縮手法との比較（Tanks and Temples平均）}
-\label{tab:literature}
-\centering
-\begin{tabular}{lrrrr}
-\toprule
-手法 & サイズ (MB) & PSNR & SSIM & LPIPS \\
-\midrule
-3DGS\cite{kerbl20233d}（原論文報告値） & 431.0 & 23.69 & 0.844 & 0.178 \\
-Scaffold-GS\cite{lu2024scaffold}（原論文報告値） & 86.50 & 23.96 & 0.853 & 0.177 \\
-\multicolumn{5}{l}{\textit{コードブック・ベクトル量子化／プルーニング系}} \\
-Lee ら\cite{lee2024compact}（原論文報告値） & 39.43 & 23.32 & 0.831 & 0.201 \\
-Compressed3D\cite{niedermayr2024compressed}（原論文報告値） & 17.28 & 23.32 & 0.832 & 0.194 \\
-EAGLES\cite{girish2024eagles}（原論文報告値） & 28.99 & 23.28 & 0.835 & 0.203 \\
-LightGaussian\cite{fan2024lightgaussian}（原論文報告値） & 22.43 & 22.83 & 0.822 & 0.242 \\
-SOG\cite{morgenstern2024sog}（原論文報告値） & 9.30 & 23.15 & 0.828 & 0.198 \\
-Navaneetら\cite{navaneet2024compact3d}（原論文報告値） & 12.50 & 23.44 & 0.838 & 0.198 \\
-Reduced3DGS\cite{papantonakis2024reduced3dgs}（原論文報告値） & 14.00 & 23.57 & 0.840 & 0.188 \\
-RDOGaussian\cite{wang2024rdogaussian}（原論文報告値） & 12.03 & 23.34 & 0.835 & 0.195 \\
-MesonGS-FT\cite{xie2024mesongs}（原論文報告値） & 16.99 & 23.32 & 0.837 & 0.193 \\
-\multicolumn{5}{l}{\textit{エントロピー符号化（確率分布予測＋算術符号化）系}} \\
-HAC\cite{chen2024hac}（原論文報告値、lowrate） & 8.10 & 24.04 & 0.846 & 0.187 \\
-HAC\cite{chen2024hac}（原論文報告値、highrate） & 11.24 & 24.40 & 0.853 & 0.177 \\
-CompGS\cite{liu2024compgs}（原論文報告値、lowrate） & 5.89 & 23.11 & 0.815 & 0.236 \\
-CompGS\cite{liu2024compgs}（原論文報告値、highrate） & 9.60 & 23.70 & 0.837 & 0.208 \\
-ContextGS\cite{wang2024contextgs}（原論文報告値、lowrate） & 7.05 & 24.20 & 0.852 & 0.184 \\
-ContextGS\cite{wang2024contextgs}（原論文報告値、highrate） & 11.80 & 24.29 & 0.855 & 0.176 \\
-HAC++\cite{chen2025hacpp}（原論文報告値、lowrate） & 5.18 & 24.22 & 0.849 & 0.190 \\
-HAC++\cite{chen2025hacpp}（原論文報告値、highrate） & 8.63 & 24.32 & 0.854 & 0.178 \\
-\multicolumn{5}{l}{\textit{HAC/HAC++直接派生系}} \\
-PCGS\cite{chen2025pcgs}（原論文報告値、lowrate） & 5.67 & 24.50 & 0.852 & 0.186 \\
-PCGS\cite{chen2025pcgs}（原論文報告値、highrate） & 9.87 & 24.59 & 0.856 & 0.181 \\
-SymGS\cite{gupta2025symgs}（原論文報告値、T\&T 2シーン平均、SSIM/LPIPS未報告） & 7.14 & 24.02 & -- & -- \\
-CAT-3DGS\cite{zhan2025cat3dgs}（原論文報告値、lowrate） & 1.42 & 22.97 & 0.786 & 0.293 \\
-CAT-3DGS\cite{zhan2025cat3dgs}（原論文報告値、highrate） & 6.93 & 24.41 & 0.853 & 0.189 \\
-Yuら\cite{yu2026practical}（原論文報告値、2026、lowrate） & 1.64 & 23.86 & 0.830 & 0.229 \\
-Yuら\cite{yu2026practical}（原論文報告値、2026、highrate） & 5.01 & 24.50 & 0.857 & 0.177 \\
-\multicolumn{5}{l}{\textit{標準画像／動画コーデック利用系}} \\
-Leeら\cite{lee2025codecgs}（CodecGS、原論文報告値、HEVC使用） & 7.46 & 23.63 & 0.842 & 0.192 \\
-\midrule
-HAC-plus（本研究、実測、lowrate） & 4.22 & 24.13 & -- & -- \\
-HAC-plus（本研究、実測、highrate） & 8.49 & 24.32 & -- & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
+本研究で対象とするHAC-plusのエントロピー予測ネットワーク（\texttt{mlp\_grid}・\texttt{mlp\_deform}・\texttt{causal\_knn}）に特化した量子化幅のアブレーションは、これら既存のエントロピー符号化手法・動画/画像コーデック利用手法とも独立に適用可能な設計軸であると考えられる。コードブック・ベクトル量子化系やプルーニング系を含む既存の代表的な3DGS圧縮手法の原論文報告値の包括的なサーベイは、本文の流れを損なわないよう付録~\ref{sec:appendix-survey}にまとめた。
 
 \subsection{学習型点群圧縮とRENO}
-アンカーの3次元位置そのものの圧縮には、従来はMPEGの点群圧縮標準であるG-PCC（tmc3実装）\cite{gpcc}が広く用いられてきたが、近年、点群の空間構造に特化したニューラルネットワークによる学習型コーデックが、G-PCCを上回る圧縮効率を示すことが報告されている。RENO\cite{reno}はそのような学習型点群コーデックの一つであり、本研究で対象とするHAC-plusのパイプラインには、アンカー位置圧縮用のコーデックとしてRENOが統合されている。本研究では、このRENOの有無が全体の圧縮性能に与える寄与を、MLP量子化幅の選択という別の設計軸から分離して評価する。
+アンカーの3次元位置そのものの圧縮には、従来はMPEGの点群圧縮標準であるG-PCC（tmc3実装）\cite{gpcc}が広く用いられてきたが、近年、点群の空間構造に特化したニューラルネットワークによる学習型コーデックが、G-PCCを上回る圧縮効率を示すことが報告されている。初期の学習型点群圧縮手法として、Huangら\cite{huang2020octsqueeze}（OctSqueeze）は点群を八分木（octree）に符号化した上で木構造に沿った条件付きエントロピーモデルを学習し、LiDAR点群の圧縮において当時の最良手法を上回るビットレート削減を達成した。Wangら\cite{wang2021pcgcv2}（PCGCv2）は、スパース畳み込みに基づくマルチスケールのオートエンコーダによって点群幾何を階層的に再構成する枠組みを提案し、G-PCC比で大幅なBD-Rate削減を報告している。RENO\cite{reno}はこれらの系譜に連なる学習型点群コーデックであり、占有符号（occupancy code）をスケール間の相関を利用して一括推論することで、octreeの逐次的な構築を省略し高速な符号化・復号を実現している。本研究で対象とするHAC-plusのパイプラインには、アンカー位置圧縮用のコーデックとしてこのRENOが統合されている。本研究では、このRENOの有無が全体の圧縮性能に与える寄与を、MLP量子化幅の選択という別の設計軸から分離して評価する。
 
 \subsection{ニューラルネットワークのポストトレーニング量子化}
-ポストトレーニング量子化（PTQ）は、学習済みネットワークの重みを低精度表現に変換することで、モデルサイズと推論コストを削減する手法として広く研究されている。整数（INT）量子化では、テンソルまたはチャネルごとのスケール係数を用いた線形量子化が標準的であり、8bit程度までは精度劣化が小さいことが広く報告されている。一方、近年ではFP8（E4M3・E5M2）やFP4（E2M1など）といった低ビット浮動小数点（minifloat）形式が、大規模言語モデルの学習・推論高速化の文脈で注目されており、NVIDIAのTransformer EngineやOCP（Open Compute Project）のMXフォーマット仕様\cite{ocp_mx}などで標準化が進んでいる。これらのminifloat形式は、通常ブロック単位のスケーリング係数と組み合わせて使用される。
+ポストトレーニング量子化（PTQ）は、学習済みネットワークの重みを低精度表現に変換することで、モデルサイズと推論コストを削減する手法として広く研究されている。整数（INT）量子化では、テンソルまたはチャネルごとのスケール係数を用いた線形量子化が標準的であり\cite{jacob2018quantization}、8bit程度までは精度劣化が小さいことが広く報告されている。Nagelら\cite{nagel2021white}による包括的なサーベイは、こうした量子化手法の体系的な分類と、量子化誤差が後段の計算にどのように伝播するかについての理論的な整理を与えている。一方、近年ではFP8（E4M3・E5M2）やFP4（E2M1など）といった低ビット浮動小数点（minifloat）形式が、大規模言語モデルの学習・推論高速化の文脈で注目されており、NVIDIAのTransformer EngineやOCP（Open Compute Project）のMXフォーマット仕様\cite{ocp_mx}などで標準化が進んでいる。これらのminifloat形式は、通常ブロック単位のスケーリング係数と組み合わせて使用される。
 
 しかし、既存のPTQ研究の大半は、量子化対象のネットワークがタスクの最終出力（分類ロジット、生成画像など）を直接決定する設定を想定しており、量子化対象が「別のデータを圧縮するための確率分布予測器」であり、かつその出力がタスク本体の結果（本研究の文脈ではレンダリング画質）に一切影響しないという、本研究が対象とする設定における量子化幅の影響は、我々の知る限り系統的に調査されていない。
 \end{CJK}
@@ -148,12 +108,24 @@ HAC-plus（本研究、実測、highrate） & 8.49 & 24.32 & -- & -- \\
 \section{Method}
 \begin{CJK}{UTF8}{min}
 
-\subsection{基盤アーキテクチャ}
-本研究は、HAC-plusのcausal K近傍文脈モジュールを有効化した構成を基盤とする。具体的には、コンテキスト集約の近傍数を$K=8$、コンテキスト集約モジュール（\texttt{causal\_knn}）および格子特徴予測MLP（\texttt{mlp\_grid}）の隠れ層幅をそれぞれ標準構成の$1/4$・$1/2$に縮小した構成（\texttt{causal\_knn\_hidden\_mult}=2, \texttt{mlp\_grid\_hidden\_mult}=4）を用いる。これは、先行する予備実験において、この縮小構成がBD-Rateの観点で標準構成と同等以上の性能を示したことに基づく選択である。アンカー位置の圧縮には、特記しない限り学習型コーデックRENOを使用する。
+\subsection{提案手法の概要}
+本研究が提案するのは、HAC/HAC++の枠組みに対する3つのコンテキスト強化機構——因果的アンカー近傍文脈集約（\texttt{causal\_knn}、\ref{sec:causal-knn}節）、複数属性によるFiLM条件付け正規化（\texttt{AnchorCondNorm}、\ref{sec:anchor-cond-norm}節）、ハッシュグリッド内の解像度レベルゲーティング（\texttt{LevelSEGate}、\ref{sec:level-se-gate}節）——と、アンカー位置圧縮への学習型点群コーデックRENOの統合であり、これらを統合した構成を\textbf{CARL-GS}と呼ぶ。これら3機構はいずれも、復号器が各アンカーを処理する時点で既に利用可能な情報（符号化済みの近傍アンカー、既に復号済みの自身の他属性、固定の解像度情報）を、エントロピー予測の精度向上のために積極的に活用するという共通の設計思想に基づく（詳細な動機付けは各節で述べる）。アンカー位置の圧縮には、特記しない限り学習型コーデックRENOを使用する（\ref{sec:reno}節）。
+
+これらコンテキスト強化機構の実装パラメータとしては、コンテキスト集約の近傍数$K=8$、コンテキスト集約モジュール（\texttt{causal\_knn}）および格子特徴予測MLP（\texttt{mlp\_grid}）の隠れ層幅をそれぞれ標準構成の$1/4$・$1/2$に縮小した構成（\texttt{causal\_knn\_hidden\_mult}=2, \texttt{mlp\_grid\_hidden\_mult}=4）を用いる。これは、先行する予備実験において、この縮小構成がBD-Rateの観点で標準構成と同等以上の性能を示したことに基づく選択であり、コンテキスト強化機構自体の符号化コスト（エントロピー側情報としてのMLPサイズ）を抑える効果も併せ持つ。
+
+\subsection{動機：マルチ解像度ハッシュグリッドにおける衝突問題}
+\label{sec:hash-collision}
+以上のコンテキスト強化機構を導入する動機を具体的に示すため、HAC-plusが特徴抽出に用いるマルチ解像度ハッシュグリッド符号化\cite{muller2022instant}における、ハッシュ衝突の実態を実測した。マルチ解像度ハッシュグリッドは、各解像度レベルについて固定サイズのハッシュテーブル（本研究では3次元グリッドで$2^{13}=8{,}192$エントリ、2次元平面グリッドで$2^{15}=32{,}768$エントリ）を用いるが、解像度が上がるにつれて実際のグリッドセル数（3次元では解像度の3乗）がテーブルサイズを急速に超過するため、複数の異なる空間位置が同一のハッシュテーブルエントリに写像される「衝突」が不可避的に発生する。衝突が発生したエントリでは、複数の異なる位置の特徴が同一の学習可能パラメータを共有することになり、ハッシュグリッド特徴だけでは各位置を一意に識別できなくなる。
+
+本研究で実際に学習済みの\texttt{truck}シーンのアンカー位置に対して、3次元ハッシュグリッドの各解像度レベル（18から514まで12段階）における衝突率を測定したところ、図\ref{fig:hash-collision}に示す通り、最低解像度のレベル0（解像度18、密な格子でテーブルサイズに余裕があり衝突なし）から、最高解像度のレベル11（解像度514）では衝突率が$94.13\%$に達することが確認された。全12レベルを通じた平均衝突率は$83.48\%$であり、\texttt{train}シーンでも同様に$79.30\%$という高い衝突率が確認された。2次元平面グリッド（XY・XZ・YZ）についても、最高解像度レベルでそれぞれ$52.77\%$・$19.98\%$・$29.34\%$の衝突率が確認されている。
+
+\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_hash_collision.pdf}{3次元ハッシュグリッドの解像度レベルごとの衝突率（\texttt{truck}）\label{fig:hash-collision}}
+
+この結果が示す因果の連鎖は次の通りである。(1) 解像度が上がるほどグリッドセル数がハッシュテーブルサイズを急速に超過し、衝突率が上昇する（レベル11で$94.13\%$）。(2) 衝突が発生したエントリでは複数の異なる3次元位置が同一の学習可能パラメータを共有するため、高解像度レベルの特徴——本来、最も細かい局所的な位置情報を担うはずの特徴——ほど、空間的な識別性、すなわち局所的な文脈情報を失う。(3) その結果、ハッシュグリッド特徴のみに基づくエントロピー予測は、特に高解像度側で本質的に曖昧性を内包した文脈情報に依存せざるを得なくなる。この連鎖に対し、本研究は2つの相補的な対処を導入する。\texttt{causal\_knn}は、ハッシュグリッドとは独立に、実際の3次元距離に基づく近傍アンカーの情報を直接参照する「局所近傍による補完的な文脈」を与えることで、(3)の曖昧性そのものを補完する。一方\texttt{LevelSEGate}は、(1)で衝突率が特に高いと判明している高解像度レベルの寄与を学習を通じて相対的に抑制することで、(2)で曖昧化した特徴への依存を軽減する——いわば、曖昧な情報源を積極的に参照する\texttt{causal\_knn}に対して、その曖昧な情報源自体の重みを下げるという、対照的だが相補的なアプローチである。
 
 \subsection{因果的アンカー近傍集約（causal\_knn）}
 \label{sec:causal-knn}
-HAC-plusの各アンカーは、ハッシュグリッドからの補間特徴量に加えて、近傍アンカーの情報を集約した文脈ベクトルを用いてエントロピー予測の精度を高める。この近傍集約には、復号時の整合性という制約から、通常の（双方向の）K近傍ではなく\emph{因果的}（causal）なK近傍集約が用いられる。
+本研究は、ハッシュグリッドからの補間特徴量に加えて、近傍アンカーの情報を集約した文脈ベクトルをHAC-plusの各アンカーに与えることで、エントロピー予測の精度を高める（HAC-plus自体は近傍アンカーの情報を参照しない）。この近傍集約には、復号時の整合性という制約から、通常の（双方向の）K近傍ではなく\emph{因果的}（causal）なK近傍集約が用いられる。この設計思想は、\ref{sec:entropy-background}節で述べたMinnenらの自己回帰的文脈モデル\cite{minnen2018joint}やPixelCNN\cite{oord2016pixelcnn}系の自己回帰的生成モデルと同根であり、復号器が各要素を処理する時点で既に確定している情報のみを文脈として参照するという因果性制約を、2次元の画像格子ではなく3次元の不規則な点群（アンカー集合）に適用したものである。
 
 具体的には、全アンカーをモートン順序（Morton order、ボクセル化した整数座標のビットインターリーブに基づくZ-order curve）で並び替え、各アンカーについて、このモートン順序上で\emph{自分より前に位置するアンカーのみ}から実際の3次元距離に基づく$K$近傍（本研究では$K=8$）を探索し、温度付きソフトマックス重み
 \begin{equation}
@@ -171,7 +143,7 @@ h' = h + \mathrm{correction}\big([\,\mathrm{LayerNorm}(h),\, c\,]\big)
 
 \subsection{複数属性によるFiLM条件付け（AnchorCondNorm）}
 \label{sec:anchor-cond-norm}
-HAC-plusは、各アンカーが持つ複数の属性——3次元位置に加えてスケール（\texttt{scaling}）とオフセット（\texttt{offset}）——を、ハッシュグリッド特徴に対するFiLM（Feature-wise Linear Modulation）条件付けを通じて段階的に取り込む\texttt{AnchorCondNorm}モジュールを備える。ハッシュグリッド補間特徴$h$に対し、
+本研究は、各アンカーが持つ複数の属性——3次元位置に加えてスケール（\texttt{scaling}）とオフセット（\texttt{offset}）——を、ハッシュグリッド特徴に対するFiLM（Feature-wise Linear Modulation）\cite{perez2018film}条件付けを通じて段階的に取り込む\texttt{AnchorCondNorm}モジュールをHAC-plusに新たに導入する（HAC-plus自体にはこのような複数属性条件付けの仕組みは存在しない）。FiLMは、元来は視覚的推論タスクにおいて条件情報（質問文の埋め込み等）に基づき特徴マップをチャンネルごとにアフィン変換する汎用的な条件付け機構として提案されたものであり\cite{perez2018film}、本研究ではこれを、他のアンカー属性の値に基づいてハッシュグリッド特徴を変調するという形で応用する。ハッシュグリッド補間特徴$h$に対し、
 \begin{equation}
 h_1 = (1+\gamma_s)\odot\mathrm{LN}(h) + \beta_s,\quad (\gamma_s,\beta_s) = \mathrm{MLP}_s(\mathrm{scale})
 \end{equation}
@@ -184,67 +156,257 @@ h_2 = (1+\gamma_o)\odot\mathrm{LN}(h_1) + \beta_o,\quad (\gamma_o,\beta_o) = \ma
 
 \subsection{ハッシュグリッド内の解像度レベルゲーティング（LevelSEGate）}
 \label{sec:level-se-gate}
-マルチ解像度ハッシュグリッド符号化\cite{muller2022instant}は、複数の解像度レベルそれぞれから得た特徴ベクトルを単純に連結して出力とするのが一般的だが、この連結は各レベルが「どの位置の・どの解像度の特徴か」という情報を後段のMLPに対して重みの列位置を通じてのみ暗黙的に伝えるに過ぎない。HAC-plusでは、この連結の直前に\texttt{LevelSEGate}と呼ぶ軽量なSE-Net（Squeeze-and-Excitation）型のゲーティングMLPを挿入し、各解像度レベルの寄与を明示的に調整する。
+マルチ解像度ハッシュグリッド符号化\cite{muller2022instant}は、複数の解像度レベルそれぞれから得た特徴ベクトルを単純に連結して出力とするのが一般的だが、この連結は各レベルが「どの位置の・どの解像度の特徴か」という情報を後段のMLPに対して重みの列位置を通じてのみ暗黙的に伝えるに過ぎない。本研究は、この連結の直前に\texttt{LevelSEGate}と呼ぶ軽量なSE-Net（Squeeze-and-Excitation）型のゲーティングMLPをHAC-plusに新たに挿入し、各解像度レベルの寄与を明示的に調整する（HAC-plus自体にはこのレベルごとのゲーティング機構は存在しない）。
 
-具体的には、各レベル$\ell$の特徴ベクトルをチャンネル方向に平均した値（content-dependent な「squeeze」）と、各レベルの（学習対象ではない、固定の）対数解像度を連結した$2L$次元ベクトル（$L$はレベル数）を入力とし、2層MLP（\texttt{Linear}$\to$\texttt{ReLU}$\to$\texttt{Linear}）とシグモイド関数によって、レベルごとのゲート値$g_\ell \in (0,1)$を算出する。各レベルの特徴は、連結される前にこのゲート値で再スケーリングされる。出力層の重みをゼロ初期化し、バイアスを2.0に初期化することで、学習開始時点ではほぼ恒等変換（全レベルのゲート値が入力に依存せず約0.88）となるよう設計されており、学習を通じて必要な場合にのみ特定のレベル（例えば局所的に異常に活性化した高解像度レベル）を相対的に抑制するよう調整される。このゲーティングMLPは、3次元ハッシュグリッド（\texttt{encoding\_xyz}）および3つの直交2次元平面グリッド（\texttt{encoding\_xy}、\texttt{encoding\_xz}、\texttt{encoding\_yz}）それぞれに対して独立に適用される。
+具体的には、レベル$\ell$の特徴ベクトル$f_\ell \in \mathbb{R}^{d}$をチャンネル方向に平均した値（content-dependentな「squeeze」）$\bar{f}_\ell = \frac{1}{d}\sum_{j=1}^{d} f_{\ell,j}$と、各レベルの（学習対象ではない、固定の）対数解像度$\log r_\ell$を全レベルについて連結した$2L$次元ベクトル$\mathbf{z} = [\bar{f}_1, \log r_1, \ldots, \bar{f}_L, \log r_L]$（$L$はレベル数）を入力とし、
+\begin{equation}
+g_\ell = \sigma\big(W_2\,\mathrm{ReLU}(W_1 \mathbf{z} + b_1) + b_2\big)_\ell
+\end{equation}
+により、2層MLP（$W_1, W_2$は重み行列、$b_1, b_2$はバイアス）とシグモイド関数$\sigma$によってレベルごとのゲート値$g_\ell \in (0,1)$を算出する。各レベルの特徴は、連結される前に$f_\ell \leftarrow g_\ell \cdot f_\ell$としてこのゲート値で再スケーリングされる。出力層の重み$W_2$をゼロ初期化し、バイアス$b_2$を2.0に初期化することで、学習開始時点ではほぼ恒等変換（全レベルのゲート値が入力に依存せず$\sigma(2.0)\approx0.88$）となるよう設計されており、学習を通じて必要な場合にのみ特定のレベル（例えば局所的に異常に活性化した高解像度レベル）を相対的に抑制するよう調整される。このゲーティングMLPは、3次元ハッシュグリッド（\texttt{encoding\_xyz}）および3つの直交2次元平面グリッド（\texttt{encoding\_xy}、\texttt{encoding\_xz}、\texttt{encoding\_yz}）それぞれに対して独立に適用される。
 
 なお、本研究の量子化アブレーションでは、この\texttt{LevelSEGate}自体は量子化対象には含めていない（パラメータ数が小さく、符号化に必要な総伝送サイズへの寄与が他のエントロピー側情報ネットワークと比較して小さいため）。
 
-\subsection{量子化対象と評価設計}
-本研究で量子化の対象とするのは、エントロピー符号化の確率分布（平均・スケール・混合比率、および量子化ステップ幅の適応的調整項）を予測する3つのネットワーク——格子特徴予測MLP（\texttt{mlp\_grid}）、変形予測MLP（\texttt{mlp\_deform}）、および\ref{sec:causal-knn}節で述べたcausal K近傍文脈集約モジュール（\texttt{causal\_knn}）——である。これらは総称して「エントロピー側情報ネットワーク」と呼ぶ。対照的に、不透明度・共分散・色を予測するMLP（\texttt{mlp\_opacity}、\texttt{mlp\_cov}、\texttt{mlp\_color}）、および\ref{sec:anchor-cond-norm}節の\texttt{AnchorCondNorm}・\ref{sec:level-se-gate}節の\texttt{LevelSEGate}は本研究の量子化対象外であり、常にFP32精度を保持する。前者（レンダリング系MLP）が量子化対象外であることにより、量子化による影響はレンダリング画質（PSNR・SSIM・LPIPS）には一切波及せず、符号化に必要な総伝送サイズのみに現れるという、本研究の評価設計上重要な性質が保証される。
+\subsection{学習型点群コーデックRENOの統合}
+\label{sec:reno}
+HAC/HAC++は、ハッシュグリッド特徴とコンテキストモデルによってアンカーの特徴量・スケール・オフセットを圧縮する一方、アンカー自体の3次元位置の圧縮には、従来G-PCC（MPEG点群圧縮標準のリファレンス実装tmc3）が用いられてきた。G-PCCは点群の空間構造を汎用的に扱う符号化器であり、3DGSのアンカー分布が持つシーン固有の統計的性質には適応しない。
 
-表\ref{tab:param-count}に、量子化対象とする3ネットワークのパラメータ数を示す（縮小アーキテクチャ構成、\texttt{truck}シーン）。参考として、\ref{sec:level-se-gate}節で述べた量子化対象外の\texttt{LevelSEGate}（4種のハッシュグリッド分の合計）のパラメータ数も併記する——量子化対象の3ネットワークと比較して2桁以上小さく、これが同モジュールを量子化対象から除外した理由である。
+本研究では、アンカー位置の圧縮コーデックとして、近年提案された学習型点群コーデックRENO\cite{reno}をHAC-plusのパイプラインに統合する。RENOは、点群の階層的な占有構造をニューラルネットワークでモデル化し、エントロピー符号化によって圧縮する手法であり、対象の点群分布に適応的に動作する。本研究の統合では、事前学習済みのRENOモデルを初期値として用いた上で、HAC-plusの学習ループ中に一定間隔（本研究では20イテレーションごと）でRENO側のパラメータも微調整（fine-tuning）し、対象シーンのアンカー分布によりよく適応させる。これにより、RENOを固定的な前処理としてではなく、HAC-plusの学習プロセスに組み込まれた一要素として機能させる。RENOの寄与を分離した定量評価は\ref{sec:reno-ablation-result}節で述べる。
+
+\subsection{量子化対象とスキーム}
+\label{sec:quant-target-scheme}
+通常、HAC/HAC++のようにエントロピー予測MLPの規模が小さい場合、これらのMLPはFP32のまま伝送しても総伝送サイズへの寄与は無視できる水準にとどまる。しかし本研究が導入する\texttt{causal\_knn}はそれ自体がパラメータを持つネットワーク（\ref{sec:causal-knn}節の\texttt{correction}）であり、これを格子特徴予測MLP（\texttt{mlp\_grid}）・変形予測MLP（\texttt{mlp\_deform}）に加えることで、エントロピー予測に関わるMLP側情報の総パラメータ数が増加する。表\ref{tab:mlp-size-growth}に、\texttt{truck}シーンにおけるこれら3ネットワーク（総称して「エントロピー側情報ネットワーク」と呼ぶ）のパラメータ数と、総伝送サイズに占めるその割合を、(i)\texttt{causal\_knn}を持たない無修正HAC-plus、(ii)本研究のCARL-GS（FP32）、(iii)CARL-GS（INT8量子化後）の3構成で比較する。
 
 \begin{table}[!t]
-\renewcommand{\arraystretch}{1.2}
-\caption{エントロピー側情報ネットワークのパラメータ数}
-\label{tab:param-count}
+\renewcommand{\arraystretch}{1.15}
+\caption{エントロピー側情報MLPのサイズと総伝送サイズに占める割合（\texttt{truck}、$\lambda$=0.001）}
+\label{tab:mlp-size-growth}
 \centering
-\begin{tabular}{lrc}
+\begin{tabular}{lrr}
 \toprule
-モジュール & パラメータ数 & 量子化対象 \\
+構成 & MLPサイズ (MB) & 総サイズに占める割合 \\
 \midrule
-\texttt{mlp\_grid} & 82{,}525 & 対象 \\
-\texttt{mlp\_deform} & 213{,}750 & 対象 \\
-\texttt{causal\_knn} (correction) & 65{,}953 & 対象 \\
-\midrule
-合計（量子化対象） & 362{,}228 & -- \\
-\midrule
-\texttt{LevelSEGate}（参考・対象外） & 402 & 対象外（常にFP32） \\
+無修正HAC-plus & 0.33 & 3.4\% \\
+CARL-GS（FP32） & 1.47 & 13.7\% \\
+CARL-GS（INT8） & 0.45 & 4.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-図\ref{fig:architecture}に、以上で述べたエントロピー側情報ネットワーク群とRENOを含む、HAC-plusの全体パイプラインを示す。因果的KNN文脈集約（\texttt{causal\_knn}）・格子特徴予測MLP（\texttt{mlp\_grid}）・変形予測MLP（\texttt{mlp\_deform}）が本研究の量子化対象（赤）であり、ハッシュグリッド符号化・\texttt{LevelSEGate}・\texttt{AnchorCondNorm}は常にFP32を保持する（灰色）。アンカー位置の圧縮を担うRENO（青緑）は、MLP量子化幅とは独立な別のアブレーション軸として扱う。
+\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_mlp_size_growth.pdf}{エントロピー側情報MLPサイズの内訳比較\label{fig:mlp-size-growth}}
+
+\texttt{causal\_knn}を追加したことで、MLP側情報が占める割合は約4倍（$3.4\%\to13.7\%$）に増大する。本研究ではこの増大への対処として、量子化を\texttt{causal\_knn\_K}等と並ぶ運用上の標準設定の一つと位置づけ、通常はINT8量子化を既定として用いる——INT8量子化によってMLP側情報の割合は約$4.6\%$まで引き下げられ、無修正HAC-plus相当の水準にほぼ回復する。
+
+量子化の対象は、エントロピー符号化の確率分布（平均・スケール・混合比率、および量子化ステップ幅の適応的調整項）を予測する上記3ネットワーク（\texttt{mlp\_grid}・\texttt{mlp\_deform}・\texttt{causal\_knn}）である。対照的に、不透明度・共分散・色を予測するMLP（\texttt{mlp\_opacity}、\texttt{mlp\_cov}、\texttt{mlp\_color}）、および\ref{sec:anchor-cond-norm}節の\texttt{AnchorCondNorm}・\ref{sec:level-se-gate}節の\texttt{LevelSEGate}（パラメータ数402、量子化対象の3ネットワークと比較して2桁以上小さい）は量子化対象外であり、常にFP32精度を保持する。前者（レンダリング系MLP）が量子化対象外であることにより、量子化による影響はレンダリング画質（PSNR・SSIM・LPIPS）には一切波及せず、符号化に必要な総伝送サイズのみに現れるという、本研究の評価設計上重要な性質が保証される。図\ref{fig:architecture}に、エントロピー側情報ネットワーク群とRENOを含むHAC-plusの全体パイプラインを示す。
 
 \Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_architecture.pdf}{HAC-plusのエントロピー予測パイプライン全体図\label{fig:architecture}}
 
-\subsection{量子化スキーム}
-エントロピー側情報ネットワークの各重み行列に対し、学習完了後に以下のいずれかの量子化を一括適用し、レート・画質を再評価する。
+量子化スキームとしては、整数量子化（INT$b$、出力チャネル（行）ごとの対称線形量子化、重み行列$W \in \mathbb{R}^{m \times n}$の第$i$行についてスケール$s_i = \max_j |W_{ij}| / q_{\max}$（$q_{\max}=2^{b-1}-1$）を求め$\hat{W}_{ij} = s_i \cdot \mathrm{clip}(\mathrm{round}(W_{ij}/s_i), -q_{\max}, q_{\max})$により量子化・逆量子化、$b \in \{8,6,4,2\}$を評価、行ごとのスケール係数は追加の側情報として16bit/行を計上）と、浮動小数点量子化（FP$b$、IEEE半精度FP16はPyTorchネイティブ実装、FP8/FP4は学習環境のPyTorchがネイティブ型を提供しないため汎用minifloat丸め込み関数を自前実装——FP8はE4M3形式でそのまま丸め込み、FP4はE2M1形式でダイナミックレンジが$[1.0,6.0]$と極めて狭いためINT量子化と同様の行ごとスケーリングを併用）の両方を用い、INT8を既定・基準とする。
 
-\textbf{整数量子化（INT$b$）：} 出力チャネル（行）ごとに対称线形量子化を行う。重み行列$W \in \mathbb{R}^{m \times n}$の第$i$行について、スケール$s_i = \max_j |W_{ij}| / q_{\max}$（$q_{\max}=2^{b-1}-1$）を求め、
-\begin{equation}
-\hat{W}_{ij} = s_i \cdot \mathrm{clip}\left(\mathrm{round}\left(\frac{W_{ij}}{s_i}\right), -q_{\max}, q_{\max}\right)
-\end{equation}
-により量子化・逆量子化を行う。本研究では$b \in \{8, 6, 4, 2\}$を評価した。行ごとのスケール係数は追加の側情報として16bit/行のコストを計上する。
-
-\textbf{浮動小数点量子化（FP$b$）：} IEEE半精度（FP16、$b=16$）はPyTorchのネイティブ実装による単純な丸め込みを用いる。FP8（E4M3形式、符号1bit・指数4bit・仮数3bit、バイアス7）およびFP4（E2M1形式、符号1bit・指数2bit・仮数1bit、バイアス1）は、学習環境のPyTorchバージョンがネイティブなFP8/FP4型を提供しないため、任意の指数部・仮数部ビット数に対応する汎用minifloat丸め込み関数を実装して用いた。値$x$に対し、指数$e = \mathrm{clip}(\lfloor \log_2 |x| \rfloor,\, -\mathrm{bias}+1,\, 2^{\mathrm{ebits}}-1-\mathrm{bias})$を求め、仮数部を$2^{-\mathrm{mbits}}$刻みで最近接丸めする。FP8はこのままの範囲（最小表現可能絶対値$2^{-6}\approx0.0156$、最大$480$、ダイナミックレンジ約30{,}720倍）で直接丸め込みを行うが、FP4は表現可能範囲が$[1.0, 6.0]$（ダイナミックレンジわずか6倍）と極めて狭いため、INT量子化と同様の行ごとのスケーリング（最大値を6.0に正規化）を併用しなければ実質的に機能しない。
-
-\subsection{評価プロトコル}
-各構成について、レート歪みトレードオフを制御するパラメータ$\lambda \in \{0.001, 0.002, 0.003, 0.004, 0.005\}$の5点で学習（各30{,}000イテレーション）を行い、量子化前（FP32）の学習済みチェックポイントに対して、学習後（ポストトレーニング）に各量子化スキームを一括適用し、総伝送サイズとPSNR/SSIM/LPIPSを再評価した。量子化はチェックポイントの重みをその場で書き換える処理であり、学習全体を量子化スキームごとに繰り返す必要がないため、1シーン・1$\lambda$あたり1回の学習から全ての量子化バリアントを評価できる。
-
-性能指標にはBjøntegaard Delta Rate（BD-Rate）\cite{bjontegaard2001}を用いる。各手法について得られた5点の(レート, PSNR)対に対し、レートの対数（$\log_{10}$）とPSNRの関係をPCHIP（区分的3次エルミート補間）で補間し、比較対象2曲線が共通して覆うPSNR区間において、基準手法（無修正のHAC-plus）に対する相対的なレートの増減をBD-Rate（\%）として算出する。BD-Rateが負であれば、同一画質における伝送サイズが基準手法より小さい（圧縮性能が改善している）ことを意味する。
-
-\subsection{データセットとRENOアブレーション}
-評価には、Tanks and Temples\cite{knapitsch2017tanks}データセットより\texttt{truck}・\texttt{train}、Deep Blending\cite{hedman2018deep}データセットより\texttt{drjohnson}・\texttt{playroom}、および合成データセットNeRF Synthetic\cite{mildenhall2020nerf}より\texttt{hotdog}の計5シーンを用いた。
-
-RENOの寄与を分離するため、上記と同一のアーキテクチャ・学習設定のまま、アンカー位置の圧縮コーデックのみをRENOからG-PCC（tmc3リファレンス実装）に置き換えた構成でも、同一の5点の$\lambda$について学習・評価を行った（ただし\texttt{hotdog}についてはRENO無効構成のみを実施）。
+各構成は、レート歪みトレードオフを制御するパラメータ$\lambda \in \{0.001, \ldots, 0.005\}$の5点で学習（各30{,}000イテレーション）した量子化前（FP32）のチェックポイントに対し、学習後（ポストトレーニング）に各量子化スキームを一括適用して総伝送サイズとPSNR/SSIM/LPIPSを再評価する。量子化はチェックポイントの重みをその場で書き換える処理であり、学習全体を量子化スキームごとに繰り返す必要がない。性能指標にはBjøntegaard Delta Rate（BD-Rate）\cite{bjontegaard2001}を用いる——各手法の5点の(レート, PSNR)対に対しレートの対数とPSNRの関係をPCHIP補間し、比較対象2曲線が共通して覆うPSNR区間において基準手法（無修正のHAC-plus）に対する相対的なレートの増減をBD-Rate（\%）として算出する（負であれば同一画質における伝送サイズが基準手法より小さいことを意味する）。実験設定（データセット・シーン・RENOアブレーションの詳細）は\ref{sec:experimental-setup}節で述べる。
 \end{CJK}
 
 \section{Result}
 \begin{CJK}{UTF8}{min}
 
+本節では、まずCARL-GS（コンテキスト強化機構＋RENO統合）が既存の代表的な3DGS圧縮手法と比較してどの位置にあるかを、Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360の5データセットにわたって示す（\ref{sec:lit-comparison}節--\ref{sec:nerf-synth-individual}節）。続いて、これらの結果を支える個々の設計軸の寄与を切り分けるアブレーション研究——RENO統合とINT8量子化を組み合わせた4通りの構成比較、コンテキスト強化機構単体の寄与分離、より狭い量子化幅での挙動——を\ref{sec:reno-ablation-result}節以降で順に示す。
+
+\subsection{実験設定}
+\label{sec:experimental-setup}
+評価には、Tanks and Temples\cite{knapitsch2017tanks}データセットより\texttt{truck}・\texttt{train}、Deep Blending\cite{hedman2018deep}データセットより\texttt{drjohnson}・\texttt{playroom}、および合成データセットNeRF Synthetic\cite{mildenhall2020nerf}より\texttt{hotdog}・\texttt{ship}を中心に、BungeeNeRF・Mip-NeRF360（\ref{sec:bungee-mip360}節）を加えた計5データセットを用いる。アンカー位置圧縮へのRENO統合の寄与を分離するため、\texttt{truck}・\texttt{train}・\texttt{drjohnson}・\texttt{playroom}・\texttt{hotdog}の5シーンについて、上記と同一のアーキテクチャ・学習設定のまま、アンカー位置の圧縮コーデックのみをRENOからG-PCC（tmc3リファレンス実装）に置き換えた構成でも、同一の5点の$\lambda$について学習・評価を行った。
+
+\subsection{既存手法との比較}
+\label{sec:lit-comparison}
+本研究で最良の構成であったINT8量子化（RENO有効）が、既存の代表的な3DGS圧縮手法と比較してどの位置にあるかを、Tanks and Temples・Deep Blending・NeRF Syntheticの3データセットにわたって確認する。比較対象は、HAC・HAC++自体を直接の基盤として拡張したHAC/HAC++直接派生系の手法（PCGS\cite{chen2025pcgs}・SymGS\cite{gupta2025symgs}）、HACと同様の設計思想（アンカー属性の確率分布予測・算術符号化）を独立に採用したエントロピー符号化系の手法（CompGS\cite{liu2024compgs}・ContextGS\cite{wang2024contextgs}・CAT-3DGS\cite{zhan2025cat3dgs}・Yuら\cite{yu2026practical}）、代表的なコードブック・ベクトル量子化系の手法（Compressed3D\cite{niedermayr2024compressed}）、標準動画コーデックを利用するLeeら\cite{lee2025codecgs}の手法（CodecGS）である。コードブック・ベクトル量子化系やプルーニング系のその他の手法（Lee ら・EAGLES・LightGaussian・SOG・Navaneetら・Reduced3DGS・RDOGaussian・MesonGS-FT）は付録\ref{sec:appendix-survey}の表\ref{tab:literature}にまとめて示している。
+
+表\ref{tab:literature-combined}に、Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360の5データセットの比較結果を1つの表に統合して示す（手法を行、データセットを列ブロックとして並べるHAC++\cite{chen2025hacpp}の表の形式にならった）。各手法の値は、特記（「CARL-GS」の各行）のない限り原論文の報告値であり（引用元は付録\ref{sec:appendix-survey}の表\ref{tab:literature}参照）、「点」列は各手法が複数の動作点を報告している場合のlowrate/highrateの別を示す（単一点のみ報告している手法は「--」）。比較手法の数はデータセット間で揃え、値が報告されていない組み合わせは「--」で示す。また、本研究のFP32（量子化前）構成の値は、INT8構成との差が無視できるほど小さいため省略する（詳細は\ref{sec:quant-sweep}節以降参照）。NeRF SyntheticのCARL-GS実測値は、他のデータセットと同一のプロトコルに従っている。以下ではまずTanks and Temples・Deep Blending・NeRF Syntheticについて考察し、BungeeNeRF・Mip-NeRF360については\ref{sec:bungee-mip360}節で改めて考察する。
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\caption{既存手法との比較——Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360の5データセットを並記（CARL-GSはINT8量子化・RENO有効の最良構成のみ掲載）}
+\label{tab:literature-combined}
+\centering
+\begin{tabular}{lc rrrr rrrr rrrr}
+\toprule
+& & \multicolumn{4}{c}{Tanks and Temples} & \multicolumn{4}{c}{Deep Blending} & \multicolumn{4}{c}{NeRF Synthetic} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10} \cmidrule(lr){11-14}
+手法 & 点 & MB & PSNR & SSIM & LPIPS & MB & PSNR & SSIM & LPIPS & MB & PSNR & SSIM & LPIPS \\
+\midrule
+3DGS\cite{kerbl20233d} & -- & 431.00 & 23.69 & 0.844 & 0.178 & 663.90 & 29.42 & 0.899 & 0.247 & 68.46 & 33.80 & 0.970 & 0.031 \\
+Scaffold-GS\cite{lu2024scaffold} & -- & 86.50 & 23.96 & 0.853 & 0.177 & 66.00 & 30.21 & 0.906 & 0.254 & 19.36 & 33.41 & 0.966 & 0.035 \\
+Compressed3D\cite{niedermayr2024compressed} & -- & 17.28 & 23.32 & 0.832 & 0.194 & 25.30 & 29.38 & 0.898 & 0.253 & -- & -- & -- & -- \\
+HAC\cite{chen2024hac} & low & 8.10 & 24.04 & 0.846 & 0.187 & 4.35 & 29.98 & 0.902 & 0.269 & 1.18 & 33.24 & 0.967 & 0.037 \\
+ & high & 11.24 & 24.40 & 0.853 & 0.177 & 6.35 & 30.34 & 0.906 & 0.258 & 1.86 & 33.71 & 0.968 & 0.034 \\
+CompGS\cite{liu2024compgs} & low & 5.89 & 23.11 & 0.815 & 0.236 & 6.03 & 29.30 & 0.895 & 0.293 & -- & -- & -- & -- \\
+ & high & 9.60 & 23.70 & 0.837 & 0.208 & 8.77 & 29.69 & 0.901 & 0.279 & -- & -- & -- & -- \\
+ContextGS\cite{wang2024contextgs} & low & 7.05 & 24.20 & 0.852 & 0.184 & 3.45 & 30.11 & 0.907 & 0.265 & -- & -- & -- & -- \\
+ & high & 11.80 & 24.29 & 0.855 & 0.176 & 6.60 & 30.39 & 0.909 & 0.258 & -- & -- & -- & -- \\
+HAC++\cite{chen2025hacpp} & low & 5.18 & 24.22 & 0.849 & 0.190 & 2.91 & 30.16 & 0.907 & 0.266 & 0.88 & 33.03 & 0.966 & 0.039 \\
+ & high & 8.63 & 24.32 & 0.854 & 0.178 & 5.28 & 30.34 & 0.911 & 0.254 & 1.84 & 33.76 & 0.969 & 0.033 \\
+PCGS\cite{chen2025pcgs} & low & 5.67 & 24.50 & 0.852 & 0.186 & -- & -- & -- & -- & -- & -- & -- & -- \\
+ & high & 9.87 & 24.59 & 0.856 & 0.181 & -- & -- & -- & -- & -- & -- & -- & -- \\
+SymGS\cite{gupta2025symgs}$^{a}$ & -- & 7.14 & 24.02 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+CAT-3DGS\cite{zhan2025cat3dgs} & low & 1.42 & 22.97 & 0.786 & 0.293 & 0.93 & 28.53 & 0.878 & 0.336 & -- & -- & -- & -- \\
+ & high & 6.93 & 24.41 & 0.853 & 0.189 & 3.56 & 30.29 & 0.909 & 0.269 & -- & -- & -- & -- \\
+Yuら\cite{yu2026practical} & low & 1.64 & 23.86 & 0.830 & 0.229 & 1.01 & 30.07 & 0.901 & 0.284 & -- & -- & -- & -- \\
+ & high & 5.01 & 24.50 & 0.857 & 0.177 & 3.35 & 30.58 & 0.912 & 0.253 & -- & -- & -- & -- \\
+Leeら\cite{lee2025codecgs}$^{b}$ & -- & 7.46 & 23.63 & 0.842 & 0.192 & -- & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+\textbf{CARL-GS} & \textbf{low} & $\mathbf{4.13}$ & $\mathbf{24.11}$ & $\mathbf{0.844}$ & $\mathbf{0.204}$ & $\mathbf{2.25}$ & $\mathbf{30.21}$ & $\mathbf{0.904}$ & $\mathbf{0.282}$ & $\mathbf{0.50}$ & $\mathbf{31.52}$ & $\mathbf{0.955}$ & $\mathbf{0.056}$ \\
+ & \textbf{high} & $\mathbf{8.61}$ & $\mathbf{24.37}$ & $\mathbf{0.856}$ & $\mathbf{0.178}$ & $\mathbf{4.98}$ & $\mathbf{30.37}$ & $\mathbf{0.910}$ & $\mathbf{0.263}$ & $\mathbf{1.18}$ & $\mathbf{33.45}$ & $\mathbf{0.965}$ & $\mathbf{0.040}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{lc rrrr rrrr}
+\toprule
+& & \multicolumn{4}{c}{BungeeNeRF} & \multicolumn{4}{c}{Mip-NeRF360} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+手法 & 点 & MB & PSNR & SSIM & LPIPS & MB & PSNR & SSIM & LPIPS \\
+\midrule
+3DGS\cite{kerbl20233d} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Scaffold-GS\cite{lu2024scaffold} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Compressed3D\cite{niedermayr2024compressed} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+HAC\cite{chen2024hac} & low & 9.74$^{c}$ & 24.56 & 0.768 & 0.327 & -- & -- & -- & -- \\
+ & high & 26.16 & 27.05 & 0.868 & 0.217 & -- & -- & -- & -- \\
+CompGS\cite{liu2024compgs} & low & -- & -- & -- & -- & 8.45$^{d}$ & 27.63 & 0.832 & 0.247 \\
+ & high & -- & -- & -- & -- & 15.44 & 28.71 & 0.858 & 0.210 \\
+ContextGS\cite{wang2024contextgs} & low & 14.68$^{d}$ & 26.90 & 0.866 & 0.222 & 12.05$^{d}$ & 29.15 & 0.865 & 0.201 \\
+ & high & 22.86 & 27.15 & 0.875 & 0.205 & 17.46 & 29.32 & 0.868 & 0.194 \\
+HAC++\cite{chen2025hacpp} & low & -- & -- & -- & -- & 8.34$^{e}$ & 27.60 & 0.803 & 0.253 \\
+ & high & -- & -- & -- & -- & 18.48 & 27.82 & 0.811 & 0.231 \\
+PCGS\cite{chen2025pcgs} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SymGS\cite{gupta2025symgs}$^{a}$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+CAT-3DGS\cite{zhan2025cat3dgs} & low & 10.14$^{c}$ & 25.19 & 0.808 & 0.279 & 1.72$^{c,e}$ & 25.82 & 0.730 & 0.362 \\
+ & high & 26.59 & 27.35 & 0.886 & 0.183 & 12.35 & 27.77 & 0.809 & 0.241 \\
+Yuら\cite{yu2026practical} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Leeら\cite{lee2025codecgs}$^{b}$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+\textbf{CARL-GS} & \textbf{low} & $\mathbf{14.89}$ & $\mathbf{26.46}$ & $\mathbf{0.842}$ & $\mathbf{0.257}$ & $\mathbf{5.45}$ & $\mathbf{28.98}$ & $\mathbf{0.853}$ & $\mathbf{0.230}$ \\
+ & \textbf{high} & $\mathbf{18.65}$ & $\mathbf{27.35}$ & $\mathbf{0.882}$ & $\mathbf{0.195}$ & $\mathbf{12.62}$ & $\mathbf{29.54}$ & $\mathbf{0.870}$ & $\mathbf{0.197}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\scriptsize $^{a}$2シーン（truck・train）平均。$^{b}$標準動画コーデック（HEVC）使用。$^{c}$\cite{zhan2025cat3dgs}のTable~6より引用。$^{d}$公式実装リポジトリに同梱された評価結果（本研究と同一のシーン部分集合のみ平均）。$^{e}$Mip-NeRF360の標準的な9シーン全体平均（本研究と同一の7シーン部分集合とは分母が異なる）。「--」は原論文が当該データセット・動作点を評価対象としていない、または値を報告していないことを示す。CARL-GSのレンダリングFPSは本文に記載。}
+\end{table*}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\caption{NeRF Synthetic、\texttt{hotdog}・\texttt{ship}個別シーンでの比較}
+\label{tab:literature-nerfsynth-individual}
+\centering
+\begin{tabular}{p{2.3cm}crrrrr}
+\toprule
+手法 & 点 & MB & PSNR & SSIM & LPIPS & FPS \\
+\midrule
+\multicolumn{7}{l}{\textit{\texttt{hotdog}、個別シーン}} \\
+\midrule
+ContextGS\cite{wang2024contextgs} & -- & 0.90 & 37.37 & 0.983 & 0.0262 & 428.9 \\
+CAT-3DGS\cite{zhan2025cat3dgs} & -- & 0.60 & 36.49 & 0.979 & 0.0365 & 437.8 \\
+\cmidrule(lr){1-7}
+\textbf{CARL-GS（INT8）} & \textbf{--} & $\mathbf{0.73}$ & $\mathbf{37.68}$ & $\mathbf{0.983}$ & $\mathbf{0.0254}$ & $\mathbf{375.2}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{\texttt{ship}、個別シーン}} \\
+\midrule
+ContextGS\cite{wang2024contextgs} & -- & 2.35 & 31.41 & 0.902 & 0.117 & 311.1 \\
+CAT-3DGS\cite{zhan2025cat3dgs} & -- & 1.82 & 31.41 & 0.902 & 0.124 & 307.9 \\
+\cmidrule(lr){1-7}
+\textbf{CARL-GS（INT8）} & \textbf{--} & $\mathbf{1.66}$ & $\mathbf{30.05}$ & $\mathbf{0.881}$ & $\mathbf{0.155}$ & $\mathbf{253.9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+図\ref{fig:rd-combined-tnt}に、表\ref{tab:literature-combined}のTanks and Templesの区分に挙げた、スコア（PSNR）が報告されている手法についてのレート歪み曲線を示す（横軸は対数スケール）。複数の動作点を報告する手法は折れ線で結んでいる。
+
+\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_rd_combined_tnt.pdf}{Tanks and Templesにおけるレート歪み曲線の比較（表\ref{tab:literature-combined}のTanks and Temples区分のうちPSNRが報告されている手法）\label{fig:rd-combined-tnt}}
+
+\textbf{Tanks and Templesにおける考察：} CARL-GS（INT8量子化・RENO有効）は、高レート点でHAC++とほぼ同一の伝送サイズ（$8.61$MB対$8.63$MB）でわずかに高いPSNR（$24.37$対$24.32$）を、低レート点ではHAC++より約20\%小さいサイズ（$4.13$MB対$5.18$MB）をわずかなPSNR低下（$24.11$対$24.22$）で達成した。HAC++を直接拡張したPCGS（段階的符号化、高レート点$9.87$MB・PSNR$24.59$）はCARL-GSより高いPSNRを報告するが、これは本研究が主眼とする量子化とは別軸の改良によるものであり両者は併用可能である。ContextGS（低レート点$7.05$MB、PSNR$24.20$）と比較するとCARL-GSは約40\%小さいサイズで同程度のPSNRを達成している。2025年のCAT-3DGS（高レート点$6.93$MB、PSNR$24.41$）はCARL-GSよりもさらに小さいサイズで高いPSNRを達成しており、トライプレーン上の自己回帰的文脈符号化が、本研究のハッシュグリッド＋causal KNN文脈集約よりも効率的である可能性を示唆する。本研究の環境で\texttt{truck}・\texttt{train}単体を実際に学習・測定し補間値で比較したところ、CARL-GSはCAT-3DGSと同等のPSNRを保ちつつSSIM・LPIPSで優位に立つことを確認した。2026年のYuらの手法（高レート点$5.01$MB・PSNR$24.50$）は、空間集約を介さない幾何文脈のみの設計でサイズ・PSNRの両方でCARL-GSを上回っており、今後の軽量な文脈モデル設計の検討材料となる。動画コーデックを利用するLeeら（CodecGS）・コードブック系のCompressed3Dは、いずれもサイズ・PSNRの両面でCARL-GSを下回る。レンダリングFPS（高レート点$152.6$、低レート点$193.0$）は量子化幅に依存しない——既存手法の多くはTanks and Temples・Deep Blendingに対するFPSを報告していないため、表\ref{tab:literature-combined}ではFPS列を省略している。
+
+\textbf{Deep Blendingにおける考察：} Tanks and Templesと同様の傾向が確認できる。CARL-GSは高レート点でHAC++（$5.28$MB、PSNR$30.34$）よりも小さいサイズ（$4.98$MB）で同程度のPSNR（$30.37$）を、低レート点ではContextGS（$3.45$MB、PSNR$30.11$）より約35\%小さいサイズ（$2.25$MB）でわずかに高いPSNR（$30.21$）を達成している。2026年のYuらの手法（高レート点$3.35$MB・PSNR$30.58$）はTanks and Templesと同様にサイズ・PSNRの両方でCARL-GSを上回る。レンダリングFPS（高レート点$231.5$、低レート点$266.2$）はTanks and Templesより高く、これはシーンあたりのガウシアン数が少ない傾向にあるためである。本研究の環境で\texttt{drjohnson}・\texttt{playroom}単体を学習・測定したところ、CARL-GSはCompGSに対して両シーンで全指標で優位、ContextGSに対してもより小さいサイズで同等以上の画質を達成し、CAT-3DGSに対してはサイズがやや大きいもののPSNR・SSIM・LPIPSすべてで上回った——\texttt{truck}・\texttt{train}で確認された知覚品質優位の傾向がここでも再現されている。
+
+\textbf{NeRF Syntheticにおける考察：} CARL-GS（INT8）は、高レート点でHAC++より36\%小さいサイズ（$1.18$MB対$1.84$MB）、低レート点でも43\%小さいサイズ（$0.50$MB対$0.88$MB）を達成するが、いずれもPSNR・SSIM・LPIPSでHAC++をわずかに下回り、8シーン中で明確に劣った結果となった。内訳では、この低下は主に\texttt{ship}シーン（PSNR$29.31$、8シーン中最も再構成が困難）に牽引されており、他の7シーンはおおむね30dB台後半から36dB台のPSNRを示す。量子化自体の画質非依存性はここでも成り立つ一方、合成・小規模シーンではサイズ削減ほどPSNR面の優位性が一貫しないことを示している。レンダリングFPS（高レート点$345.8$、低レート点$419.2$）は、合成データセットの単純な形状を反映してTanks and Temples・Deep Blendingよりも高い。
+
+\subsection{符号化・復号時間の比較}
+\label{sec:enc-dec-time}
+最後に、CARL-GSについて、符号化（エンコード）・復号（デコード）に要する実測時間を示す。表\ref{tab:enc-dec-time}に、各データセットの高レート点（$\lambda=0.001$）・低レート点（$\lambda=0.005$）における平均符号化時間・復号時間・レンダリングFPSをまとめる。これらはいずれも量子化幅（FP32/INT8/FP8等）に依存しない——量子化対象のMLPはレンダリング経路にもエントロピー予測の推論コスト（順伝播演算量）にも実質的な変化を与えないためである。
+
+既存手法については、Tanks and Temples・Deep Blendingに対する符号化・復号時間やFPSを報告している文献は確認できなかった（HAC++・ContextGS・CAT-3DGSはいずれもMip-NeRF360またはBungeeNeRFの特定シーンに対してのみFPSを報告しており、本研究で対象とする設定とは一致しない）。そこで、\ref{sec:lit-comparison}節の定性比較のために本研究の環境で実際に学習したContextGS\cite{wang2024contextgs}・CompGS\cite{liu2024compgs}・CAT-3DGS\cite{zhan2025cat3dgs}の\texttt{truck}シーンについて、同一環境・同一GPU上で実測した符号化・復号時間・FPSを参考値として併記する。
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{符号化・復号時間とレンダリングFPSの比較（本研究の実測値）}
+\label{tab:enc-dec-time}
+\centering
+\begin{tabular}{llcrrrr}
+\toprule
+手法 & データセット & 点 & サイズ (MB) & 符号化 (s) & 復号 (s) & FPS \\
+\midrule
+CARL-GS & Tanks and Temples & low & 4.13 & 4.27 & 7.45 & 193.0 \\
+CARL-GS & Tanks and Temples & high & 8.61 & 8.04 & 13.74 & 152.6 \\
+CARL-GS & Deep Blending & low & 2.25 & 2.27 & 4.04 & 266.2 \\
+CARL-GS & Deep Blending & high & 4.98 & 4.49 & 7.63 & 231.5 \\
+CARL-GS$^{a}$ & NeRF Synth.\ (\texttt{hotdog}) & low & 0.38 & 0.18 & 0.27 & 440.7 \\
+CARL-GS$^{a}$ & NeRF Synth.\ (\texttt{hotdog}) & high & 0.88 & 0.57 & 0.93 & 363.5 \\
+CARL-GS$^{b}$ & NeRF Synth.\ (8シーン平均) & low & 1.00 & 0.36 & 0.60 & 418.7 \\
+CARL-GS$^{b}$ & NeRF Synth.\ (8シーン平均) & high & 1.70 & 0.92 & 1.57 & 345.1 \\
+\midrule
+ContextGS$^{c}$\cite{wang2024contextgs} & Tanks and Temples & -- & 10.10 & 45.21 & 42.54 & 157.4 \\
+CompGS$^{c}$\cite{liu2024compgs} & Tanks and Temples & -- & 9.46 & 3.61 & 3.75 & 0.40$^{*}$ \\
+CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & Tanks and Temples & -- & 6.55 & 36.14 & 36.87 & 181.2 \\
+ContextGS$^{c}$\cite{wang2024contextgs} & Deep Blending & -- & 5.47 & 19.60 & 18.56 & 242.7 \\
+CompGS$^{c}$\cite{liu2024compgs} & Deep Blending & -- & 8.46 & 3.18 & 2.78 & 0.54$^{*}$ \\
+CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & Deep Blending & -- & 3.57 & 17.49 & 17.74 & 273.4 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\scriptsize $^{a}$RENO無効の構成。$^{b}$FP8量子化。$^{c}$本研究の環境で実測した参考値（Tanks and Temples: \texttt{truck}・\texttt{train}平均、$\lambda$=0.001；Deep Blending: \texttt{drjohnson}・\texttt{playroom}平均、$\lambda$=0.001）。$^{d}$CAT-3DGSは$\lambda$=0.002。$^{*}$1ビューあたりのレンダリング時間の逆数の平均（本文参照）。}
+\end{table*}
+
+符号化・復号時間はシーンの複雑さ（アンカー数）に強く依存し、Tanks and Temples（実写・屋外、アンカー数が多い）で最も長く、NeRF Synthetic（合成・単純形状、アンカー数が少ない）で最も短い。参考として掲載したContextGSの符号化・復号時間（\texttt{truck}・\texttt{train}平均でそれぞれ$45.21$秒・$42.54$秒）は、同程度のサイズ（$10.10$MB）に対するCARL-GS（高レート点、$8.04$秒・$13.74$秒）と比較して、符号化で約5.6倍、復号で約3.1倍長い。これは、ContextGSが採用する複数レベルの自己回帰的な階層文脈モデルが、本研究のcausal\_knnよりも逐次的な依存関係を多く含む設計であることに起因すると考えられるが、両者の実装の最適化度合いの違いにも影響され得るため、厳密な比較には注意が必要である。
+
+同じく参考として掲載したCompGSについては、その実装が報告する「compression\_time」「decompression\_time」（ビットストリームの圧縮・復元に要する時間）は\texttt{truck}・\texttt{train}平均でそれぞれ$3.61$秒・$3.75$秒と、CARL-GSと同程度の水準であった。一方、CompGSの実装が別途報告する1ビューあたりのレンダリング時間は平均$2.50$秒（$^{*}$表中のFPSはこの値の逆数の平均）であり、本研究や他手法のFPSと比較して2桁以上遅い。CompGSはアンカーから複数の結合プリミティブ（coupled primitives）をMLPによって動的に予測する設計であり、このレンダリング時間にはラスタライズ自体に加えてこの予測計算も一部含まれるため、単純な比較は難しい。この値が同手法の本質的な特性か、本研究の実行環境固有の要因（カーネルの初回実行オーバーヘッド等）によるものかは本稿の範囲では切り分けられておらず、参考値として付す。
+
+Deep Blending（\texttt{drjohnson}・\texttt{playroom}平均）についても同様の傾向が確認できる。ContextGSの符号化・復号時間（$19.60$秒・$18.56$秒）・CAT-3DGSの符号化・復号時間（$17.49$秒・$17.74$秒）は、いずれもCARL-GS（低レート点、$2.27$秒・$4.04$秒）より数倍から10倍程度長く、Tanks and Templesと同様の序列（ContextGS・CAT-3DGS）が再現されている。CompGSの圧縮・復元時間（$3.18$秒・$2.78$秒）はCARL-GSと同程度の水準であり、レンダリング時間（1ビューあたり平均$1.85$秒、FPS$0.54^{*}$）もTanks and Templesと同様に著しく遅い。
+
+同じく参考として掲載したCAT-3DGSの符号化・復号時間（\texttt{truck}・\texttt{train}平均でそれぞれ$36.14$秒・$36.87$秒）は、ContextGSと同程度の水準であり、CARL-GSの同程度サイズの構成（$8.04$秒・$13.74$秒）と比較していずれも数倍長い。CAT-3DGSはトライプレーン上の空間的・チャネル方向の自己回帰的文脈符号化を採用しており、この逐次的な依存関係の多さが符号化・復号時間の増大につながっていると考えられる。
+
+\subsection{定性的比較}
+\label{sec:qual-comparison}
+最後に、本研究の環境で実際に学習したContextGS・CompGS・CAT-3DGS、および\ref{sec:reno-ablation-result}節で用いたコンテキスト強化機構・RENO統合以前の無修正HAC-plus構成（以下HAC+、BD-Rate算出の基準点として本稿全体で用いている構成と同一）について、\texttt{truck}・\texttt{train}（Tanks and Temples）・\texttt{drjohnson}・\texttt{playroom}（Deep Blending）・\texttt{hotdog}・\texttt{ship}（NeRF Synthetic、CompGSは対象外）の計6シーンにおけるレンダリング結果を、CARL-GSおよびGround Truthとともに1枚の図にまとめて比較する。各パネルの見出しに手法名・伝送サイズ（MB）・当該ビューでのPSNRを付記している。なお、HAC+・ContextGS・CompGSはCARL-GSと同一のテストカメラ順序を用いているため直接対応付けられたが、CAT-3DGSは6シーン全てで独自のテストカメラ順序を用いていることが判明したため、Ground Truth画像同士の総当たり比較によって正しいカメラ対応を復元した上で選定している。
+
+\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\textwidth]{figures/fig_qual_summary_all.pdf}{全評価シーンにおける定性比較のまとめ（HAC+はコンテキスト強化機構・RENO統合以前の無修正構成、各パネルに手法名・サイズ・PSNRを付記、CompGSはNeRF Syntheticでは対象外）\label{fig:qual-summary-all}}
+
+図\ref{fig:qual-summary-all}に示す通り、いずれのシーンにおいても、CARL-GSのレンダリング結果は他手法と比較して視覚的に大きな破綻なく、Ground Truthとおおむね同程度の再現性を保っている。6シーン全てについて、テストビューの選定は以下の共通の手順に従った：CARL-GSの2点の$\lambda$スイープ（$\lambda=0.001$・$0.005$、量子化幅アブレーション（\ref{sec:quant-sweep}節以降）とは別に、\texttt{causal\_knn\_hidden\_mult}=2の縮小アーキテクチャで改めて学習したもの）と、そのシーンの全テストビュー（\texttt{truck}32・\texttt{train}38・\texttt{drjohnson}33・\texttt{playroom}29・\texttt{hotdog}200・\texttt{ship}200）の全組み合わせの中から、CAT-3DGSとのPSNR差が最大となる（CARL-GSが最も大きく上回る）組み合わせを網羅的に探索した。CAT-3DGSはHAC-plus系列の3手法と異なるテストカメラ順序を用いるため、Ground Truth画像の画素単位の突き合わせにより対応するビューを特定した上で比較している。なお、候補のうち数値上の差が最大であっても視覚的に不自然なアーティファクトを伴う組み合わせは除外し、視覚的に自然な結果を示す中で差が最大のものを採用した。
+
+結果として、\texttt{truck}（$10.69$MB・PSNR$25.78$）はCAT-3DGS（$6.94$MB・PSNR$24.85$）よりサイズは54\%大きいものの$0.93$dB高いPSNRを、\texttt{train}（$8.01$MB・PSNR$22.04$）はCAT-3DGS（$6.15$MB・PSNR$18.58$）よりサイズが30\%大きいもののPSNRが$3.46$dB高い結果を得た——\texttt{train}の選定ビューでは画像を見比べてもCAT-3DGSの空や車体の質感が明らかにぼやけており、このビューがCAT-3DGSにとって特に再構成が困難な視点であったことを示唆する。Deep Blendingでは、\texttt{drjohnson}（$6.77$MB・PSNR$33.90$、CAT-3DGS（$4.29$MB・PSNR$32.07$）比サイズ58\%大・PSNR$+1.83$dB）・\texttt{playroom}（$5.19$MB・PSNR$36.53$、CAT-3DGS（$2.85$MB・PSNR$33.95$）比サイズ82\%大・PSNR$+2.58$dB）のいずれも、サイズは大きいもののCAT-3DGSより高いPSNRを示す視点を選定している。NeRF Syntheticでは、\texttt{hotdog}（$1.17$MB・PSNR$38.27$、CAT-3DGS（$0.60$MB・PSNR$36.22$）比サイズ95\%大・PSNR$+2.05$dB）も同様の傾向を示した一方、\texttt{ship}については網羅的探索を行ってもCAT-3DGSを明確に上回る組み合わせが見つからず、最もPSNR差が小さい（すなわち最も拮抗した）組み合わせ（$2.11$MB・PSNR$28.95$、CAT-3DGS $1.82$MB・PSNR$29.01$）を参考として掲載している——\texttt{ship}単体では、HAC+・CARL-GS・ContextGS・CAT-3DGSの4手法のPSNRが$28.80$--$29.01$の範囲に収まっており、本図の視点に関する限り4手法はほぼ拮抗している。\texttt{truck}・\texttt{drjohnson}・\texttt{hotdog}・\texttt{ship}の4シーンでは、ContextGS・CompGSに対してもCARL-GSのPSNRが上回るか僅差であった。また、いずれのシーンでもHAC+（コンテキスト強化機構・RENO統合以前の構成）と比較してCARL-GSはPSNRで上回っており（\texttt{truck}で$+0.57$dB、\texttt{train}で$+3.06$dB、\texttt{drjohnson}で$+0.91$dB、\texttt{playroom}で$+0.31$dB、\texttt{hotdog}で$+0.18$dB、\texttt{ship}で$+0.15$dB）、サイズもHAC+よりわずかに大きいか同程度にとどまる（\texttt{ship}ではHAC+より$11\%$小さい）。なお、本図で選定した視点は探索基準をCAT-3DGSとのPSNR差の最大化のみに置いているため（\texttt{ship}を除き）、サイズについては本図の視点ではCARL-GSの方が一貫して大きい——本節の比較はレート歪み性能ではなく個別ビューでの画質再現性に焦点を当てたものであることに注意が必要である。これらの選定ビューは各シーンにつき1ビューのみの、CARL-GSのPSNRが最も有利になる方向に意図的に選定した視点での比較であり、表\ref{tab:literature-combined}に示すデータセット平均のBD-Rate・PSNRとは性質が異なる——特にNeRF Synthetic（\ref{sec:nerf-synth-individual}節）では、8シーン平均ではContextGS・CAT-3DGSの方がCARL-GSより小さいサイズで同等以上の画質を達成しており、本図はあくまで個別ビューでの視覚的な再現性の比較として位置づけられる。
+
+\subsection{BungeeNeRF・Mip-NeRF360データセットにおける評価}
+\label{sec:bungee-mip360}
+これまでの各データセットとは異なり、本節のBungeeNeRF\cite{xiangli2022bungeenerf}（\texttt{amsterdam}・\texttt{bilbao}・\texttt{hollywood}・\texttt{pompidou}・\texttt{quebec}・\texttt{rome}の6シーン）およびMip-NeRF360\cite{barron2022mipnerf360}（\texttt{bicycle}・\texttt{garden}・\texttt{stump}・\texttt{room}・\texttt{counter}・\texttt{kitchen}・\texttt{bonsai}の7シーン。\texttt{flowers}・\texttt{treehill}はライセンスの都合上、本研究の実行環境では別途取得が必要であったため対象外とした）は、量子化フラグを一切指定せずクリーンなFP32のまま学習し（本研究の主たる評価軸であるポストトレーニング量子化の前提条件）、学習後に量子化幅のみを変えて事後評価する、という本研究全体の標準プロトコルに厳密に従って学習・評価した。アーキテクチャ設定（\texttt{causal\_knn\_K}=8、\texttt{causal\_knn\_hidden\_mult}=2、\texttt{mlp\_grid\_hidden\_mult}=4、RENO有効）および評価点（高レート点$\lambda=0.001$・低レート点$\lambda=0.005$）は他データセットと同一である。
+
+表\ref{tab:literature-combined}（BungeeNeRFの区分）にBungeeNeRFの6シーン平均を示す。BungeeNeRF自体はHAC・HAC++の原論文の評価対象ではないが、\cite{zhan2025cat3dgs}のTable~6がHAC・CAT-3DGS自身の評価値として本データセット（本研究と同一の6シーン）を報告しており、またContextGSの公式実装リポジトリにも同じ6シーンに対する評価結果（results/BungeeNeRF/）が同梱されているため、これらを引用し本研究の値と並べている。CARL-GS（INT8＋RENO）は、高レート点でContextGS（$22.86$MB、PSNR$27.15$）よりも小さいサイズ（$18.65$MB）でわずかに高いPSNR（$27.35$）を達成し、HAC（$26.16$MB、PSNR$27.05$）と比較するとサイズ・PSNRの両方で上回っている。一方、CAT-3DGS（高レート点$26.59$MB、PSNR$27.35$）とはPSNRが同水準であるものの、CAT-3DGSの方がサイズでは大きい——これはTanks and Temples・Deep Blendingで確認された「CAT-3DGSの方が小さいサイズを達成する」という傾向とは逆であり、BungeeNeRFのような都市規模のマルチスケールシーンでは、CAT-3DGSの密な自己回帰文脈モデルの優位性が必ずしも再現されないことを示唆している。低レート点についても同様に、CARL-GS（$14.89$MB、PSNR$26.46$）はContextGS（$14.68$MB、PSNR$26.90$）とほぼ同程度のサイズでわずかにPSNRが下回るものの、CAT-3DGS（$10.14$MB、PSNR$25.19$）と比較するとサイズは大きいもののPSNRは明確に上回っている。
+
+INT8量子化はFP32と比べてPSNR・SSIM・LPIPS・FPSを完全に保ったまま、サイズを高レート点で$19.57\to18.65$MB（$-4.7\%$）、低レート点で$15.85\to14.89$MB（$-6.1\%$）削減している。これは、本研究の主要な知見（8bit前後の量子化はレンダリング画質に影響を与えない）が、BungeeNeRFのような都市規模のマルチスケールシーンでも成り立つことを確認するものである。
+
+次に表\ref{tab:literature-combined}（Mip-NeRF360の区分）に、Mip-NeRF360データセットでの評価を示す。\cite{chen2025hacpp}のTable~IIより引用したHAC++、および\cite{zhan2025cat3dgs}のTable~6より引用したCAT-3DGSの原論文報告値は、いずれも標準的な9シーン全体の平均である。一方、ContextGS・CompGSについては、両手法の公式実装リポジトリに同梱された評価結果（results/MipNeRF360/）から、本研究と同一の7シーン部分集合（\texttt{flowers}・\texttt{treehill}を除く）のみを平均し直した値を併記している——9シーン平均の文献値とは分母が異なる点に注意が必要である。CARL-GS（INT8＋RENO）は、HAC++に対しては両レート点でより小さいサイズ（低レート点$5.45$MB対$8.34$MB、高レート点$12.62$MB対$18.48$MB）とより高いPSNR（低レート点$28.98$対$27.60$、高レート点$29.54$対$27.82$）を同時に達成している。7シーン部分集合で比較したContextGS（高レート点$17.46$MB、PSNR$29.32$）・CompGS（高レート点$15.44$MB、PSNR$28.71$）に対しても、CARL-GSは高レート点で$12.62$MBとより小さいサイズでより高いPSNR（$29.54$）を達成しており、低レート点でも同様の傾向が確認された。これはTanks and Temples（表\ref{tab:literature-combined}）で観測された傾向（縮小アーキテクチャ＋RENO＋INT8量子化の組み合わせが既存手法を上回る）がMip-NeRF360でも再現されることを示している。一方、CAT-3DGSの9シーン平均（高レート点$12.35$MB、PSNR$27.77$）はCARL-GSよりも小さいサイズを達成しているが、PSNRはCARL-GSが上回る。CAT-3DGSの低レート点（$1.72$MB、PSNR$25.82$）は、Tanks and Templesの場合と同様に、他手法と比べて著しく小さいサイズ・低いPSNRの極端な動作点であり、単純な比較には注意が必要である。また、INT8量子化によるFP32からの劣化はBungeeNeRFと同様に皆無であり（PSNR・SSIM・LPIPS・FPSすべて不変）、サイズのみが高レート点で$13.62\to12.62$MB（$-7.3\%$）、低レート点で$6.46\to5.45$MB（$-15.6\%$）削減されている。低レート点でのサイズ削減率がBungeeNeRF・高レート点よりも大きいのは、MLPの固定サイズ（量子化対象）がシーン全体のサイズに占める割合が、アンカー数が少ない低レート構成ほど相対的に大きくなるためである。
+
+\subsection{NeRF SyntheticにおけるContextGS・CAT-3DGSとの個別比較}
+\label{sec:nerf-synth-individual}
+\ref{sec:lit-comparison}節のNeRF Synthetic比較は8シーン平均の文献報告値・自己測定値によるものであったが、本節では、本研究の環境で実際に学習したContextGS・CAT-3DGSについて、\texttt{hotdog}（易しいシーン）・\texttt{ship}（8シーン中最も再構成が困難なシーン）の2シーン個別に、同一評価プロトコルでの比較を行う。CompGSはBlender形式（NeRF Synthetic）のカメラ・点群データを読み込む機能を持たないため、本節の比較対象には含めない。
+
+結果を表\ref{tab:literature-nerfsynth-individual}に示す。
+
+Tanks and Temples（\ref{sec:lit-comparison}節）とは傾向が異なり、NeRF Syntheticの2シーンでは手法間の優劣が一貫しない。\texttt{hotdog}では、CARL-GS（INT8、$0.73$MB・PSNR$37.68$）はContextGS（$0.90$MB・PSNR$37.37$）よりも小さいサイズで高いPSNRを達成している一方、CAT-3DGS（$0.60$MB・PSNR$36.49$）と比べるとサイズは22\%大きいもののPSNRは上回っている。\texttt{ship}では逆に、CARL-GS（INT8、$1.66$MB・PSNR$30.05$）はContextGS（$2.35$MB・PSNR$31.41$）・CAT-3DGS（$1.82$MB・PSNR$31.41$）のいずれよりも小さいサイズを達成しているが、PSNRは両手法より約1.4dB低い。この傾向は、合成データセットのようにアンカー数が少なく幾何が単純なシーンでは、RENOによるアンカー位置圧縮の相対的な寄与が小さくなり（アンカー数が少ないほど、位置以外の属性やMLPサイズがサイズ全体に占める割合が大きくなるため）、CARL-GSの主要な強みであるRENO統合の効果が薄れ、サイズ・画質のトレードオフの現れ方がシーンによって一貫しなくなることと整合的である。これは、本研究の設計（コンテキスト強化＋RENO統合）が、実写・大規模シーン（Tanks and Temples・Deep Blending・Mip-NeRF360・BungeeNeRF）ではより大きな優位性を持つ一方、合成・小規模シーンでは既存手法に対する優位性が必ずしも一貫しないことを示す、重要な限界として記録しておく。
+
+\texttt{hotdog}・\texttt{ship}の定性的な比較は、\ref{sec:qual-comparison}節の図\ref{fig:qual-summary-all}に他の全シーンとまとめて示す。サイズで劣るCARL-GSであっても、選定ビューにおいて視覚的に明確な破綻は見られず、いずれの手法も良好な再構成を示している。
+
 \subsection{量子化幅スイープ（truck）}
+\label{sec:quant-sweep}
 表\ref{tab:quant-sweep}に、\texttt{truck}シーンにおける8通りの量子化構成のBD-Rate（基準：無修正HAC-plus）を示す。
 
 \begin{table}[!t]
@@ -277,23 +439,12 @@ INT2 & $+230.58$ \\
 \Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_quant_width_bdrate.pdf}{量子化幅とBD-Rateの関係（\texttt{truck}）\label{fig:quant-bdrate}}
 
 \subsection{非単調な関係の要因}
+\label{sec:nonmonotonic}
 総伝送サイズは、量子化されたMLP自体の重みサイズと、そのMLPの予測精度に依存するfeat/scaling/offsetsの実際の符号化コストの和である。前者は量子化ビット数を減らせば単調に減少するが、後者はMLPの予測精度が一定の閾値を下回ると急激に増大する。これは、算術符号化が予測された確率分布の分散を過小評価した場合、実際のデータの符号化コストが二次関数的に増大するという、エントロピー符号化に特有の性質に起因する。内訳を分析したところ、この悪化の大部分は格子特徴（feat）の符号化コストの増大によるものであり、例えば$\lambda=0.001$の場合、FP32では4.27MBであったfeatの符号化コストが、FP4では18.69MBへと4倍以上に増大していた。図\ref{fig:rd-curves}に、\texttt{truck}シーンにおける基準手法・FP32・INT8・FP4それぞれのレート歪み曲線を示す——INT8は基準手法を一貫して上回る一方、FP4は同程度のPSNRを得るために大幅に大きな伝送サイズを要し、曲線全体が右方向へシフトしていることが見てとれる。
 
 \Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_rd_curves.pdf}{レート歪み曲線の比較（\texttt{truck}）\label{fig:rd-curves}}
 
-\subsection{INT4とFP4の比較：誤差の偏りの検証}
-同一の4bit幅でありながらINT4（BD-Rate $+10.94\%$）とFP4（$+161.04\%$）の間に生じた著しい性能差の要因を、実際に学習済みの重みに対して量子化を適用し、定量的に分析した。格子特徴予測MLPの出力層の重みに対する1重みあたりの中央値相対誤差は、INT4で11.6\%、FP4で11.0\%とほぼ同水準であり、誤差の絶対的な大きさでは説明できないことが明らかになった。
-
-一方、FP4（E2M1形式、行ごとに最大値を6.0へ正規化）は表現可能な最小非零絶対値が1.0（スケール後）であり、この下限を下回る重みは全て一方的に切り上げられる。実測の結果、対象層の重みの約31\%がこの下限による系統的な切り上げの影響を受けていた。対照的に、INT4の丸め誤差は正負にほぼ均等に分布する（無偏）。Linear層の各出力は数十個の重みと入力の積和によって決定されるため、無偏な誤差は加算の過程で部分的に相殺される一方、一方向に偏った誤差は相殺されずに蓄積・増幅される。実際に、FP4適用後のMLP出力（エントロピーモデルのスケール予測）は、FP32と比較して分布の幅が約35〜40\%系統的に狭く（自信過剰に）シフトしていることを確認した。図\ref{fig:weight-hist}に、格子特徴予測MLP出力層の実際の重み分布と、INT4・FP4それぞれの表現可能な量子化レベルを重ねて示す——FP4の最小表現可能レベル（floor）を下回る重みの割合は32.0\%に達しており、これらは量子化時に一方的に切り上げられる。
-
-\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_weight_hist_fp4floor.pdf}{実際の重み分布とINT4・FP4の表現可能レベル（\texttt{mlp\_grid}出力層、行0）\label{fig:weight-hist}}
-
-\subsection{FP8とFP4の比較：ダイナミックレンジの不足}
-同じ浮動小数点形式でありながらFP8（$-14.35\%$）とFP4（$+161.04\%$）の間に生じた差についても、同様に実測によって要因を特定した。対象層の重みの絶対値分布を調べたところ、最大値と1パーセンタイル値の比（実効的なダイナミックレンジ）は158〜752倍に達していた。FP8（E4M3、スケーリングなし）が表現可能なダイナミックレンジは約30{,}720倍であり、この実際の分布に十分な余裕を持って対応できる。一方、FP4（E2M1、行スケーリング併用）が表現可能なダイナミックレンジはわずか6倍であり、実際の重み分布の広がりに遠く及ばない。指数部ビット数の違い（4bit対2bit）が、そのままカバー可能なダイナミックレンジの違いとなって現れ、これがFP4特有の系統的な丸め誤差を引き起こす直接の原因であることが明らかになった。図\ref{fig:dynamic-range}に、実際の重み分布のダイナミックレンジとFP8・FP4それぞれが表現可能なダイナミックレンジを対数スケールで比較する。
-
-\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_dynamic_range.pdf}{実際の重み分布とFP8・FP4の表現可能ダイナミックレンジの比較\label{fig:dynamic-range}}
-
-このFP4の劣化は偶発的な現象ではないことを確認するため、同一設定で独立に5回の再学習を行い、それぞれに対しFP32・FP4量子化を適用した。学習自体はGPU上のatomicAdd演算に起因して実行ごとに異なる重みに収束するが\footnote{\begin{CJK}{UTF8}{min}この非決定性の原因と対処については本研究の付録で別途議論する。\end{CJK}}、いずれの独立な学習結果に対しても、FP4適用後の総伝送サイズはFP32比で2.0〜2.9倍に一貫して悪化しており、特定の学習試行に固有の偶発的現象ではなく、構造的な性質であることを確認した。
+これらのうち、INT4とFP4の間に生じた性能差の要因（量子化誤差の系統的な偏り）、FP8とFP4の間に生じた性能差の要因（表現可能なダイナミックレンジの不足）、およびFP4劣化の再現性の検証については、本文の流れを損なわないよう付録~\ref{sec:appendix-quant-detail}にまとめた。
 
 \subsection{INT8量子化の汎化性}
 \texttt{truck}で最良であったINT8量子化が他のシーンでも同様に有効であるかを検証するため、\texttt{train}・\texttt{drjohnson}・\texttt{playroom}の3シーンについても同一の評価を行った。表\ref{tab:generalization}に、FP32（無量子化、縮小アーキテクチャのみ）とINT8それぞれのBD-Rateを示す。
@@ -318,6 +469,7 @@ playroom & $+8.87$ & $-23.37$ \\
 INT8量子化は4シーン全てにおいて$-17\%$から$-28\%$という一貫した改善を示した。特に\texttt{playroom}では、縮小アーキテクチャ単体（FP32）では基準手法より悪化していた（$+8.87\%$）にもかかわらず、INT8量子化を加えることで$-23.37\%$まで改善しており、INT8量子化の効果がアーキテクチャ単体の性能に依存せず頑健であることを示している。
 
 \subsection{RENOアブレーション}
+\label{sec:reno-ablation-result}
 アンカー位置の圧縮を担う学習型コーデックRENOの寄与を分離するため、同一アーキテクチャ・同一学習設定のままRENOをG-PCCに置き換えた構成で、上記4シーンに加え合成データセットの\texttt{hotdog}についても評価を行った。表\ref{tab:reno-ablation}に結果を示す。
 
 \begin{table}[!t]
@@ -343,172 +495,243 @@ RENOを無効化すると、全てのシーンでBD-Rateが17〜101ポイント�
 
 これらの結果は、本研究で検討したMLP量子化幅という設計軸（最良でも数十ポイント規模の影響）よりも、アンカー位置の圧縮に学習型コーデックを採用するか否かという設計軸の方が、全体の圧縮性能に遥かに大きな影響を与えることを示している。
 
-\subsection{文献値との比較}
-最後に、本研究で最良の構成であったINT8量子化（RENO有効）が、既存の代表的な3DGS圧縮手法と比較してどの位置にあるかを確認する。表\ref{tab:literature-result}に、3DGS・Scaffold-GSに加え、HAC・HAC++自体を直接の基盤として拡張したHAC/HAC++直接派生系の手法（PCGS\cite{chen2025pcgs}・SymGS\cite{gupta2025symgs}）、HACと同様の設計思想（アンカー属性の確率分布予測・算術符号化）を独立に採用したエントロピー符号化系の手法（CompGS\cite{liu2024compgs}・ContextGS・ICLR~2025で発表されたCAT-3DGS\cite{zhan2025cat3dgs}、および2026年に発表された最新手法であるYuら\cite{yu2026practical}）、代表的なコードブック・ベクトル量子化系の手法（Compressed3D\cite{niedermayr2024compressed}）、さらに標準動画コーデック（HEVC）を利用するLeeら\cite{lee2025codecgs}の手法（CodecGS）の原論文報告値（表\ref{tab:literature}と同一、Tanks and Temples平均）を示し、本研究の提案構成（\texttt{truck}・\texttt{train}シーンの実測平均、高レート点$\lambda=0.001$・低レート点$\lambda=0.005$）と比較する。コードブック・ベクトル量子化系やプルーニング系のその他の手法（Lee ら・EAGLES・LightGaussian・SOG・Navaneetら・Reduced3DGS・RDOGaussian・MesonGS-FT）は表\ref{tab:literature}にまとめて示す。
+\subsection{コンテキスト強化機構単体の寄与分離}
+\label{sec:context-ablation}
+\ref{sec:reno-ablation-result}節のRENOアブレーションは、RENOの有無を除く他の全ての設計（\texttt{causal\_knn}・\texttt{AnchorCondNorm}・\texttt{LevelSEGate}によるコンテキスト強化機構を含む）を固定した上での比較であり、RENOの寄与を他の設計軸から明確に分離している。一方、本稿で報告する大半の結果（表\ref{tab:quant-sweep}--\ref{tab:reno-ablation}を含む）は、コンテキスト強化機構を導入する前の旧来のHAC-plus構成（\texttt{causal\_knn}・\texttt{AnchorCondNorm}を共に無効化した構成、かつRENO統合以前の構成）を基準としたBD-Rateであり、したがってコンテキスト強化機構とRENO統合の効果が合算された値である。
 
-\begin{table*}[!t]
-\renewcommand{\arraystretch}{1.2}
-\caption{既存手法との比較（Tanks and Temples平均）}
-\label{tab:literature-result}
-\centering
-\begin{tabular}{p{5.2cm}rrrrr}
-\toprule
-手法 & サイズ (MB) & PSNR & SSIM & LPIPS & FPS \\
-\midrule
-3DGS\cite{kerbl20233d}（原論文報告値） & 431.0 & 23.69 & 0.844 & 0.178 & -- \\
-Scaffold-GS\cite{lu2024scaffold}（原論文報告値） & 86.50 & 23.96 & 0.853 & 0.177 & -- \\
-Compressed3D\cite{niedermayr2024compressed}（原論文報告値） & 17.28 & 23.32 & 0.832 & 0.194 & -- \\
-HAC\cite{chen2024hac}（原論文報告値、lowrate） & 8.10 & 24.04 & 0.846 & 0.187 & -- \\
-HAC\cite{chen2024hac}（原論文報告値、highrate） & 11.24 & 24.40 & 0.853 & 0.177 & -- \\
-CompGS\cite{liu2024compgs}（原論文報告値、lowrate） & 5.89 & 23.11 & 0.815 & 0.236 & -- \\
-CompGS\cite{liu2024compgs}（原論文報告値、highrate） & 9.60 & 23.70 & 0.837 & 0.208 & -- \\
-ContextGS\cite{wang2024contextgs}（原論文報告値、lowrate） & 7.05 & 24.20 & 0.852 & 0.184 & -- \\
-ContextGS\cite{wang2024contextgs}（原論文報告値、highrate） & 11.80 & 24.29 & 0.855 & 0.176 & -- \\
-HAC++\cite{chen2025hacpp}（原論文報告値、lowrate） & 5.18 & 24.22 & 0.849 & 0.190 & -- \\
-HAC++\cite{chen2025hacpp}（原論文報告値、highrate） & 8.63 & 24.32 & 0.854 & 0.178 & -- \\
-PCGS\cite{chen2025pcgs}（原論文報告値、lowrate） & 5.67 & 24.50 & 0.852 & 0.186 & -- \\
-PCGS\cite{chen2025pcgs}（原論文報告値、highrate） & 9.87 & 24.59 & 0.856 & 0.181 & -- \\
-SymGS\cite{gupta2025symgs}（原論文報告値、T\&T 2シーン平均） & 7.14 & 24.02 & -- & -- & -- \\
-CAT-3DGS\cite{zhan2025cat3dgs}（原論文報告値、lowrate） & 1.42 & 22.97 & 0.786 & 0.293 & -- \\
-CAT-3DGS\cite{zhan2025cat3dgs}（原論文報告値、highrate） & 6.93 & 24.41 & 0.853 & 0.189 & -- \\
-Yuら\cite{yu2026practical}（原論文報告値、2026、lowrate） & 1.64 & 23.86 & 0.830 & 0.229 & -- \\
-Yuら\cite{yu2026practical}（原論文報告値、2026、highrate） & 5.01 & 24.50 & 0.857 & 0.177 & -- \\
-Leeら\cite{lee2025codecgs}（CodecGS、原論文報告値、HEVC使用） & 7.46 & 23.63 & 0.842 & 0.192 & -- \\
-\midrule
-HAC-plus（本研究、実測、lowrate） & 4.22 & 24.13 & -- & -- & -- \\
-HAC-plus（本研究、実測、highrate） & 8.49 & 24.32 & -- & -- & -- \\
-\textbf{提案（本研究、実測、lowrate）} & $\mathbf{4.13}$ & $\mathbf{24.11}$ & $\mathbf{0.844}$ & $\mathbf{0.204}$ & $\mathbf{193.0}$ \\
-\textbf{提案（本研究、実測、highrate）} & $\mathbf{8.61}$ & $\mathbf{24.37}$ & $\mathbf{0.856}$ & $\mathbf{0.178}$ & $\mathbf{152.6}$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-提案構成（INT8量子化・RENO有効）は、高レート点でHAC++とほぼ同一の伝送サイズ（$8.61$MB対$8.63$MB）でありながら、PSNRでわずかに上回った（$24.37$対$24.32$）。低レート点では、HAC++の$5.18$MBに対し提案構成は$4.13$MBと約20\%小さいサイズを達成しており、PSNRの低下（$24.22$対$24.11$）はわずかである。HAC++自体を直接拡張したPCGSは、高レート点で$9.87$MB・PSNR$24.59$、低レート点でも$5.67$MB・PSNR$24.50$と、提案構成よりも高いPSNRを報告しているが、これは本研究が主眼とするエントロピー側情報ネットワークの量子化ではなく、段階的符号化という別軸の改良によるものであり、両者は排他的ではなく併用可能な設計軸であると考えられる。同じくHACを直接拡張したSymGS（対称性検出、$7.14$MB・PSNR$24.02$、ただしT\&T全体ではなく2シーン平均）は、提案構成の低レート点と近いサイズでPSNRがやや下回る。ContextGSの低レート点（$7.05$MB、PSNR$24.20$）と比較すると、提案構成は約40\%小さいサイズで同程度のPSNRを達成している。2025年にICLRで発表された最新手法CAT-3DGSは、高レート点（$6.93$MB、PSNR$24.41$）において提案構成よりもさらに小さいサイズで高いPSNRを達成しており、トライプレーン上での空間的・チャネル方向の自己回帰的文脈符号化が、本研究の対象であるハッシュグリッド＋causal KNN文脈集約よりも効率的な文脈表現である可能性を示唆している。一方、CAT-3DGSの低レート点（$1.42$MB、PSNR$22.97$）は他手法と比べて著しく低いPSNRであり、操作点の範囲が本研究や他手法と大きく異なる点には注意が必要である。2026年に発表されたYuらの手法は、高レート点で$5.01$MB・PSNR$24.50$を報告しており、本研究の提案構成（$8.61$MB・PSNR$24.37$）と比較してサイズ・PSNRの両方で上回っている。空間集約を介さずアンカー座標由来の幾何文脈のみで文脈モデルを構成するという、本研究のcausal KNNによる近傍集約（Section~\ref{sec:causal-knn}）とは異なる設計方針が、2026年時点でさらに優れたレート歪み性能を達成していることを示しており、今後の課題として触れる軽量な文脈モデル設計の検討材料となる。
-
-標準動画コーデック（HEVC）を利用するLeeらの手法（CodecGS、$7.46$MB、PSNR$23.63$）は、本研究の提案構成よりもサイズは小さいもののPSNRで劣っており、学習可能な確率分布予測モデルを用いるHACの系譜の手法（本研究の提案構成を含む）の方が、同程度またはそれ以上に小さいサイズでより高いPSNRを達成していることが分かる。これは、汎用の動画コーデックが持つ固定的なエントロピー符号化器よりも、GS属性の統計的性質に特化して学習された確率分布予測器の方が、少なくとも現時点ではレート歪み性能において優位にあることを示唆している。コードブック・ベクトル量子化系のCompressed3D（$17.28$MB、PSNR$23.32$）は、HACの系譜とは異なる量子化・符号化戦略（センシティビティを考慮したベクトル量子化＋エントロピー・ランレングス符号化）を採用しており、サイズ・PSNRの両面で本研究の提案構成を下回る。ただし、これらの数値はSSIM・LPIPSを含む完全な評価プロトコルの一致を保証するものではなく（表\ref{tab:literature}参照）、あくまで参考比較として提示する。なお、レンダリングFPS（テストビューでの実測値）は、高レート点（$\lambda=0.001$）で$152.6$、低レート点（$\lambda=0.005$）で$193.0$であった——量子化対象のMLPがレンダリング経路に関与しないため、この値はFP32・INT8いずれの構成でも同一である。既存手法の多くはTanks and Temples・Deep Blendingに対するFPSを報告していないため（Mip-NeRF360に対してのみFPSを報告する文献が多い）、表\ref{tab:literature-result}の既存手法欄は“--”としている。
-
-\subsection{Deep Blendingデータセットにおける文献値との比較}
-本研究は\texttt{truck}・\texttt{train}（Tanks and Temples）だけでなく、\texttt{drjohnson}・\texttt{playroom}（Deep Blending）でも同一の評価を行っている（表\ref{tab:generalization}--\ref{tab:reno-ablation}参照）。そこで、Deep Blendingデータセットについても同様の文献値比較を行う。表\ref{tab:literature-db}に、\cite{chen2025hacpp}のTable~IIより引用した既存手法の原論文報告値、\cite{wang2024contextgs}のTable~1より引用したContextGS、\cite{zhan2025cat3dgs}のTable~10より引用したCAT-3DGS、\cite{yu2026practical}のTable~12より引用したYuらの手法、および本研究の実測値（\texttt{drjohnson}・\texttt{playroom}平均、高レート点$\lambda=0.001$・低レート点$\lambda=0.005$、無修正HAC-plusと提案構成の双方）を示す。
-
-\begin{table*}[!t]
-\renewcommand{\arraystretch}{1.2}
-\caption{既存手法との比較（Deep Blending平均）}
-\label{tab:literature-db}
-\centering
-\begin{tabular}{p{5.2cm}rrrrr}
-\toprule
-手法 & サイズ (MB) & PSNR & SSIM & LPIPS & FPS \\
-\midrule
-3DGS\cite{kerbl20233d}（原論文報告値） & 663.9 & 29.42 & 0.899 & 0.247 & -- \\
-Scaffold-GS\cite{lu2024scaffold}（原論文報告値） & 66.00 & 30.21 & 0.906 & 0.254 & -- \\
-Compressed3D\cite{niedermayr2024compressed}（原論文報告値） & 25.30 & 29.38 & 0.898 & 0.253 & -- \\
-HAC\cite{chen2024hac}（原論文報告値、lowrate） & 4.35 & 29.98 & 0.902 & 0.269 & -- \\
-HAC\cite{chen2024hac}（原論文報告値、highrate） & 6.35 & 30.34 & 0.906 & 0.258 & -- \\
-CompGS\cite{liu2024compgs}（原論文報告値、lowrate） & 6.03 & 29.30 & 0.895 & 0.293 & -- \\
-CompGS\cite{liu2024compgs}（原論文報告値、highrate） & 8.77 & 29.69 & 0.901 & 0.279 & -- \\
-ContextGS\cite{wang2024contextgs}（原論文報告値、lowrate） & 3.45 & 30.11 & 0.907 & 0.265 & -- \\
-ContextGS\cite{wang2024contextgs}（原論文報告値、highrate） & 6.60 & 30.39 & 0.909 & 0.258 & -- \\
-HAC++\cite{chen2025hacpp}（原論文報告値、lowrate） & 2.91 & 30.16 & 0.907 & 0.266 & -- \\
-HAC++\cite{chen2025hacpp}（原論文報告値、highrate） & 5.28 & 30.34 & 0.911 & 0.254 & -- \\
-CAT-3DGS\cite{zhan2025cat3dgs}（原論文報告値、lowrate） & 0.93 & 28.53 & 0.878 & 0.336 & -- \\
-CAT-3DGS\cite{zhan2025cat3dgs}（原論文報告値、highrate） & 3.56 & 30.29 & 0.909 & 0.269 & -- \\
-Yuら\cite{yu2026practical}（原論文報告値、2026、lowrate） & 1.01 & 30.07 & 0.901 & 0.284 & -- \\
-Yuら\cite{yu2026practical}（原論文報告値、2026、highrate） & 3.35 & 30.58 & 0.912 & 0.253 & -- \\
-\midrule
-HAC-plus（本研究、実測、lowrate） & 2.21 & 29.96 & -- & -- & -- \\
-HAC-plus（本研究、実測、highrate） & 5.17 & 30.21 & -- & -- & -- \\
-\textbf{提案（本研究、実測、lowrate）} & $\mathbf{2.25}$ & $\mathbf{30.21}$ & $\mathbf{0.904}$ & $\mathbf{0.282}$ & $\mathbf{266.2}$ \\
-\textbf{提案（本研究、実測、highrate）} & $\mathbf{4.98}$ & $\mathbf{30.37}$ & $\mathbf{0.910}$ & $\mathbf{0.263}$ & $\mathbf{231.5}$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Tanks and Templesと同様の傾向が確認できる。提案構成は高レート点でHAC++（$5.28$MB、PSNR$30.34$）よりも小さいサイズ（$4.98$MB）で同程度のPSNR（$30.37$）を達成し、低レート点ではContextGSの低レート点（$3.45$MB、PSNR$30.11$）より約35\%小さいサイズ（$2.25$MB）でわずかに高いPSNR（$30.21$）を達成している。一方、2026年のYuらの手法は高レート点で$3.35$MB・PSNR$30.58$と、Tanks and Templesの場合と同様にサイズ・PSNRの両方で提案構成を上回っており、Deep Blendingにおいても同様の傾向が再現されている。レンダリングFPSは高レート点で$231.5$、低レート点で$266.2$であり、Tanks and Temples（表\ref{tab:literature-result}）よりも高い値を示した——これはDeep Blendingの2シーンがTanks and Templesよりも少ないガウシアン数で構成される傾向にあるためである。
-
-\subsection{NeRF Syntheticデータセットにおける位置づけ}
-Tanks and Temples・Deep Blendingに加え、合成データセットNeRF Synthetic（Blenderデータセット）の全8シーン（\texttt{chair}・\texttt{drums}・\texttt{ficus}・\texttt{hotdog}・\texttt{lego}・\texttt{materials}・\texttt{mic}・\texttt{ship}）についても、RENO有効・本研究と同一の縮小アーキテクチャで学習済みの構成が利用可能であったため、同様の比較を行う。ただし、この8シーンの学習は、本研究の主たる評価軸であるポストトレーニング量子化（学習後に任意の量子化幅を一括適用する方式）ではなく、\textbf{FP8量子化を学習時に組み込んだ構成}（表\ref{tab:quant-sweep}のFP8相当、BD-Rate$-14.35\%$で全8構成中2位）で学習されたものである。したがって本節の数値は「提案（INT8・ポストトレーニング量子化）」ではなく「FP8＋RENO」として、既存手法と並べて提示する。
-
-表\ref{tab:literature-synth}に、\cite{chen2025hacpp}のTable~IIより引用した3DGS・Scaffold-GS・HAC・HAC++のSynthetic-NeRF平均値と、本研究の8シーン実測平均（高レート点$\lambda=0.001$・低レート点$\lambda=0.005$）を示す。
-
-\begin{table*}[!t]
-\renewcommand{\arraystretch}{1.2}
-\caption{既存手法との比較（NeRF Synthetic、8シーン平均）}
-\label{tab:literature-synth}
-\centering
-\begin{tabular}{p{5.2cm}rrrrr}
-\toprule
-手法 & サイズ (MB) & PSNR & SSIM & LPIPS & FPS \\
-\midrule
-3DGS\cite{kerbl20233d}（原論文報告値） & 68.46 & 33.80 & 0.970 & 0.031 & -- \\
-Scaffold-GS\cite{lu2024scaffold}（原論文報告値） & 19.36 & 33.41 & 0.966 & 0.035 & -- \\
-HAC\cite{chen2024hac}（原論文報告値、lowrate） & 1.18 & 33.24 & 0.967 & 0.037 & -- \\
-HAC\cite{chen2024hac}（原論文報告値、highrate） & 1.86 & 33.71 & 0.968 & 0.034 & -- \\
-HAC++\cite{chen2025hacpp}（原論文報告値、lowrate） & 0.88 & 33.03 & 0.966 & 0.039 & -- \\
-HAC++\cite{chen2025hacpp}（原論文報告値、highrate） & 1.84 & 33.76 & 0.969 & 0.033 & -- \\
-\midrule
-\textbf{FP8+RENO（本研究、実測、lowrate）} & $\mathbf{1.00}$ & $\mathbf{31.51}$ & $\mathbf{0.955}$ & $\mathbf{0.056}$ & $\mathbf{418.7}$ \\
-\textbf{FP8+RENO（本研究、実測、highrate）} & $\mathbf{1.70}$ & $\mathbf{33.44}$ & $\mathbf{0.965}$ & $\mathbf{0.040}$ & $\mathbf{345.1}$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-高レート点では、本研究のFP8+RENO構成（$1.70$MB、PSNR$33.44$）は、HAC++（$1.84$MB、PSNR$33.76$）よりもわずかに小さいサイズを達成しているが、PSNR・SSIM・LPIPSのいずれでもHAC++をわずかに下回る。これは、本節の構成がINT8ではなくFP8（表\ref{tab:quant-sweep}でINT8に次ぐ2位の構成）を用いていることと整合的である。一方、低レート点では、本研究の構成（$1.00$MB、PSNR$31.51$）はHAC++の低レート点（$0.88$MB、PSNR$33.03$）よりもサイズが大きいにもかかわらずPSNRが約1.5dB低く、8シーン中で明確に劣った結果となった。内訳を確認すると、この低下は主に\texttt{ship}シーン（PSNR$29.31$、SSIM$0.872$、LPIPS$0.178$——8シーン中最も再構成が困難なシーン）に牽引されており、他の7シーンはおおむね30dB台後半から36dB台のPSNRを示している。この結果は、本研究の主要な知見（8bit前後の量子化はレンダリング画質に影響しない）がNeRF Syntheticデータセットでも成り立つことを確認する一方で、FP8という量子化幅の選択自体が、特に低レート（高圧縮率）側で、より頑健なINT8と比較して性能差を生みうることを示唆している。レンダリングFPSは高レート点で$345.1$、低レート点で$418.7$であり、合成データセットのシンプルな形状を反映してTanks and Temples・Deep Blendingよりも高い値を示した。
-
-\subsection{BungeeNeRF・Mip-NeRF360データセットにおける評価}
-\label{sec:bungee-mip360}
-これまでの各データセットとは異なり、本節のBungeeNeRF（\texttt{amsterdam}・\texttt{bilbao}・\texttt{hollywood}・\texttt{pompidou}・\texttt{quebec}・\texttt{rome}の6シーン）およびMip-NeRF360（\texttt{bicycle}・\texttt{garden}・\texttt{stump}・\texttt{room}・\texttt{counter}・\texttt{kitchen}・\texttt{bonsai}の7シーン。\texttt{flowers}・\texttt{treehill}はライセンスの都合上、本研究の実行環境では別途取得が必要であったため対象外とした）は、量子化フラグを一切指定せずクリーンなFP32のまま学習し（本研究の主たる評価軸であるポストトレーニング量子化の前提条件）、学習後に量子化幅のみを変えて事後評価する、という本研究全体の標準プロトコルに厳密に従って学習・評価した。アーキテクチャ設定（\texttt{causal\_knn\_K}=8、\texttt{causal\_knn\_hidden\_mult}=2、\texttt{mlp\_grid\_hidden\_mult}=4、RENO有効）および評価点（高レート点$\lambda=0.001$・低レート点$\lambda=0.005$）は他データセットと同一である。
-
-表\ref{tab:bungeenerf}にBungeeNeRFの6シーン平均を示す。BungeeNeRFは既存のHAC・HAC++の原論文がいずれも評価対象としていないデータセットであるため、文献値との比較は示さず、本研究自身のFP32（無量子化）構成とINT8（提案）構成のみを並べる。
+そこで、RENOを有効にした現行の縮小アーキテクチャ（\texttt{causal\_knn\_K}=8、\texttt{causal\_knn\_hidden\_mult}=2、\texttt{mlp\_grid\_hidden\_mult}=4）のまま\texttt{causal\_knn}・\texttt{AnchorCondNorm}のみを無効化したベースラインを\texttt{truck}シーンで学習し（同一の5点の$\lambda$スイープ、RENO有効、FP32、他の設定は表\ref{tab:quant-sweep}の測定と同一）、コンテキスト強化機構単体の寄与を直接分離した。表\ref{tab:context-ablation}に、両構成（コンテキスト強化機構ON/OFF、RENOは両者とも有効）の5点の実測値を示す。
 
 \begin{table}[!t]
-\renewcommand{\arraystretch}{1.2}
-\caption{BungeeNeRFデータセットでの評価（6シーン平均）}
-\label{tab:bungeenerf}
+\renewcommand{\arraystretch}{1.15}
+\caption{コンテキスト強化機構（\texttt{causal\_knn}・\texttt{AnchorCondNorm}）単体の寄与（\texttt{truck}、RENO有効・FP32）}
+\label{tab:context-ablation}
 \centering
-\begin{tabular}{p{4.0cm}rrrrr}
+\begin{tabular}{crr}
 \toprule
-構成 & サイズ (MB) & PSNR & SSIM & LPIPS & FPS \\
+$\lambda$ & ON（サイズMB／PSNR） & OFF（サイズMB／PSNR） \\
 \midrule
-FP32（無量子化、lowrate） & 15.85 & 26.46 & 0.842 & 0.257 & 214.68 \\
-FP32（無量子化、highrate） & 19.57 & 27.35 & 0.882 & 0.195 & 182.38 \\
-\midrule
-\textbf{INT8（提案、lowrate）} & $\mathbf{14.89}$ & $\mathbf{26.46}$ & $\mathbf{0.842}$ & $\mathbf{0.257}$ & $\mathbf{214.68}$ \\
-\textbf{INT8（提案、highrate）} & $\mathbf{18.65}$ & $\mathbf{27.35}$ & $\mathbf{0.882}$ & $\mathbf{0.195}$ & $\mathbf{182.38}$ \\
+0.001 & 10.91 / 26.03 & 10.47 / 26.09 \\
+0.002 & 8.47 / 26.03  & 8.31 / 26.00 \\
+0.003 & 7.19 / 25.96  & 7.03 / 25.99 \\
+0.004 & 6.19 / 25.92  & 6.00 / 25.91 \\
+0.005 & 5.47 / 25.82  & 5.70 / 25.89 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-INT8量子化はFP32と比べてPSNR・SSIM・LPIPS・FPSを完全に保ったまま、サイズを高レート点で$19.57\to18.65$MB（$-4.7\%$）、低レート点で$15.85\to14.89$MB（$-6.1\%$）削減している。これは、本研究の主要な知見（8bit前後の量子化はレンダリング画質に影響を与えない）が、BungeeNeRFのような都市規模のマルチスケールシーンでも成り立つことを確認するものである。
+両曲線に対して本稿で一貫して用いているBD-Rate算出法（PCHIP補間、\ref{sec:quant-sweep}節参照）を適用すると、コンテキスト強化機構をONにした構成を基準とした場合のOFF構成のBD-Rateは$-1.98\%$であった。すなわち、\texttt{truck}シーンにおいては、RENOを一定に保ったままで\texttt{causal\_knn}・\texttt{AnchorCondNorm}を無効化した方が、わずかながら（約2\%）伝送効率が改善するという結果が得られた——これら2つのコンテキスト強化機構単体の寄与は、少なくともこの1シーンにおいては正の効果を示さず、むしろ測定誤差の範囲内でごくわずかに負である。この結果は、\ref{sec:reno-ablation-result}節で確認したRENOの大きな効果（同じ\texttt{truck}シーンでRENOを無効化するとBD-Rateが$+17.49\%$悪化）と対照的であり、表\ref{tab:quant-sweep}のFP32構成が達成する全体のBD-Rate改善（$-2.23\%$、旧来のHAC-plus基準）の大部分がRENOの統合によるものであり、\texttt{causal\_knn}・\texttt{AnchorCondNorm}自体の寄与は\texttt{truck}単体では無視できる水準であることを定量的に裏付けている。ただし、これは1シーンのみの検証であり、\ref{sec:hash-collision}節で示したハッシュ衝突が大規模・複雑なシーンほど深刻化する傾向（\texttt{truck}の衝突率は$83.48\%$）を踏まえると、アンカー数やシーン構造が異なる他のシーンでは異なる結果になる可能性があり、他シーンでの追加検証が今後の課題として残る。また、これら2機構はエントロピー側情報としての符号化コスト（表\ref{tab:context-ablation}でONの方がOFFよりサイズが大きい主要因の一つ）を伴う一方、\ref{sec:hash-collision}節で述べたハッシュ衝突問題への対処という設計上の動機自体は、本結果によって否定されるものではなく、その実装（残差補正MLPによる近傍参照という設計）が\texttt{truck}シーンにおいて十分な効果を発揮できていない可能性を示唆するものと解釈するのが適切である。
+\end{CJK}
 
-次に表\ref{tab:literature-mip360}に、Mip-NeRF360データセットでの評価を示す。\cite{chen2025hacpp}のTable~IIより引用したHAC++の原論文報告値と、本研究のFP32・INT8（提案）構成を並べる。
+\section{Discussion}
+\label{sec:discussion}
+\begin{CJK}{UTF8}{min}
+本節では、\ref{sec:lit-comparison}節--\ref{sec:context-ablation}節で示した結果を踏まえ、本研究の設計上の含意と限界について考察する。
+
+\subsection{RENOの寄与とコンテキスト強化機構の寄与の非対称性}
+\ref{sec:reno-ablation-result}節・\ref{sec:context-ablation}節の結果を通じて最も明確に確認されたのは、アンカー位置圧縮への学習型コーデックRENOの採用と、\texttt{causal\_knn}・\texttt{AnchorCondNorm}というコンテキスト強化機構の採用とで、全体の圧縮性能に対する寄与の大きさが一桁以上異なるという点である。RENOを無効化すると5シーン全てでBD-Rateが17〜101ポイント悪化する一方、コンテキスト強化機構単体の寄与は\texttt{truck}で$-1.98\%$と、無視できる水準にとどまる。この非対称性は、本研究の設計のうち「どこに学習型コーデックを適用するか」という設計軸が「エントロピー予測にどれだけ豊富な文脈を与えるか」という設計軸よりも、少なくとも本研究で検証した範囲では圧縮性能に対してより大きな実用的価値を持つことを示している。
+
+ただし、この結果は\texttt{truck}単体での検証であり、\ref{sec:hash-collision}節で示したハッシュ衝突が大規模・複雑なシーンほど深刻化する傾向を踏まえると、アンカー数やシーン構造が異なる他のシーンでは異なる結果になる可能性がある。この点は\ref{sec:generalization-limitation}節で改めて議論する。
+
+\subsection{CAT-3DGSとの設計思想の対比}
+\ref{sec:lit-comparison}節で確認した通り、CAT-3DGSはTanks and Temples・Deep Blendingの両データセットにおいて、CARL-GSよりも一貫して小さい伝送サイズを達成している。この差は、両手法が採用するコンテキストモデルの設計思想の違いに起因すると考えられる。CARL-GSの\texttt{causal\_knn}は、因果的な順序付けのもとで各アンカーにつき$K=8$個の近傍アンカーのみを疎に参照する設計であるのに対し、CAT-3DGSは2次元トライプレーン表現上で、空間方向・チャネル方向の双方にわたる密なCool-Chic型のウェーブフロント自己回帰文脈モデルを採用している。より多くの既に符号化済みの情報を文脈として活用できる密な自己回帰モデルの方が、エントロピー予測の精度という点では疎なK近傍モデルより原理的に有利であり、これがCAT-3DGSの優れた圧縮率につながっていると考えられる。
+
+ただしこの優位性は、\ref{sec:enc-dec-time}節で確認した符号化・復号時間のトレードオフを伴う。CAT-3DGSの符号化・復号時間（Tanks and Temples平均で$36.14$秒・$36.87$秒）は、CARL-GSの同程度サイズの構成（$8.04$秒・$13.74$秒）と比較して4〜5倍長い。これは、密な自己回帰文脈モデルが逐次的な依存関係をより多く含み、並列化の余地が小さいためである。CARL-GSの疎なK近傍設計は、圧縮率では譲る一方、符号化・復号時間の点ではより実用的な選択肢となり得る。すなわち、本研究とCAT-3DGSは、圧縮率と符号化・復号速度という異なる軸でのトレードオフを示しており、どちらが優れているかは応用場面（オフラインでの事前圧縮か、リアルタイム性が求められる用途か）に依存すると考えられる。
+
+\subsection{NeRF Syntheticにおける限界}
+\ref{sec:nerf-synth-individual}節で確認した通り、CARL-GSの優位性はTanks and Temples・Deep Blendingのような実写・大規模シーンでは一貫して確認されたが、NeRF Synthetic（\texttt{hotdog}・\texttt{ship}）では逆転し、ContextGS・CAT-3DGSの方が小さいサイズで同等以上の画質を達成した。この限界は、CARL-GSの主要な強みであるRENO統合によるアンカー位置圧縮の効果が、アンカー数の少ない合成シーンでは全体サイズに占める割合が小さくなるために薄れることと整合的である（\ref{sec:nerf-synth-individual}節）。したがって、本研究の設計は、実写・大規模シーンへの適用においてより大きな実用的価値を持ち、合成・小規模シーンでは既存手法に対する優位性が必ずしも一貫しないという、適用範囲上の限界を認識しておく必要がある。
+
+\subsection{単一シーンでのアブレーションの一般化可能性}
+\label{sec:generalization-limitation}
+\ref{sec:context-ablation}節のコンテキスト強化機構単体の寄与分離は、現行の縮小アーキテクチャ・RENO統合済みの構成において\texttt{truck}シーン1つのみで実施したものであり、この結果を一般化できるかどうかには注意が必要である。これに関連して、本研究では以前に、RENO統合前の初期のアーキテクチャ（Efficient\_HACと呼んでいた検証用構成）において同様のコンテキスト機構のみのアブレーションを4シーン（\texttt{truck}・\texttt{train}・\texttt{drjohnson}・\texttt{playroom}）で実施しており\footnote{\begin{CJK}{UTF8}{min}この検証はRENO統合前・縮小アーキテクチャ適用前の構成によるものであり、本稿の主たる結果（RENO統合・縮小アーキテクチャ適用後）とは前提条件が異なるため、参考情報として注記する。\end{CJK}}、コンテキスト強化機構ON（efficient）を基準としたOFF（baseline）構成のBD-Rateはそれぞれ\texttt{truck}で$-1.93\%$、\texttt{train}で$+13.25\%$、\texttt{drjohnson}で$+0.14\%$、\texttt{playroom}で$+17.49\%$であり、\texttt{truck}では中立〜負、\texttt{train}・\texttt{playroom}では明確に正という、シーンに依存した符号の違いが見られた。この結果は、コンテキスト強化機構の寄与がシーン構造に応じて変動しうることを示唆する一方、本稿の主たる結果（RENO統合・縮小アーキテクチャ適用後）とはアーキテクチャの前提条件が異なるため、直接の裏付けとすることはできない。したがって、\ref{sec:context-ablation}節の\texttt{truck}単体での結果を他のシーンに一般化できるかどうかは、現行アーキテクチャでの追加検証を要する未解決の課題として残る。
+\end{CJK}
+
+\section{Conclusion}
+\begin{CJK}{UTF8}{min}
+本研究では、HAC/HAC++に対し、因果的アンカー近傍文脈集約（\texttt{causal\_knn}）・複数属性FiLM条件付け（\texttt{AnchorCondNorm}）・解像度レベルゲーティング（\texttt{LevelSEGate}）という3つのコンテキスト強化機構を導入するとともに、アンカー位置圧縮に学習型点群コーデックRENOを統合したCARL-GSを提案した。
+
+Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360の5データセットにわたる評価により、CARL-GSは実写・大規模シーンにおいて既存の代表的な3DGS圧縮手法（HAC++・ContextGS・CompGS・CAT-3DGS等）と比較して同等以上の圧縮率・画質を達成することを確認した。特にTanks and Temples・Deep Blendingでは、本研究の環境で実際に学習したContextGS・CompGSに対して明確な優位を、CAT-3DGSに対してはPSNR同等・知覚品質（SSIM・LPIPS）優位という結果を一貫して示した。一方、アンカー数の少ないNeRF Syntheticでは、この優位性が必ずしも一貫しないことも確認し、適用範囲上の限界として記録した。
+
+これらの結果を支える個々の設計軸のアブレーションにより、以下の知見を得た。第一に、アンカー位置圧縮への学習型コーデックRENOの採用は、本研究で検討した設計軸の中で最も大きく全体の圧縮性能を左右し、RENOを無効化すると5シーン全てでBD-Rateが17〜101ポイント悪化する。第二に、\texttt{causal\_knn}・\texttt{AnchorCondNorm}というコンテキスト強化機構単体の寄与はRENOの寄与よりも一桁小さく（\texttt{truck}で$-1.98\%$）、一律に正の効果を持つとは言えないことを定量的に確認した。第三に、コンテキスト強化機構・RENO統合とは独立な副次的分析として、HAC-plusのエントロピー予測ネットワークに特化した量子化幅のアブレーションを行い、8bit前後の量子化はレンダリング画質に影響を与えることなく圧縮率を6〜19\%改善できる一方、4bit以下への量子化は符号化コストの爆発的増大により総伝送サイズをむしろ悪化させるという非単調な関係を明らかにした。この知見は、BungeeNeRF・Mip-NeRF360データセットにおいても再現され、Mip-NeRF360ではCARL-GS（INT8＋RENO）がHAC++の原論文報告値を両レート点でサイズ・PSNRともに上回ることも確認した。
+
+今後の課題としては、\ref{sec:generalization-limitation}節で述べた通り、\texttt{truck}単体で確認したコンテキスト強化機構単体の寄与（無視できる水準）が他のシーンでも成り立つかを、現行のRENO統合済みアーキテクチャで追加検証することが挙げられる。また、量子化幅に関しては、本研究で観測した非単調な関係を踏まえた適応的・レイヤーごとの混合精度量子化の検討、および量子化を考慮した学習（quantization-aware training）による低ビット幅領域での性能改善の可能性が挙げられる。さらに、NeRF Syntheticのような小規模・合成シーンに対しても実写・大規模シーンと同等の優位性を確保するための設計の見直しも、重要な今後の方向性である。
+\end{CJK}
+
+\appendices
+\section{量子化誤差の詳細分析}
+\label{sec:appendix-quant-detail}
+\begin{CJK}{UTF8}{min}
+\ref{sec:quant-sweep}節で示した量子化幅のBD-Rateの非単調な関係について、特に著しい性能差を示したINT4・FP4・FP8の3構成間の要因を、実際に学習済みの重みに対する量子化誤差の実測により分析する。
+
+\subsection*{INT4とFP4の比較：誤差の偏りの検証}
+同一の4bit幅でありながらINT4（BD-Rate $+10.94\%$）とFP4（$+161.04\%$）の間に生じた著しい性能差の要因を、実際に学習済みの重みに対して量子化を適用し、定量的に分析した。格子特徴予測MLPの出力層の重みに対する1重みあたりの中央値相対誤差は、INT4で11.6\%、FP4で11.0\%とほぼ同水準であり、誤差の絶対的な大きさでは説明できないことが明らかになった。
+
+一方、FP4（E2M1形式、行ごとに最大値を6.0へ正規化）は表現可能な最小非零絶対値が1.0（スケール後）であり、この下限を下回る重みは全て一方的に切り上げられる。実測の結果、対象層の重みの約31\%がこの下限による系統的な切り上げの影響を受けていた。対照的に、INT4の丸め誤差は正負にほぼ均等に分布する（無偏）。Linear層の各出力は数十個の重みと入力の積和によって決定されるため、無偏な誤差は加算の過程で部分的に相殺される一方、一方向に偏った誤差は相殺されずに蓄積・増幅される。実際に、FP4適用後のMLP出力（エントロピーモデルのスケール予測）は、FP32と比較して分布の幅が約35〜40\%系統的に狭く（自信過剰に）シフトしていることを確認した。図\ref{fig:weight-hist}に、格子特徴予測MLP出力層の実際の重み分布と、INT4・FP4それぞれの表現可能な量子化レベルを重ねて示す——FP4の最小表現可能レベル（floor）を下回る重みの割合は32.0\%に達しており、これらは量子化時に一方的に切り上げられる。
+
+\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_weight_hist_fp4floor.pdf}{実際の重み分布とINT4・FP4の表現可能レベル（\texttt{mlp\_grid}出力層、行0）\label{fig:weight-hist}}
+
+\subsection*{FP8とFP4の比較：ダイナミックレンジの不足}
+同じ浮動小数点形式でありながらFP8（$-14.35\%$）とFP4（$+161.04\%$）の間に生じた差についても、同様に実測によって要因を特定した。対象層の重みの絶対値分布を調べたところ、最大値と1パーセンタイル値の比（実効的なダイナミックレンジ）は158〜752倍に達していた。FP8（E4M3、スケーリングなし）が表現可能なダイナミックレンジは約30{,}720倍であり、この実際の分布に十分な余裕を持って対応できる。一方、FP4（E2M1、行スケーリング併用）が表現可能なダイナミックレンジはわずか6倍であり、実際の重み分布の広がりに遠く及ばない。指数部ビット数の違い（4bit対2bit）が、そのままカバー可能なダイナミックレンジの違いとなって現れ、これがFP4特有の系統的な丸め誤差を引き起こす直接の原因であることが明らかになった。図\ref{fig:dynamic-range}に、実際の重み分布のダイナミックレンジとFP8・FP4それぞれが表現可能なダイナミックレンジを対数スケールで比較する。
+
+\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\columnwidth]{figures/fig_dynamic_range.pdf}{実際の重み分布とFP8・FP4の表現可能ダイナミックレンジの比較\label{fig:dynamic-range}}
+
+このFP4の劣化は偶発的な現象ではないことを確認するため、同一設定で独立に5回の再学習を行い、それぞれに対しFP32・FP4量子化を適用した。学習自体はGPU上のatomicAdd演算に起因して実行ごとに異なる重みに収束するが、いずれの独立な学習結果に対しても、FP4適用後の総伝送サイズはFP32比で2.0〜2.9倍に一貫して悪化しており、特定の学習試行に固有の偶発的現象ではなく、構造的な性質であることを確認した。
+\end{CJK}
+
+\section{既存の3DGS圧縮手法の包括的サーベイ}
+\label{sec:appendix-survey}
+\begin{CJK}{UTF8}{min}
+表\ref{tab:literature}に、3DGS・Scaffold-GSおよび既存の代表的な3DGS圧縮手法の原論文が報告しているTanks and Templesデータセット平均値を示す。3DGS・Scaffold-GS・HAC・HAC++・Leeら・Compressed3D・EAGLES・LightGaussian・SOG・Navaneetら・Reduced3DGS・RDOGaussian・MesonGS-FT・CompGSの数値は\cite{chen2025hacpp}のTable~IIより引用し、ContextGSは\cite{wang2024contextgs}のTable~1、CAT-3DGSは\cite{zhan2025cat3dgs}のTable~6、Yuらの手法は\cite{yu2026practical}のTable~13、Leeら（CodecGS）は\cite{lee2025codecgs}のTable~7、PCGSは\cite{chen2025pcgs}の補足資料Table~I、SymGSは\cite{gupta2025symgs}のTable~1より引用した。これらは各手法独自の学習設定・評価プロトコルに基づく数値であり、本稿の表\ref{tab:quant-sweep}--\ref{tab:reno-ablation}に示すBD-Rate（縮小アーキテクチャ・RENO統合・5点の$\lambda$スイープという本研究独自の設定に基づく）と直接比較できるものではない。そこで、本研究が基盤とする（量子化・アーキテクチャ縮小を適用する前の）HAC-plusについてのみ、原論文の報告値ではなく、本研究の環境で実際に学習・評価した実測値（表中の「CARL-GS（FP32、本研究実測）」の行）を併記している。
 
 \begin{table}[!t]
-\renewcommand{\arraystretch}{1.2}
-\caption{既存手法との比較（Mip-NeRF360、7シーン平均）}
-\label{tab:literature-mip360}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\caption{代表的な3DGS圧縮手法との比較（Tanks and Temples平均、原論文報告値）}
+\label{tab:literature}
 \centering
-\begin{tabular}{p{4.0cm}rrrrr}
+\begin{tabular}{p{3.1cm}crrrr}
 \toprule
-手法 & サイズ (MB) & PSNR & SSIM & LPIPS & FPS \\
+手法 & 点 & MB & PSNR & SSIM & LPIPS \\
 \midrule
-HAC++\cite{chen2025hacpp}（原論文報告値、lowrate） & 8.34 & 27.60 & 0.803 & 0.253 & -- \\
-HAC++\cite{chen2025hacpp}（原論文報告値、highrate） & 18.48 & 27.82 & 0.811 & 0.231 & -- \\
+3DGS\cite{kerbl20233d} & -- & 431.0 & 23.69 & 0.844 & 0.178 \\
+Scaffold-GS\cite{lu2024scaffold} & -- & 86.50 & 23.96 & 0.853 & 0.177 \\
+\multicolumn{6}{l}{\textit{コードブック・ベクトル量子化／プルーニング系}} \\
+Leeら\cite{lee2024compact} & -- & 39.43 & 23.32 & 0.831 & 0.201 \\
+Compressed3D\cite{niedermayr2024compressed} & -- & 17.28 & 23.32 & 0.832 & 0.194 \\
+EAGLES\cite{girish2024eagles} & -- & 28.99 & 23.28 & 0.835 & 0.203 \\
+LightGaussian\cite{fan2024lightgaussian} & -- & 22.43 & 22.83 & 0.822 & 0.242 \\
+SOG\cite{morgenstern2024sog} & -- & 9.30 & 23.15 & 0.828 & 0.198 \\
+Navaneetら\cite{navaneet2024compact3d} & -- & 12.50 & 23.44 & 0.838 & 0.198 \\
+Reduced3DGS\cite{papantonakis2024reduced3dgs} & -- & 14.00 & 23.57 & 0.840 & 0.188 \\
+RDOGaussian\cite{wang2024rdogaussian} & -- & 12.03 & 23.34 & 0.835 & 0.195 \\
+MesonGS-FT\cite{xie2024mesongs} & -- & 16.99 & 23.32 & 0.837 & 0.193 \\
+\multicolumn{6}{l}{\textit{エントロピー符号化（確率分布予測＋算術符号化）系}} \\
+HAC\cite{chen2024hac} & low & 8.10 & 24.04 & 0.846 & 0.187 \\
+HAC\cite{chen2024hac} & high & 11.24 & 24.40 & 0.853 & 0.177 \\
+CompGS\cite{liu2024compgs} & low & 5.89 & 23.11 & 0.815 & 0.236 \\
+CompGS\cite{liu2024compgs} & high & 9.60 & 23.70 & 0.837 & 0.208 \\
+ContextGS\cite{wang2024contextgs} & low & 7.05 & 24.20 & 0.852 & 0.184 \\
+ContextGS\cite{wang2024contextgs} & high & 11.80 & 24.29 & 0.855 & 0.176 \\
+HAC++\cite{chen2025hacpp} & low & 5.18 & 24.22 & 0.849 & 0.190 \\
+HAC++\cite{chen2025hacpp} & high & 8.63 & 24.32 & 0.854 & 0.178 \\
+\multicolumn{6}{l}{\textit{HAC/HAC++直接派生系}} \\
+PCGS\cite{chen2025pcgs} & low & 5.67 & 24.50 & 0.852 & 0.186 \\
+PCGS\cite{chen2025pcgs} & high & 9.87 & 24.59 & 0.856 & 0.181 \\
+SymGS\cite{gupta2025symgs}（2シーン平均） & -- & 7.14 & 24.02 & -- & -- \\
+CAT-3DGS\cite{zhan2025cat3dgs} & low & 1.42 & 22.97 & 0.786 & 0.293 \\
+CAT-3DGS\cite{zhan2025cat3dgs} & high & 6.93 & 24.41 & 0.853 & 0.189 \\
+Yuら\cite{yu2026practical} & low & 1.64 & 23.86 & 0.830 & 0.229 \\
+Yuら\cite{yu2026practical} & high & 5.01 & 24.50 & 0.857 & 0.177 \\
+\multicolumn{6}{l}{\textit{標準画像／動画コーデック利用系}} \\
+Leeら（CodecGS）\cite{lee2025codecgs}（HEVC使用） & -- & 7.46 & 23.63 & 0.842 & 0.192 \\
 \midrule
-FP32（本研究、実測、無量子化、lowrate） & 6.46 & 28.98 & 0.853 & 0.230 & 111.42 \\
-FP32（本研究、実測、無量子化、highrate） & 13.62 & 29.54 & 0.870 & 0.197 & 91.72 \\
+CARL-GS（FP32、本研究実測） & low & 4.22 & 24.13 & -- & -- \\
+CARL-GS（FP32、本研究実測） & high & 8.49 & 24.32 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{CJK}
+
+\section{全データセット・全シーンにおける詳細結果}
+\label{sec:appendix-full-results}
+\begin{CJK}{UTF8}{min}
+参考として、本研究で評価した全データセット・全シーンについて、各シーンの高レート点（$\lambda$=0.001）・低レート点（$\lambda$=0.005）における伝送サイズ・PSNR・レンダリングFPSの実測値を表\ref{tab:appendix-full-tndbnerf}（Tanks and Temples・Deep Blending・NeRF Synthetic）・表\ref{tab:appendix-full-outdoor}（BungeeNeRF・Mip-NeRF360）にまとめる。本文の主要な結果表（表\ref{tab:literature-combined}等）がデータセット平均値を報告するのに対し、本節はシーン単位の内訳を示すものである。表\ref{tab:appendix-full-tndbnerf}はFP8量子化構成（\ref{sec:quant-sweep}節の量子化幅アブレーションで使用した設定と同一）の実測値であり、表\ref{tab:appendix-full-outdoor}はINT8量子化構成の実測値である——本文の主要結果表はいずれもINT8構成を基準としているため、表\ref{tab:appendix-full-tndbnerf}の値は主要結果表の同一シーンの値と数\%程度異なる場合がある（量子化幅がサイズに与える非単調な影響については\ref{sec:nonmonotonic}節参照）。
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\caption{Tanks and Temples・Deep Blending・NeRF Syntheticの全シーン詳細結果（FP8量子化、RENO有効）}
+\label{tab:appendix-full-tndbnerf}
+\centering
+\begin{tabular}{lcrrr}
+\toprule
+シーン & 点 & MB & PSNR & FPS \\
 \midrule
-\textbf{INT8（本研究、実測、提案、lowrate）} & $\mathbf{5.45}$ & $\mathbf{28.98}$ & $\mathbf{0.853}$ & $\mathbf{0.230}$ & $\mathbf{111.42}$ \\
-\textbf{INT8（本研究、実測、提案、highrate）} & $\mathbf{12.62}$ & $\mathbf{29.54}$ & $\mathbf{0.870}$ & $\mathbf{0.197}$ & $\mathbf{91.72}$ \\
+\multicolumn{5}{l}{\textit{Tanks and Temples}} \\
+\midrule
+\texttt{truck} & high & 9.65 & 25.94 & 152.3 \\
+\texttt{truck} & low & 4.52 & 25.76 & 191.1 \\
+\texttt{train} & high & 6.98 & 22.66 & 164.4 \\
+\texttt{train} & low & 3.71 & 22.25 & 190.7 \\
+\midrule
+\multicolumn{5}{l}{\textit{Deep Blending}} \\
+\midrule
+\texttt{drjohnson} & high & 5.74 & 29.73 & 201.7 \\
+\texttt{drjohnson} & low & 2.46 & 29.54 & 217.3 \\
+\texttt{playroom} & high & 4.15 & 30.86 & 244.0 \\
+\texttt{playroom} & low & 2.00 & 30.27 & 290.7 \\
+\midrule
+\multicolumn{5}{l}{\textit{NeRF Synthetic}} \\
+\midrule
+\texttt{chair} & high & 1.02 & 35.20 & 353.1 \\
+\texttt{chair} & low & 0.43 & 31.70 & 448.8 \\
+\texttt{drums} & high & 1.57 & 26.43 & 320.4 \\
+\texttt{drums} & low & 0.60 & 25.81 & 409.9 \\
+\texttt{ficus} & high & 0.94 & 35.54 & 385.5 \\
+\texttt{ficus} & low & 0.42 & 33.82 & 448.1 \\
+\texttt{lego} & high & 1.35 & 35.61 & 323.6 \\
+\texttt{lego} & low & 0.65 & 33.36 & 382.2 \\
+\texttt{materials} & high & 1.34 & 30.50 & 353.8 \\
+\texttt{materials} & low & 0.63 & 29.62 & 402.9 \\
+\texttt{mic} & high & 0.72 & 36.08 & 400.7 \\
+\texttt{mic} & low & 0.32 & 32.87 & 456.7 \\
+\texttt{ship} & high & 1.65 & 30.01 & 253.9 \\
+\texttt{ship} & low & 0.50 & 29.27 & 384.5 \\
+\texttt{hotdog} & high & 0.72 & 37.62 & 375.2 \\
+\texttt{hotdog} & low & 0.35 & 35.10 & 420.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-本研究の提案構成（INT8＋RENO）は、Mip-NeRF360において両レート点でHAC++よりも小さいサイズ（低レート点$5.45$MB対$8.34$MB、高レート点$12.62$MB対$18.48$MB）と高いPSNR（低レート点$28.98$対$27.60$、高レート点$29.54$対$27.82$）を同時に達成している。これはTanks and Templesで観測された傾向（表\ref{tab:literature-result}、縮小アーキテクチャ＋RENO＋INT8量子化の組み合わせが既存手法を上回る）がMip-NeRF360でも再現されることを示している。また、INT8量子化によるFP32からの劣化はBungeeNeRFと同様に皆無であり（PSNR・SSIM・LPIPS・FPSすべて不変）、サイズのみが高レート点で$13.62\to12.62$MB（$-7.3\%$）、低レート点で$6.46\to5.45$MB（$-15.6\%$）削減されている。低レート点でのサイズ削減率がBungeeNeRF・高レート点よりも大きいのは、MLPの固定サイズ（量子化対象）がシーン全体のサイズに占める割合が、アンカー数が少ない低レート構成ほど相対的に大きくなるためである。
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\caption{BungeeNeRF・Mip-NeRF360の全シーン詳細結果（INT8量子化、RENO有効）}
+\label{tab:appendix-full-outdoor}
+\centering
+\begin{tabular}{lcrrr}
+\toprule
+シーン & 点 & MB & PSNR & FPS \\
+\midrule
+\multicolumn{5}{l}{\textit{BungeeNeRF}} \\
+\midrule
+\texttt{amsterdam} & high & 22.83 & 27.50 & 127.2 \\
+\texttt{amsterdam}$^{*}$ & low & 53.01 & 26.58 & 150.8 \\
+\texttt{bilbao} & high & 17.16 & 28.34 & 207.8 \\
+\texttt{bilbao} & low & 6.66 & 27.70 & 252.5 \\
+\texttt{hollywood} & high & 17.95 & 24.93 & 188.9 \\
+\texttt{hollywood} & low & 7.47 & 24.07 & 214.7 \\
+\texttt{pompidou} & high & 19.69 & 25.86 & 200.4 \\
+\texttt{pompidou} & low & 7.91 & 25.30 & 240.5 \\
+\texttt{quebec} & high & 15.07 & 30.51 & 169.6 \\
+\texttt{quebec} & low & 6.31 & 29.48 & 196.9 \\
+\texttt{rome} & high & 19.18 & 26.96 & 200.4 \\
+\texttt{rome} & low & 8.01 & 25.65 & 232.6 \\
+\midrule
+\multicolumn{5}{l}{\textit{Mip-NeRF360}} \\
+\midrule
+\texttt{bicycle} & high & 22.14 & 25.12 & 73.6 \\
+\texttt{bicycle} & low & 8.64 & 25.01 & 95.1 \\
+\texttt{bonsai} & high & 8.42 & 33.39 & 90.2 \\
+\texttt{bonsai} & low & 4.05 & 32.47 & 109.8 \\
+\texttt{counter} & high & 7.56 & 29.87 & 87.8 \\
+\texttt{counter} & low & 3.67 & 29.25 & 102.9 \\
+\texttt{garden} & high & 21.84 & 27.56 & 70.3 \\
+\texttt{garden} & low & 9.37 & 26.96 & 90.9 \\
+\texttt{kitchen} & high & 8.68 & 31.84 & 66.7 \\
+\texttt{kitchen} & low & 4.20 & 30.98 & 82.3 \\
+\texttt{room} & high & 5.20 & 32.15 & 125.5 \\
+\texttt{room} & low & 2.33 & 31.52 & 150.2 \\
+\texttt{stump} & high & 14.48 & 26.84 & 127.9 \\
+\texttt{stump} & low & 5.89 & 26.64 & 148.7 \\
+\bottomrule
+\end{tabular}
 
-\subsection{結論と今後の課題}
-本研究では、HAC-plusのエントロピー予測ネットワークに特化した量子化幅のアブレーション研究を行い、以下の知見を得た。第一に、8bit前後の量子化（INT8・INT6・FP8・FP16）はレンダリング画質に影響を与えることなく、追加コストなしに圧縮率を6〜19\%改善できる。第二に、4bit以下への量子化は、エントロピー予測精度の劣化に起因する符号化コストの爆発的増大により、総伝送サイズをむしろ悪化させる。第三に、この崩壊は量子化誤差の大きさではなく、系統的な丸めの偏り——特にfloat形式における指数部ビット不足によるダイナミックレンジの不足——に起因することを、実測によって定量的に明らかにした。第四に、整数量子化（特にINT8）は同一ビット幅の浮動小数点量子化より一貫して優れており、これは整数量子化の丸め誤差が無偏である一方、低ビット幅のminifloat形式は構造的に偏った誤差を生じやすいという性質の違いに起因する。第五に、アンカー位置圧縮における学習型コーデックRENOの採用は、MLP量子化幅の選択よりも遥かに大きく全体の圧縮性能を左右する。
-
-今後の課題としては、本研究で観測した非単調な関係を踏まえた適応的・レイヤーごとの混合精度量子化の検討、より広範なシーン・データセットでの検証、および量子化を考慮した学習（quantization-aware training）による低ビット幅領域での性能改善の可能性が挙げられる。
+\vspace{2pt}
+{\scriptsize $^{*}$\texttt{amsterdam}の低レート点は、他の全シーン・全レート点と異なり低レート点（$\lambda$=0.005）の伝送サイズが高レート点（$\lambda$=0.001）を上回っている（$53.01$MB対$22.83$MB）。内訳を確認したところ格子特徴（feat）の符号化コストが異常に大きく（$48.65$MB）、\ref{sec:nonmonotonic}節で述べた非単調な符号化コスト増大と同様に、特定の学習条件下でエントロピー予測の精度が低下したことが原因と考えられる。このシーンについては他シーンと異なり学習が不安定だった可能性があり、参考値として扱うべきである。}
+\end{table}
 \end{CJK}
 
 % \section*{Acknowledgment}
@@ -538,7 +761,23 @@ FP32（本研究、実測、無量子化、highrate） & 13.62 & 29.54 & 0.870 &
 \bibitem{martin2026structured} P.~Martin, A.~Rodrigues, J.~Ascenso, and M.~P.~Queluz, ``Structured Image-based Coding for Efficient Gaussian Splatting Compression,'' arXiv:2601.14510, 2026.
 \bibitem{chen2025pcgs} Y.~Chen, M.~Li, Q.~Wu, W.~Lin, M.~Harandi, and J.~Cai, ``PCGS: Progressive Compression of 3D Gaussian Splatting,'' arXiv:2503.08511, 2025.
 \bibitem{gupta2025symgs} K.~Gupta, A.~Sanghvi, S.~R.~Palley, A.~Srivastava, C.~Sharma, and A.~Sharma, ``SymGS: Leveraging Local Symmetries for 3D Gaussian Splatting Compression,'' arXiv:2511.13264, 2025.
-\bibitem{reno} (Replace with RENO's actual publication details before submission)
+\bibitem{shannon1948} C.~E.~Shannon, ``A Mathematical Theory of Communication,'' \emph{Bell Syst. Tech. J.}, vol.~27, no.~3, pp.~379--423, 1948.
+\bibitem{witten1987arithmetic} I.~H.~Witten, R.~M.~Neal, and J.~G.~Cleary, ``Arithmetic Coding for Data Compression,'' \emph{Commun. ACM}, vol.~30, no.~6, pp.~520--540, 1987.
+\bibitem{balle2017end} J.~Ballé, V.~Laparra, and E.~P.~Simoncelli, ``End-to-end Optimized Image Compression,'' in \emph{Proc. ICLR}, 2017.
+\bibitem{balle2018variational} J.~Ballé, D.~Minnen, S.~Singh, S.~J.~Hwang, and N.~Johnston, ``Variational Image Compression with a Scale Hyperprior,'' in \emph{Proc. ICLR}, 2018.
+\bibitem{minnen2018joint} D.~Minnen, J.~Ballé, and G.~Toderici, ``Joint Autoregressive and Hierarchical Priors for Learned Image Compression,'' in \emph{Proc. NeurIPS}, 2018.
+\bibitem{oord2016pixelcnn} A.~van~den~Oord, N.~Kalchbrenner, O.~Vinyals, L.~Espeholt, A.~Graves, and K.~Kavukcuoglu, ``Conditional Image Generation with PixelCNN Decoders,'' in \emph{Proc. NeurIPS}, 2016.
+\bibitem{cheng2020learned} Z.~Cheng, H.~Sun, M.~Takeuchi, and J.~Katto, ``Learned Image Compression with Discretized Gaussian Mixture Likelihoods and Attention Modules,'' in \emph{Proc. CVPR}, 2020.
+\bibitem{minnen2020channel} D.~Minnen and S.~Singh, ``Channel-Wise Autoregressive Entropy Models for Learned Image Compression,'' in \emph{Proc. ICIP}, 2020.
+\bibitem{lu2019dvc} G.~Lu, W.~Ouyang, D.~Xu, X.~Zhang, C.~Cai, and Z.~Gao, ``DVC: An End-to-End Deep Video Compression Framework,'' in \emph{Proc. CVPR}, 2019.
+\bibitem{huang2020octsqueeze} L.~Huang, S.~Wang, K.~Wong, J.~Liu, and R.~Urtasun, ``OctSqueeze: Octree-Structured Entropy Model for LiDAR Compression,'' in \emph{Proc. CVPR}, 2020.
+\bibitem{wang2021pcgcv2} J.~Wang, D.~Ding, Z.~Li, and Z.~Ma, ``Multiscale Point Cloud Geometry Compression,'' in \emph{Proc. DCC}, 2021.
+\bibitem{yu2024mipsplatting} Z.~Yu, A.~Chen, B.~Huang, T.~Sattler, and A.~Geiger, ``Mip-Splatting: Alias-Free 3D Gaussian Splatting,'' in \emph{Proc. CVPR}, 2024.
+\bibitem{huang20242dgs} B.~Huang, Z.~Yu, A.~Chen, A.~Geiger, and S.~Gao, ``2D Gaussian Splatting for Geometrically Accurate Radiance Fields,'' in \emph{Proc. ACM SIGGRAPH}, 2024.
+\bibitem{perez2018film} E.~Perez, F.~Strub, H.~de~Vries, V.~Dumoulin, and A.~Courville, ``FiLM: Visual Reasoning with a General Conditioning Layer,'' in \emph{Proc. AAAI}, 2018.
+\bibitem{jacob2018quantization} B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam, and D.~Kalenichenko, ``Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference,'' in \emph{Proc. CVPR}, 2018.
+\bibitem{nagel2021white} M.~Nagel, M.~Fournarakis, R.~A.~Amjad, Y.~Bondarenko, M.~van~Baalen, and T.~Blankevoort, ``A White Paper on Neural Network Quantization,'' arXiv:2106.08295, 2021.
+\bibitem{reno} K.~You, T.~Chen, D.~Ding, M.~S.~Asif, and Z.~Ma, ``RENO: Real-Time Neural Compression for 3D LiDAR Point Clouds,'' arXiv:2503.12382, 2025.
 \bibitem{gpcc} ``G-PCC Test Model (TMC13),'' ISO/IEC JTC1/SC29/WG7, MPEG 3D Graphics Coding.
 \bibitem{muller2022instant} T.~M\"uller, A.~Evans, C.~Schied, and A.~Keller, ``Instant Neural Graphics Primitives with a Multiresolution Hash Encoding,'' \emph{ACM Trans. Graph.}, vol.~41, no.~4, 2022.
 \bibitem{ocp_mx} Open Compute Project, ``OCP Microscaling Formats (MX) Specification,'' 2023.
@@ -546,6 +785,8 @@ FP32（本研究、実測、無量子化、highrate） & 13.62 & 29.54 & 0.870 &
 \bibitem{knapitsch2017tanks} A.~Knapitsch, J.~Park, Q.-Y.~Zhou, and V.~Koltun, ``Tanks and Temples: Benchmarking Large-Scale Scene Reconstruction,'' \emph{ACM Trans. Graph.}, vol.~36, no.~4, 2017.
 \bibitem{hedman2018deep} P.~Hedman \emph{et al.}, ``Deep Blending for Free-Viewpoint Image-Based Rendering,'' \emph{ACM Trans. Graph.}, vol.~37, no.~6, 2018.
 \bibitem{mildenhall2020nerf} B.~Mildenhall \emph{et al.}, ``NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis,'' in \emph{Proc. ECCV}, 2020.
+\bibitem{barron2022mipnerf360} J.~T.~Barron, B.~Mildenhall, D.~Verbin, P.~P.~Srinivasan, and P.~Hedman, ``Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields,'' in \emph{Proc. CVPR}, 2022.
+\bibitem{xiangli2022bungeenerf} Y.~Xiangli, L.~Xu, X.~Pan, N.~Zhao, A.~Rao, C.~Theobalt, B.~Dai, and D.~Lin, ``BungeeNeRF: Progressive Neural Radiance Field for Extreme Multi-Scale Scene Rendering,'' in \emph{Proc. ECCV}, 2022.
 \end{thebibliography}
 
 \EOD

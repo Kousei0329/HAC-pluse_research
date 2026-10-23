@@ -27,3 +27,8 @@ __MACOSX/
 
 # Vendored third-party generated docs
 submodules/diff-gaussian-rasterization/third_party/glm/doc/
+
+# LaTeX build byproducts (paper is built via Overleaf or the scratchpad pipeline)
+paper/*.aux
+paper/*.log
+paper/*.pdf
