@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--n_features", type=int, default=4)
     parser.add_argument("--plane_fusion", type=str, default='concat', choices=['concat', 'hadamard', 'sum'])
     parser.add_argument('--use_level_gate', action='store_true', default=True)
+    parser.add_argument('--no_use_level_gate', dest='use_level_gate', action='store_false')
     parser.add_argument("--use_gated_mlp", action='store_true', default=False)
     parser.add_argument("--use_spatial_context", action='store_true', default=False)
     parser.add_argument('--use_joint_context', action='store_true', default=False)
@@ -67,10 +68,6 @@ def main():
                               "instead of just --save_image_idx. Takes priority over "
                               "--save_image_idx if both are set.")
     parser.add_argument("--save_image_dir", type=str, default=None)
-    parser.add_argument("--save_all_images", action='store_true', default=False,
-                         help="Save every test-camera render (plus GT) instead of just --save_image_idx, "
-                              "so the largest-difference view against another method's renders can be "
-                              "picked after the fact.")
     args = parser.parse_args()
 
     dataset = lp.extract(args)

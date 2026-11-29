@@ -408,7 +408,17 @@ class CausalKNNContext(nn.Module):
     改善点:
     - クロスチャンク lookback: 前チャンクの直近 max_lookback 件も参照
     - 学習可能温度: log_temperature パラメータで距離重みを適応的に調整
+    - 近傍距離の明示的な条件付け: K近傍を「K個の中での相対順位」でしかsoftmaxが見ないため、
+      疎な領域（低レート構成でアンカーが大きく刈られたシーン）では実際には遠い点を自信満々に
+      混ぜてしまい、ノイズの多い補正をhash_featsに加えてしまう。近傍距離の要約統計量
+      (平均・最大、log1p変換)をcorrectionの入力に追加し、「近傍が実際には遠い」ことを
+      ネットワーク自身が検知して補正をゼロに近づけられるようにする。アンカー位置はRENOで
+      既に送信済みなので、この統計量は復号側でも再計算可能＝追加の送信ビットは不要。
     """
+    # K近傍が1つも見つからない場合に使う「遠い」とみなすデフォルト距離
+    # (NeRF Synthetic等の正規化シーン座標のスケール感に対して十分大きい値)
+    NO_NEIGHBOR_DIST = 2.0
+
     def __init__(self, hash_dim: int, K: int = 16, temperature: float = 1.0,
                  max_lookback: int = 3000, hidden_mult: int = 8):
         super().__init__()
@@ -426,8 +436,9 @@ class CausalKNNContext(nn.Module):
         assert hidden_mult % 2 == 0, "hidden_mult must be even (GEGLUAct halves it between layers)"
         h = hash_dim * hidden_mult
         h_half = hash_dim * (hidden_mult // 2)
+        # +2: 近傍距離の要約統計量(平均・最大, log1p変換済み)をcorrectionの入力に追加する
         self.correction = nn.Sequential(
-            nn.Linear(hash_dim * 2, h),
+            nn.Linear(hash_dim * 2 + 2, h),
             nn.LayerNorm(h),
             GEGLUAct(),
             nn.Linear(h_half, h),
@@ -435,29 +446,51 @@ class CausalKNNContext(nn.Module):
             GEGLUAct(),
             nn.Linear(h_half, hash_dim),
         )
+        # 近傍距離の要約統計量から correction 全体の寄与度を直接ゲートする。
+        # correction自身にもdist統計量は入力されているが、残差全体へのスケールという形で
+        # 明示的に「近傍が遠ければ補正を弱める」経路を用意した方が、ネットワーク任せの暗黙学習
+        # よりも疎な領域での過学習的な誤補正(=ノイズ)を安定して抑えられる。
+        # weight=0, bias=+4 で初期化し、学習初期はgate≈sigmoid(4)=0.982(ほぼ素通し)から開始して
+        # 勾配を通じて疎な領域だけ弱めることを学習させる。
+        self.gate = nn.Linear(2, 1)
+        with torch.no_grad():
+            self.gate.weight.zero_()
+            self.gate.bias.fill_(4.0)
 
     def _get_temp(self) -> torch.Tensor:
         return self.log_temperature.exp().clamp(min=1e-2, max=10.0)
 
     def _aggregate(self, query_pos: torch.Tensor, key_pos: torch.Tensor,
-                   key_feats: torch.Tensor) -> torch.Tensor:
-        """query_pos の各点に対して key_pos の中から K近傍を温度付き softmax で集約。"""
+                   key_feats: torch.Tensor):
+        """query_pos の各点に対して key_pos の中から K近傍を温度付き softmax で集約。
+        戻り値: (集約特徴 [C, D], 距離統計量 [C, 2] = (平均距離, 最大距離) 生値・未変換)。
+        """
         M = key_pos.shape[0]
         if M == 0:
-            return torch.zeros(query_pos.shape[0], key_feats.shape[-1],
+            feat = torch.zeros(query_pos.shape[0], key_feats.shape[-1],
                                device=query_pos.device)
+            dist_stats = torch.full((query_pos.shape[0], 2), self.NO_NEIGHBOR_DIST,
+                                    device=query_pos.device)
+            return feat, dist_stats
         K_eff = min(self.K, M)
         temp = self._get_temp()
         dists = torch.cdist(query_pos, key_pos)                          # [C, M]
         topk_dists, topk_idx = dists.topk(K_eff, largest=False, dim=-1) # [C, K]
         w = torch.softmax(-topk_dists / temp, dim=-1)                   # [C, K]
-        return (key_feats[topk_idx] * w.unsqueeze(-1)).sum(1)           # [C, D]
+        feat = (key_feats[topk_idx] * w.unsqueeze(-1)).sum(1)           # [C, D]
+        dist_stats = torch.stack(
+            [topk_dists.mean(dim=-1), topk_dists.max(dim=-1).values], dim=-1)  # [C, 2]
+        return feat, dist_stats
 
     def _aggregate_causal(self, hash_feats: torch.Tensor, anchor_pos: torch.Tensor,
                           chunk_size: int) -> torch.Tensor:
-        """クロスチャンク lookback + チャンク内因果集約。fusion は適用しない。"""
+        """クロスチャンク lookback + チャンク内因果集約。fusion は適用しない。
+        戻り値は [N, D+2]: 先頭D列が集約特徴、末尾2列が近傍距離の要約統計量
+        (平均距離, 最大距離をlog1p変換した値)。apply_fusionがこれをそのままcorrectionに渡す。
+        """
         N, D = hash_feats.shape
         causal_ctx = torch.zeros_like(hash_feats)
+        dist_out = torch.full((N, 2), self.NO_NEIGHBOR_DIST, device=hash_feats.device)
         temp = self._get_temp()
 
         for s in range(0, N, chunk_size):
@@ -469,13 +502,14 @@ class CausalKNNContext(nn.Module):
             # ── クロスチャンク: 直近 max_lookback 件から集約 ──
             if s > 0:
                 prev_start = max(0, s - self.max_lookback)
-                ctx_prev = self._aggregate(
+                ctx_prev, dist_prev = self._aggregate(
                     chunk_pos,
                     anchor_pos[prev_start:s],
                     hash_feats[prev_start:s],
-                )  # [C, D]
+                )  # [C, D], [C, 2]
             else:
                 ctx_prev = torch.zeros(C, D, device=hash_feats.device)
+                dist_prev = torch.full((C, 2), self.NO_NEIGHBOR_DIST, device=hash_feats.device)
 
             # ── チャンク内因果集約 (上三角マスクで自分より後ろを除外) ──
             if C > 1:
@@ -487,34 +521,64 @@ class CausalKNNContext(nn.Module):
                 K_eff = min(self.K, C - 1)
                 topk_dists, topk_idx = dists.topk(K_eff, largest=False, dim=-1)
                 valid = topk_dists < 1e9
+                # NaN-gradient guard: dividing the raw +inf entries of topk_dists by temp (even
+                # though torch.where discards that branch in the forward pass) still back-props
+                # inf/temp^2 into temp for those positions; torch.where's backward then multiplies
+                # that by its (correctly) zero mask, and 0*inf=NaN poisons log_temperature's whole
+                # gradient every time any row has fewer than K valid causal neighbors (i.e. whenever
+                # a chunk's first few anchors are reached) -- this is a very likely contributor to
+                # the catastrophic NaN-divergence runs seen earlier. Sanitize topk_dists to a finite
+                # value before the division so the discarded branch never produces inf/nan at all.
+                safe_topk_dists = torch.where(valid, topk_dists, torch.zeros_like(topk_dists))
                 w = torch.where(
                     valid,
                     torch.softmax(
-                        torch.where(valid, -topk_dists / temp,
+                        torch.where(valid, -safe_topk_dists / temp,
                                     torch.full_like(topk_dists, -1e9)), dim=-1),
                     torch.zeros_like(topk_dists))
                 ctx_intra = (chunk_feats[topk_idx] * w.unsqueeze(-1)).sum(1)
+
+                # 距離統計量は valid な近傍のみで計算し、1件も無い行は NO_NEIGHBOR_DIST
+                any_valid = valid.any(dim=-1)
+                n_valid = valid.sum(dim=-1).clamp(min=1)
+                safe_dists = torch.where(valid, topk_dists, torch.zeros_like(topk_dists))
+                mean_d = (safe_dists * valid).sum(dim=-1) / n_valid
+                max_d = torch.where(valid, topk_dists, torch.full_like(topk_dists, -1.0)).max(dim=-1).values
+                mean_d = torch.where(any_valid, mean_d, torch.full_like(mean_d, self.NO_NEIGHBOR_DIST))
+                max_d = torch.where(any_valid, max_d, torch.full_like(max_d, self.NO_NEIGHBOR_DIST))
+                dist_intra = torch.stack([mean_d, max_d], dim=-1)
             else:
                 ctx_intra = torch.zeros(C, D, device=hash_feats.device)
+                dist_intra = torch.full((C, 2), self.NO_NEIGHBOR_DIST, device=hash_feats.device)
 
             # クロスチャンクとチャンク内を平均
             has_prev  = s > 0
             has_intra = C > 1
             if has_prev and has_intra:
                 causal_ctx[s:e] = (ctx_prev + ctx_intra) / 2
+                dist_out[s:e] = (dist_prev + dist_intra) / 2
             elif has_prev:
                 causal_ctx[s:e] = ctx_prev
+                dist_out[s:e] = dist_prev
             else:
                 causal_ctx[s:e] = ctx_intra
+                dist_out[s:e] = dist_intra
 
-        return causal_ctx
+        dist_out = torch.log1p(dist_out.clamp(min=0))
+        return torch.cat([causal_ctx, dist_out], dim=-1)
 
     def apply_fusion(self, hash_feats: torch.Tensor, causal_ctx: torch.Tensor) -> torch.Tensor:
         """残差 + correction で hash_feats を精製する。renderer から直接呼ばれる。
-        output = hash_feats + correction(cat([norm(hash_feats), causal_ctx]))
+        causal_ctx は [N, D+2]（末尾2列が近傍距離の要約統計量）。
+        output = hash_feats + gate(dist_stats) * correction(cat([norm(hash_feats), causal_ctx]))
+        gate は近傍距離の要約統計量のみから計算し、近傍が実際には遠い(=低密度領域で信頼できない
+        文脈)ほど補正の寄与を弱める。アンカー位置はRENOで送信済みなので復号側でも再計算可能。
         """
-        return hash_feats + self.correction(
+        dist_feats = causal_ctx[..., -2:]
+        gate = torch.sigmoid(self.gate(dist_feats))
+        correction_out = self.correction(
             torch.cat([self.norm(hash_feats), causal_ctx], dim=-1))
+        return hash_feats + gate * correction_out
 
     def aggregate_only(self, hash_feats: torch.Tensor, anchor_pos: torch.Tensor,
                        chunk_size: int = 3000) -> torch.Tensor:

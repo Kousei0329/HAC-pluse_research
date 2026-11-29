@@ -298,7 +298,10 @@ def training(args_param, dataset, opt, pipe, dataset_name, testing_iterations, s
                 # a permanent hole out of the scene. Use an EMA of the measured bpp instead so the
                 # price the mask sees moves smoothly, while RENO itself still trains on the raw signal.
                 anchor_count_soft = gaussians.get_mask_anchor.sum()
-                loss = loss + args_param.lmbda * (_reno_avg_bpp_ema * anchor_count_soft / denom)
+                _eff_anchor_rate_weight = args_param.anchor_rate_weight
+                if args_param.anchor_rate_delay and iteration < opt.update_until:
+                    _eff_anchor_rate_weight = 0.0
+                loss = loss + args_param.lmbda * _eff_anchor_rate_weight * (_reno_avg_bpp_ema * anchor_count_soft / denom)
 
                 if iteration % 1000 == 0:
                     logger.info(f"\n-----[ITER {iteration}] RENO anchor rate term: avg_bpp_per_anchor={_reno_avg_bpp_ema:.4f} (raw={_reno_avg_bpp:.4f}), anchor_count_soft={anchor_count_soft.item():.1f}-----")
@@ -682,7 +685,7 @@ def render_set(model_path, name, iteration, views, gaussians, pipeline, backgrou
         psnr_list.append(psnr_view)
 
         # error maps
-        errormap = (rendering - gt).abs()
+        errormap = (rendering - gt.to(rendering.device)).abs()
 
 
         name_list.append('{0:05d}'.format(idx) + ".png")
@@ -873,6 +876,8 @@ if __name__ == "__main__":
     parser.add_argument("--log2_2D", type=int, default = 15)
     parser.add_argument("--n_features", type=int, default = 4)
     parser.add_argument("--lmbda", type=float, default = 0.001)
+    parser.add_argument("--anchor_rate_weight", type=float, default=1.0, help="RENOのbpp*anchor数で課されるレートペナルティ項(損失内のanchor_count_soft項)だけに掛ける係数。feat/scaling/offsets側のレート(bit_per_param)には影響しない。1.0未満にするとanchor数の刈り込み圧力だけを弱め、疎な領域で細い構造が消えやすいシーンでanchorを多く残す効果を狙う(既定1.0=従来通り)。")
+    parser.add_argument("--anchor_rate_delay", action="store_true", default=False, help="anchor_rate_weightをiteration<update_untilの成長フェーズでは0にし、update_until以降だけ指定値を適用する。成長フェーズでレートペナルティにより刈られたanchorは密度勾配ベースの成長が止まった後は二度と復活しないため、成長フェーズは完全にdistortion駆動で探索させ、圧縮フェーズでのみ目標サイズまで絞り込む狙い。")
 
     parser.add_argument("--plane_fusion", type=str, default='concat', choices=['concat', 'hadamard', 'sum'],
                         help='How to combine the xy/xz/yz 2D hash-grid planes: '
@@ -883,7 +888,9 @@ if __name__ == "__main__":
                         help='Enable SE-Net style content-based gating across each hash grid\'s '
                              'resolution levels (xyz/xy/xz/yz independently) before concatenation, '
                              'conditioned on each level\'s own activation and known resolution')
-    
+    parser.add_argument('--no_use_level_gate', dest='use_level_gate', action='store_false',
+                        help='Disable use_level_gate (baseline/ablation)')
+
     
     parser.add_argument("--use_gated_mlp", action='store_true', default=False, help='Use gated MLP for channel context')
     parser.add_argument("--use_spatial_context", action='store_true', default=False, help='Use spatial context module for hash features')

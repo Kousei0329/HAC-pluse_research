@@ -79,8 +79,9 @@ def generate_neural_gaussians(viewpoint_camera, pc : GaussianModel, visible_mask
 
                 _vis_mpos  = _mask_idx[visible_mask]
                 _vis_inmsk = _vis_mpos >= 0
-                _ctx_dim   = _ctx_msk.shape[-1]
-                feat_ctx_render = torch.zeros(anchor.shape[0], _ctx_dim, device=anchor.device)
+                # apply_fusionの出力は常にhash_dim幅(causal_ctxは距離統計量を含むため幅が異なる)
+                _hf_dim    = _hf_srt.shape[-1]
+                feat_ctx_render = torch.zeros(anchor.shape[0], _hf_dim, device=anchor.device)
                 if _vis_inmsk.any():
                     _vis_hf = pc.calc_interp_feat(anchor[_vis_inmsk])
                     _vis_ctx = _ctx_msk[_vis_mpos[_vis_inmsk]]
