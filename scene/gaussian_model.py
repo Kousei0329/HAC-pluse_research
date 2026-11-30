@@ -567,6 +567,22 @@ class CausalKNNContext(nn.Module):
         dist_out = torch.log1p(dist_out.clamp(min=0))
         return torch.cat([causal_ctx, dist_out], dim=-1)
 
+    def apply_fusion_chunked(self, hash_feats: torch.Tensor, causal_ctx: torch.Tensor,
+                              chunk_size: int = 3000) -> torch.Tensor:
+        """apply_fusion, chunked over anchors so the full anchor set never has to pass through
+        `correction` (LayerNorm + MLP) in a single allocation. Same OOM risk as forward()'s own
+        anchor loop, just with a precomputed causal_ctx -- callers that already have the full
+        (un-chunked) hash_feats/causal_ctx for the whole anchor set should use this instead of
+        calling apply_fusion directly, or large scenes (e.g. mipnerf360 bicycle/garden) can OOM
+        here well before hitting the 24GB card limit anywhere else.
+        """
+        N = hash_feats.shape[0]
+        out = torch.empty_like(hash_feats)
+        for s in range(0, N, chunk_size):
+            e = min(s + chunk_size, N)
+            out[s:e] = self.apply_fusion(hash_feats[s:e], causal_ctx[s:e])
+        return out
+
     def apply_fusion(self, hash_feats: torch.Tensor, causal_ctx: torch.Tensor) -> torch.Tensor:
         """残差 + correction で hash_feats を精製する。renderer から直接呼ばれる。
         causal_ctx は [N, D+2]（末尾2列が近傍距離の要約統計量）。
@@ -984,7 +1000,7 @@ class GaussianModel(nn.Module):
             anchor_sorted = _anchor[sorted_indices]
             hash_feats = self.calc_interp_feat(anchor_sorted)
             causal_ctx = self.causal_knn.aggregate_only(hash_feats, anchor_sorted, chunk_size=MAX_batch_size)
-            feat_context_no_cond = self.causal_knn.apply_fusion(hash_feats, causal_ctx)[unsort_indices]
+            feat_context_no_cond = self.causal_knn.apply_fusion_chunked(hash_feats, causal_ctx, chunk_size=MAX_batch_size)[unsort_indices]
         else:
             feat_context_no_cond = self.calc_interp_feat(_anchor)
 
@@ -997,10 +1013,10 @@ class GaussianModel(nn.Module):
         offsets_full = offsets_full * _mask.repeat(1, 1, 3).to(offsets_full.dtype)
 
         if self.use_causal_knn:
-            hash_feats_cond = self.calc_interp_feat(anchor_sorted, grid_scaling[sorted_indices], offsets_full[sorted_indices])
-            feat_context_with_scale_offset = self.causal_knn.apply_fusion(hash_feats_cond, causal_ctx)[unsort_indices]
+            hash_feats_cond = self.calc_interp_feat_chunked(anchor_sorted, grid_scaling[sorted_indices], offsets_full[sorted_indices], chunk_size=MAX_batch_size)
+            feat_context_with_scale_offset = self.causal_knn.apply_fusion_chunked(hash_feats_cond, causal_ctx, chunk_size=MAX_batch_size)[unsort_indices]
         else:
-            feat_context_with_scale_offset = self.calc_interp_feat(_anchor, grid_scaling, offsets_full)
+            feat_context_with_scale_offset = self.calc_interp_feat_chunked(_anchor, grid_scaling, offsets_full, chunk_size=MAX_batch_size)
 
         mean, scale, prob, _, _, _, _, _, _, _ = \
             torch.split(self.get_grid_mlp(feat_context_with_scale_offset), split_size_or_sections=[self.feat_dim, self.feat_dim, self.feat_dim, 6, 6, 3*self.n_offsets, 3*self.n_offsets, 1, 1, 1], dim=-1)
@@ -1092,7 +1108,7 @@ class GaussianModel(nn.Module):
                 # original anchor order once here so the per-iteration loop can chunk in that
                 # order directly (apply_fusion/calc_interp_feat are pure per-anchor ops, so this
                 # is exact -- no re-sorting needed per chunk).
-                feat_context_no_cond = self.causal_knn.apply_fusion(hash_feats, causal_ctx_sorted)[unsort_indices].detach()
+                feat_context_no_cond = self.causal_knn.apply_fusion_chunked(hash_feats, causal_ctx_sorted, chunk_size=MAX_batch_size)[unsort_indices].detach()
                 causal_ctx = causal_ctx_sorted[unsort_indices].detach()
             else:
                 feat_context_no_cond = self.calc_interp_feat(_anchor).detach()
@@ -1511,6 +1527,36 @@ class GaussianModel(nn.Module):
                 anchor_feat,
             )
         return features
+
+    def calc_interp_feat_chunked(self, x, anchor_scale=None, anchor_offset=None, anchor_feat=None,
+                                  chunk_size: int = 3000):
+        """calc_interp_feat, chunked over anchors. calc_interp_feat is a pure per-anchor op (no
+        cross-anchor mixing -- same reasoning conduct_encoding/conduct_decoding already rely on),
+        so this is exact. anchor_cond_norm's offset_proj MLP (the conditioned branch, used
+        whenever any of anchor_scale/anchor_offset/anchor_feat is given) is the actual memory
+        driver on large scenes: diagnose_feat_calibration/compute_total_bits/estimate_final_bits
+        call the conditioned calc_interp_feat on the *entire* anchor set at once (unlike
+        conduct_encoding/conduct_decoding, which already chunk it), and can OOM there on scenes
+        with enough anchors (e.g. mipnerf360 bicycle at low lambda) even after apply_fusion is
+        chunked. The unconditioned branch is just the hash-grid lookup and isn't the memory
+        driver here, so skip chunking overhead when no conditioning tensor is given.
+        """
+        if anchor_scale is None and anchor_offset is None and anchor_feat is None:
+            return self.calc_interp_feat(x)
+        N = x.shape[0]
+        out = None
+        for s in range(0, N, chunk_size):
+            e = min(s + chunk_size, N)
+            chunk = self.calc_interp_feat(
+                x[s:e],
+                anchor_scale[s:e] if anchor_scale is not None else None,
+                anchor_offset[s:e] if anchor_offset is not None else None,
+                anchor_feat[s:e] if anchor_feat is not None else None,
+            )
+            if out is None:
+                out = torch.empty(N, chunk.shape[-1], dtype=chunk.dtype, device=chunk.device)
+            out[s:e] = chunk
+        return out
 
     @property
     def set_anchor(self, new_anchor):
@@ -2174,19 +2220,21 @@ class GaussianModel(nn.Module):
             # so stage 2 can condition on scaling/offset via FiLM (AnchorCondNorm).
             hash_feats = self.calc_interp_feat(anchor_sorted)
             causal_ctx = self.causal_knn.aggregate_only(hash_feats, anchor_sorted, chunk_size=MAX_batch_size)
-            feat_context_no_cond = self.causal_knn.apply_fusion(hash_feats, causal_ctx)[unsort_indices]
-            hash_feats_cond = self.calc_interp_feat(
+            feat_context_no_cond = self.causal_knn.apply_fusion_chunked(hash_feats, causal_ctx, chunk_size=MAX_batch_size)[unsort_indices]
+            hash_feats_cond = self.calc_interp_feat_chunked(
                 anchor_sorted,
                 _scaling[sorted_indices],
                 _grid_offsets_masked[sorted_indices],
+                chunk_size=MAX_batch_size,
             )
-            feat_context_with_scale_offset = self.causal_knn.apply_fusion(hash_feats_cond, causal_ctx)[unsort_indices]
+            feat_context_with_scale_offset = self.causal_knn.apply_fusion_chunked(hash_feats_cond, causal_ctx, chunk_size=MAX_batch_size)[unsort_indices]
         else:
             feat_context_no_cond = self.calc_interp_feat(anchor_sorted)[unsort_indices]
-            feat_context_with_scale_offset = self.calc_interp_feat(
+            feat_context_with_scale_offset = self.calc_interp_feat_chunked(
                 anchor_sorted,
                 _scaling[sorted_indices],
                 _grid_offsets_masked[sorted_indices],
+                chunk_size=MAX_batch_size,
             )[unsort_indices]
 
         # MLP + entropy を chunk で処理して OOM を回避
@@ -2275,7 +2323,7 @@ class GaussianModel(nn.Module):
             anchor_sorted = _anchor[sorted_indices]
             hash_feats = self.calc_interp_feat(anchor_sorted)
             causal_ctx = self.causal_knn.aggregate_only(hash_feats, anchor_sorted, chunk_size=MAX_batch_size)
-            feat_context_no_cond = self.causal_knn.apply_fusion(hash_feats, causal_ctx)[unsort_indices]
+            feat_context_no_cond = self.causal_knn.apply_fusion_chunked(hash_feats, causal_ctx, chunk_size=MAX_batch_size)[unsort_indices]
         else:
             feat_context_no_cond = self.calc_interp_feat(_anchor)
 
@@ -2291,8 +2339,12 @@ class GaussianModel(nn.Module):
         # the same actually-quantized values conduct_encoding() will condition on (and transmit),
         # not on the raw continuous parameters -- otherwise this estimate and the real encoded
         # size diverge whenever AnchorCondNorm's FiLM conditioning is actually live.
-        grid_scaling = (STE_multistep.apply(_scaling, Q_scaling, self.get_scaling.mean())).detach()
-        offsets_full = (STE_multistep.apply(_grid_offsets, Q_offsets.unsqueeze(1), self._offset.mean())).detach()
+        # Median, not mean, as the clamp-window center -- see the matching fix (and its
+        # rationale) on _feat's STE_multistep call below; the same few-outliers-poison-the-mean
+        # failure mode applies here in principle, even though it hasn't been observed to
+        # actually inflate scaling/offsets' estimates the way it did for feat.
+        grid_scaling = (STE_multistep.apply(_scaling, Q_scaling, self.get_scaling.median())).detach()
+        offsets_full = (STE_multistep.apply(_grid_offsets, Q_offsets.unsqueeze(1), self._offset.median())).detach()
         # Zero out pruned (masked-off) offset slots, matching conduct_encoding()'s
         # `offsets[~mask] = 0.0` -- these slots are never trained against any rendering loss, so
         # their raw parameter value is unconstrained garbage; conditioning on it (instead of the 0
@@ -2301,8 +2353,8 @@ class GaussianModel(nn.Module):
         offsets_full = offsets_full * _mask.repeat(1, 1, 3).to(offsets_full.dtype)
 
         if self.use_causal_knn:
-            hash_feats_cond = self.calc_interp_feat(anchor_sorted, grid_scaling[sorted_indices], offsets_full[sorted_indices])
-            feat_context_with_scale_offset = self.causal_knn.apply_fusion(hash_feats_cond, causal_ctx)[unsort_indices]
+            hash_feats_cond = self.calc_interp_feat_chunked(anchor_sorted, grid_scaling[sorted_indices], offsets_full[sorted_indices], chunk_size=MAX_batch_size)
+            feat_context_with_scale_offset = self.causal_knn.apply_fusion_chunked(hash_feats_cond, causal_ctx, chunk_size=MAX_batch_size)[unsort_indices]
             print(f"[DEBUG2 estimate_final_bits] hash_feats: {hash_feats.mean().item():.4f}/{hash_feats.std().item():.4f} "
                   f"causal_ctx: {causal_ctx.mean().item():.4f}/{causal_ctx.std().item():.4f} "
                   f"grid_scaling: {grid_scaling.mean().item():.4f}/{grid_scaling.std().item():.4f} "
@@ -2311,7 +2363,7 @@ class GaussianModel(nn.Module):
                   f"feat_ctx_wso: {feat_context_with_scale_offset.mean().item():.4f}/{feat_context_with_scale_offset.std().item():.4f} "
                   f"N_anchor={anchor_sorted.shape[0]}")
         else:
-            feat_context_with_scale_offset = self.calc_interp_feat(_anchor, grid_scaling, offsets_full)
+            feat_context_with_scale_offset = self.calc_interp_feat_chunked(_anchor, grid_scaling, offsets_full, chunk_size=MAX_batch_size)
 
         mean, scale, prob, _, _, _, _, _, _, _ = \
             torch.split(self.get_grid_mlp(feat_context_with_scale_offset), split_size_or_sections=[self.feat_dim, self.feat_dim, self.feat_dim, 6, 6, 3*self.n_offsets, 3*self.n_offsets, 1, 1, 1], dim=-1)
@@ -2319,7 +2371,22 @@ class GaussianModel(nn.Module):
         # context, never the FiLM-conditioned one.
         Q_feat_adj = Q_feat_adj_no_cond
         Q_feat = torch.clamp(Q_feat * (1 + torch.tanh(Q_feat_adj)), min=0.0001)
-        _feat = (STE_multistep.apply(_feat, Q_feat, self._anchor_feat.mean())).detach()
+        # Use _feat's MEDIAN (not mean) as STE_multistep's clamp-window center. A handful of
+        # anchors (observed: 119 out of ~20.5M (anchor, feat-channel) entries, 17 distinct
+        # anchors, on BungeeNeRF/amsterdam lambda=0.005) can carry astronomically large raw
+        # _anchor_feat values (up to ~3e13) after decoded_version=True reconstruction, while
+        # still rendering fine -- whatever consumes this feature for color/opacity apparently
+        # saturates against such extreme inputs, but estimate_final_bits() has no such
+        # saturation. A plain mean() over the whole tensor is dominated by these few outliers
+        # (mean ends up ~1.14e8 here), dragging STE_multistep's clamp window (input_mean +/-
+        # 15000*Q) so far from the ~20.47M normal (near-zero) elements' true range that nearly
+        # ALL of them get clamped to the same far-away window edge instead of just the outliers
+        # -- inflating this estimate by orders of magnitude (53.8MB reported vs an actual
+        # on-disk bitstream of 11MB for this checkpoint). The median is insensitive to a
+        # handful of outliers among millions of elements, so it keeps the clamp window centered
+        # on the true typical value and lets the window correctly clamp the outliers down
+        # instead. conduct_encoding()/conduct_decoding() are not touched by this fix.
+        _feat = (STE_multistep.apply(_feat, Q_feat, _feat.median())).detach()
         print(f"[DEBUG estimate_final_bits] mean: {mean.mean().item():.4f}/{mean.std().item():.4f} "
               f"scale: {scale.mean().item():.4f}/{scale.std().item():.4f} "
               f"prob: {prob.mean().item():.4f}/{prob.std().item():.4f} "
@@ -2437,7 +2504,7 @@ class GaussianModel(nn.Module):
         if self.use_causal_knn:
             _hash_feats_all = self.calc_interp_feat(_anchor)
             causal_ctx_all = self.causal_knn.aggregate_only(_hash_feats_all, _anchor, chunk_size=MAX_batch_size)
-            all_feat_context_no_cond = self.causal_knn.apply_fusion(_hash_feats_all, causal_ctx_all)
+            all_feat_context_no_cond = self.causal_knn.apply_fusion_chunked(_hash_feats_all, causal_ctx_all, chunk_size=MAX_batch_size)
             print(f"[DEBUG2 conduct_encoding] hash_feats: {_hash_feats_all.mean().item():.4f}/{_hash_feats_all.std().item():.4f} "
                   f"causal_ctx: {causal_ctx_all.mean().item():.4f}/{causal_ctx_all.std().item():.4f} "
                   f"N_anchor={_anchor.shape[0]}")
@@ -2754,7 +2821,7 @@ class GaussianModel(nn.Module):
         if self.use_causal_knn:
             _hash_feats_all_dec = self.calc_interp_feat(anchor_decoded)
             causal_ctx_all_dec = self.causal_knn.aggregate_only(_hash_feats_all_dec, anchor_decoded, chunk_size=MAX_batch_size)
-            all_feat_context_no_cond_dec = self.causal_knn.apply_fusion(_hash_feats_all_dec, causal_ctx_all_dec)
+            all_feat_context_no_cond_dec = self.causal_knn.apply_fusion_chunked(_hash_feats_all_dec, causal_ctx_all_dec, chunk_size=MAX_batch_size)
 
         for s in range(steps):
 

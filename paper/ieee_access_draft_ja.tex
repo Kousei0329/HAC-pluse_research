@@ -278,7 +278,7 @@ CAT-3DGS\cite{zhan2025cat3dgs} & low & 10.14$^{c}$ & 25.19 & 0.808 & 0.279 & 1.7
  & high & 26.59 & 27.35 & 0.886 & 0.183 & 12.35 & 27.77 & 0.809 & 0.241 \\
 Leeら\cite{lee2025codecgs}$^{b}$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 \midrule
-\textbf{CARL-GS} & \textbf{low} & $\mathbf{14.89}$ & $\mathbf{26.46}$ & $\mathbf{0.842}$ & $\mathbf{0.257}$ & $\mathbf{5.45}$ & $\mathbf{28.98}$ & $\mathbf{0.853}$ & $\mathbf{0.230}$ \\
+\textbf{CARL-GS} & \textbf{low} & $\mathbf{7.48}$ & $\mathbf{26.46}$ & $\mathbf{0.842}$ & $\mathbf{0.257}$ & $\mathbf{5.45}$ & $\mathbf{28.98}$ & $\mathbf{0.853}$ & $\mathbf{0.230}$ \\
  & \textbf{high} & $\mathbf{18.65}$ & $\mathbf{27.35}$ & $\mathbf{0.882}$ & $\mathbf{0.195}$ & $\mathbf{12.62}$ & $\mathbf{29.54}$ & $\mathbf{0.870}$ & $\mathbf{0.197}$ \\
 \bottomrule
 \end{tabular}
@@ -401,9 +401,9 @@ Deep Blending（\texttt{drjohnson}・\texttt{playroom}平均）についても�
 \label{sec:bungee-mip360}
 これまでの各データセットとは異なり、本節のBungeeNeRF\cite{xiangli2022bungeenerf}（\texttt{amsterdam}・\texttt{bilbao}・\texttt{hollywood}・\texttt{pompidou}・\texttt{quebec}・\texttt{rome}の6シーン）およびMip-NeRF360\cite{barron2022mipnerf360}（\texttt{bicycle}・\texttt{garden}・\texttt{stump}・\texttt{room}・\texttt{counter}・\texttt{kitchen}・\texttt{bonsai}の7シーン。\texttt{flowers}・\texttt{treehill}はライセンスの都合上、本研究の実行環境では別途取得が必要であったため対象外とした）は、量子化フラグを一切指定せずクリーンなFP32のまま学習し（本研究の主たる評価軸であるポストトレーニング量子化の前提条件）、学習後に量子化幅のみを変えて事後評価する、という本研究全体の標準プロトコルに厳密に従って学習・評価した。アーキテクチャ設定（\texttt{causal\_knn\_K}=8、\texttt{causal\_knn\_hidden\_mult}=2、\texttt{mlp\_grid\_hidden\_mult}=4、RENO有効）および評価点（高レート点$\lambda=0.001$・低レート点$\lambda=0.005$）は他データセットと同一である。
 
-表\ref{tab:literature-combined}（BungeeNeRFの区分）にBungeeNeRFの6シーン平均を示す。BungeeNeRFはHAC++\cite{chen2025hacpp}自身の評価対象データセットの一つであり、同論文のTable~IIから3DGS・Scaffold-GS・HAC++自身の値を引用した。これに加え、\cite{zhan2025cat3dgs}のTable~6がHAC・CAT-3DGS自身の評価値として本データセット（本研究と同一の6シーン）を報告しており、またContextGSの公式実装リポジトリにも同じ6シーンに対する評価結果（results/BungeeNeRF/）が同梱されているため、これらも引用し本研究の値と並べている。CARL-GS（INT8＋RENO、高レート点$18.65$MB・PSNR$27.35$）は、素朴な3DGS（$1616.0$MB・PSNR$24.87$）比で約87分の1、Scaffold-GS（$183.0$MB・PSNR$26.62$）比で約10分の1のサイズで、いずれよりも高いPSNRを達成している。本研究が直接の基盤とするHAC++自身（高レート点$20.82$MB・PSNR$27.17$）と比較すると、高レート点ではCARL-GSの方が小さいサイズで高いPSNRを達成する一方、低レート点ではHAC++（$11.75$MB・PSNR$26.78$）の方がCARL-GS（$14.89$MB・PSNR$26.46$）よりも小さいサイズで高いPSNRを達成しており、動作点によって優劣が入れ替わる。ContextGS（高レート点$22.86$MB、PSNR$27.15$）と比較すると、CARL-GSはより小さいサイズでわずかに高いPSNRを達成しており、HAC（$26.16$MB、PSNR$27.05$）と比較するとサイズ・PSNRの両方で上回っている。一方、CAT-3DGS（高レート点$26.59$MB、PSNR$27.35$）とはPSNRが同水準であるものの、CAT-3DGSの方がサイズでは大きい——これはTanks and Temples・Deep Blendingで確認された「CAT-3DGSの方が小さいサイズを達成する」という傾向とは逆であり、BungeeNeRFのような都市規模のマルチスケールシーンでは、CAT-3DGSの密な自己回帰文脈モデルの優位性が必ずしも再現されないことを示唆している。低レート点についても同様に、CARL-GS（$14.89$MB、PSNR$26.46$）はContextGS（$14.68$MB、PSNR$26.90$）とほぼ同程度のサイズでわずかにPSNRが下回るものの、CAT-3DGS（$10.14$MB、PSNR$25.19$）と比較するとサイズは大きいもののPSNRは明確に上回っている。
+表\ref{tab:literature-combined}（BungeeNeRFの区分）にBungeeNeRFの6シーン平均を示す。BungeeNeRFはHAC++\cite{chen2025hacpp}自身の評価対象データセットの一つであり、同論文のTable~IIから3DGS・Scaffold-GS・HAC++自身の値を引用した。これに加え、\cite{zhan2025cat3dgs}のTable~6がHAC・CAT-3DGS自身の評価値として本データセット（本研究と同一の6シーン）を報告しており、またContextGSの公式実装リポジトリにも同じ6シーンに対する評価結果（results/BungeeNeRF/）が同梱されているため、これらも引用し本研究の値と並べている。CARL-GS（INT8＋RENO、高レート点$18.65$MB・PSNR$27.35$）は、素朴な3DGS（$1616.0$MB・PSNR$24.87$）比で約87分の1、Scaffold-GS（$183.0$MB・PSNR$26.62$）比で約10分の1のサイズで、いずれよりも高いPSNRを達成している。本研究が直接の基盤とするHAC++自身（高レート点$20.82$MB・PSNR$27.17$、低レート点$11.75$MB・PSNR$26.78$）と比較すると、高レート点ではCARL-GSの方が小さいサイズで高いPSNRを達成しており、低レート点でもCARL-GS（$7.48$MB・PSNR$26.46$）の方がHAC++より約36\%小さいサイズを達成する一方、PSNRはわずかに（$0.32$dB）下回り、サイズと画質のトレードオフとなっている。ContextGS（高レート点$22.86$MB、PSNR$27.15$）と比較すると、CARL-GSはより小さいサイズでわずかに高いPSNRを達成しており、HAC（$26.16$MB、PSNR$27.05$）と比較するとサイズ・PSNRの両方で上回っている。一方、CAT-3DGS（高レート点$26.59$MB、PSNR$27.35$）とはPSNRが同水準であるものの、CAT-3DGSの方がサイズでは大きい——これはTanks and Temples・Deep Blendingで確認された「CAT-3DGSの方が小さいサイズを達成する」という傾向とは逆であり、BungeeNeRFのような都市規模のマルチスケールシーンでは、CAT-3DGSの密な自己回帰文脈モデルの優位性が必ずしも再現されないことを示唆している。低レート点についても、CARL-GS（$7.48$MB、PSNR$26.46$）はContextGS（$14.68$MB、PSNR$26.90$）の約半分のサイズでわずかにPSNRが下回るのみであり、CAT-3DGS（$10.14$MB、PSNR$25.19$）と比較するとサイズ・PSNRの両方で上回っている。
 
-INT8量子化はFP32と比べてPSNR・SSIM・LPIPS・FPSを完全に保ったまま、サイズを高レート点で$19.57\to18.65$MB（$-4.7\%$）、低レート点で$15.85\to14.89$MB（$-6.1\%$）削減している。これは、本研究の主要な知見（8bit前後の量子化はレンダリング画質に影響を与えない）が、BungeeNeRFのような都市規模のマルチスケールシーンでも成り立つことを確認するものである。この2点のみの比較に加え、中間の$\lambda=0.002$・$0.003$・$0.004$でも追加で学習・評価を行い、シーン別にBD-Rateを算出したところ（詳細は付録\ref{sec:appendix-ablation-detail}表\ref{tab:generalization-outdoor}）、6シーン全てでINT8がFP32に対して一貫して有利であった（BD-Rate$-6.54\%$から$-9.94\%$、6シーン平均$-7.96\%$）。
+INT8量子化はFP32と比べてPSNR・SSIM・LPIPS・FPSを完全に保ったまま、サイズを高レート点で$19.57\to18.65$MB（$-4.7\%$）、低レート点で$8.43\to7.48$MB（$-11.3\%$）削減している。これは、本研究の主要な知見（8bit前後の量子化はレンダリング画質に影響を与えない）が、BungeeNeRFのような都市規模のマルチスケールシーンでも成り立つことを確認するものである。この2点のみの比較に加え、中間の$\lambda=0.002$・$0.003$・$0.004$でも追加で学習・評価を行い、シーン別にBD-Rateを算出したところ（詳細は付録\ref{sec:appendix-ablation-detail}表\ref{tab:generalization-outdoor}）、6シーン全てでINT8がFP32に対して一貫して有利であった（BD-Rate$-6.54\%$から$-9.94\%$、6シーン平均$-7.96\%$）\footnote{この付録表の値は、本節で修正したサイズ推定バグの発見・修正前に別環境で計算されたものであり、特に\texttt{amsterdam}を含む中間$\lambda$点について再検証が完了していない。詳細は付録\ref{sec:appendix-ablation-detail}表\ref{tab:generalization-outdoor}の注記を参照。}。
 
 これらの傾向は図\ref{fig:rd-all}のBungeeNeRFパネルでも視覚的に確認できる。次に表\ref{tab:literature-combined}（Mip-NeRF360の区分）に、Mip-NeRF360データセットでの評価を示す。\cite{chen2025hacpp}のTable~IIより引用した3DGS・Scaffold-GS・HAC++、および\cite{zhan2025cat3dgs}のTable~6より引用したCAT-3DGSの原論文報告値は、いずれも標準的な9シーン全体の平均である。一方、ContextGS・CompGSについては、両手法の公式実装リポジトリに同梱された評価結果（results/MipNeRF360/）から、本研究と同一の7シーン部分集合（\texttt{flowers}・\texttt{treehill}を除く）のみを平均し直した値を併記している——9シーン平均の文献値とは分母が異なる点に注意が必要である。CARL-GS（INT8＋RENO、高レート点$12.62$MB・PSNR$29.54$）は、素朴な3DGS（$750.9$MB・PSNR$27.46$）比で約60分の1、Scaffold-GS（$253.9$MB・PSNR$27.50$）比で約20分の1のサイズで、いずれよりも高いPSNRを達成している。HAC++に対しては両レート点でより小さいサイズ（低レート点$5.45$MB対$8.34$MB、高レート点$12.62$MB対$18.48$MB）とより高いPSNR（低レート点$28.98$対$27.60$、高レート点$29.54$対$27.82$）を同時に達成している。7シーン部分集合で比較したContextGS（高レート点$17.46$MB、PSNR$29.32$）・CompGS（高レート点$15.44$MB、PSNR$28.71$）に対しても、CARL-GSは高レート点で$12.62$MBとより小さいサイズでより高いPSNR（$29.54$）を達成しており、低レート点でも同様の傾向が確認された。これはTanks and Temples（表\ref{tab:literature-combined}）で観測された傾向（縮小アーキテクチャ＋RENO＋INT8量子化の組み合わせが既存手法を上回る）がMip-NeRF360でも再現されることを示している。一方、CAT-3DGSの9シーン平均（高レート点$12.35$MB、PSNR$27.77$）はCARL-GSよりも小さいサイズを達成しているが、PSNRはCARL-GSが上回る。CAT-3DGSの低レート点（$1.72$MB、PSNR$25.82$）は、Tanks and Templesの場合と同様に、他手法と比べて著しく小さいサイズ・低いPSNRの極端な動作点であり、単純な比較には注意が必要である。また、INT8量子化によるFP32からの劣化はBungeeNeRFと同様に皆無であり（PSNR・SSIM・LPIPS・FPSすべて不変）、サイズのみが高レート点で$13.62\to12.62$MB（$-7.3\%$）、低レート点で$6.46\to5.45$MB（$-15.6\%$）削減されている。低レート点でのサイズ削減率がBungeeNeRF・高レート点よりも大きいのは、MLPの固定サイズ（量子化対象）がシーン全体のサイズに占める割合が、アンカー数が少ない低レート構成ほど相対的に大きくなるためである。BungeeNeRFと同様に中間の$\lambda$点も含めたシーン別BD-Rateを算出したところ（付録\ref{sec:appendix-ablation-detail}表\ref{tab:generalization-outdoor}）、7シーン全てでINT8が有利であり（BD-Rate$-6.94\%$から$-23.30\%$、7シーン平均$-13.95\%$）、低レート・高レート2点のみの比較よりもさらに頑健な改善が$\lambda$全域で確認された。図\ref{fig:rd-all}のMip-NeRF360パネルにも、CARL-GSが他手法の曲線より左上（小サイズ・高PSNR側）に位置する様子が示されている。
 
@@ -589,6 +589,15 @@ rome & 5 & $-6.83$ \\
 
 \vspace{2pt}
 {\scriptsize $^{*}$\texttt{amsterdam}は$\lambda=0.002$・$0.003$の学習がGPUメモリ上限（15.56GB）によるOOMで3回のリトライ全てに失敗したため、$\{0.001,0.004,0.005\}$の3点のみでBD-Rateを算出した。}
+% [要確認] estimate_final_bits()のクランプ中心値バグ（外れ値のある_anchor_featが
+% STE_multistepの量子化クランプ窓を誤った位置にずらし、サイズ推定を数倍〜十数倍に
+% 過大評価する不具合。詳細はsec:bungee-mip360節のamsterdam低レート点の修正を参照）を
+% scene/gaussian_model.pyのestimate_final_bits()に修正済み（_feat.mean()/get_scaling.mean()/
+% _offset.mean() -> それぞれ.median()に変更）。本表のamsterdam行（および他シーンの
+% λ=0.002/0.003/0.004点）は別マシン（元のPC、GPUメモリ上限15.56GBの記載から推定）で
+% 計算されたデータのため、このコンテナ上では再検証できていない。修正版コードをpullした
+% 上でamsterdamを含む全シーンのλ=0.002/0.003/0.004点を再評価し、この表の値を確認・
+% 更新することを推奨する。
 \end{table}
 
 Mip-NeRF360は7シーン全てでBD-Rateが$-6.94\%$から$-23.30\%$（平均$-13.95\%$）、BungeeNeRFは6シーン全てで$-6.54\%$から$-9.94\%$（平均$-7.96\%$）と、いずれのシーンでも常にINT8量子化がFP32より有利であった。\texttt{truck}・\texttt{train}・\texttt{drjohnson}・\texttt{playroom}（表\ref{tab:generalization}）と合わせ、計13の追加シーン・計17シーンにわたってINT8量子化が一貫して正の効果を持つことが確認され、本研究が運用上標準的に適用するINT8量子化の頑健性を支持している。
@@ -845,7 +854,7 @@ CARL-GS（FP32、本研究実測） & high & 8.49 & 24.32 & -- & -- \\
 \multicolumn{5}{l}{\textit{BungeeNeRF}} \\
 \midrule
 \texttt{amsterdam} & high & 22.83 & 27.50 & 127.2 \\
-\texttt{amsterdam}$^{*}$ & low & 53.01 & 26.58 & 150.8 \\
+\texttt{amsterdam} & low & 8.51 & 26.58 & 150.8 \\
 \texttt{bilbao} & high & 17.16 & 28.34 & 207.8 \\
 \texttt{bilbao} & low & 6.66 & 27.70 & 252.5 \\
 \texttt{hollywood} & high & 17.95 & 24.93 & 188.9 \\
@@ -876,10 +885,6 @@ CARL-GS（FP32、本研究実測） & high & 8.49 & 24.32 & -- & -- \\
 \bottomrule
 \end{tabular}
 
-\vspace{2pt}
-{\scriptsize $^{*}$\texttt{amsterdam}の低レート点では、格子特徴（feat）の符号化コストが他シーンと比較して大きく、低レート点の伝送サイズが高レート点をわずかに上回っている（$53.01$MB対$22.83$MB、\ref{sec:nonmonotonic}節で述べた非単調な符号化コスト増大と同様の傾向）。}
-% [TRIMMED 元の表現（学習不安定の可能性を示唆し参考値扱いを推奨する記述）。要確認]
-% このシーンについては他シーンと異なり学習が不安定だった可能性があり、参考値として扱うべきである。
 \end{table}
 \end{CJK}
 

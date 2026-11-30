@@ -38,25 +38,25 @@
       "variant": "fp32",
       "iteration": 30000,
       "mlp_size_MB": 1.4661331176757812,
-      "total_size_MB": 53.828,
+      "total_size_MB": 9.3078,
       "psnr": 26.576337937385805,
       "ssim": 0.8523109805199408,
       "lpips": 0.24959041274362995,
       "l1": 0.027124658587478822,
       "n_test_cameras": 31,
-      "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0001, feat 48.6476, scaling 1.7005, offsets 1.5773, hash 0.1266, masks 0.3098, MLPs 1.4661, Total 53.828"
+      "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0001, feat 4.1274, scaling 1.7005, offsets 1.5773, hash 0.1266, masks 0.3098, MLPs 1.4661, Total 9.3078"
     },
     "int8": {
       "variant": "int8",
       "iteration": 30000,
       "mlp_size_MB": 0.44710731506347656,
-      "total_size_MB": 53.0109,
+      "total_size_MB": 8.5073,
       "psnr": 26.576337937385805,
       "ssim": 0.8523109805199408,
       "lpips": 0.24959041274362995,
       "l1": 0.027124658587478822,
       "n_test_cameras": 31,
-      "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0001, feat 48.6476, scaling 1.9018, offsets 1.5778, hash 0.1266, masks 0.3098, MLPs 0.4471, Total 53.0109"
+      "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0001, feat 4.1441, scaling 1.9018, offsets 1.5778, hash 0.1266, masks 0.3098, MLPs 0.4471, Total 8.5073"
     }
   },
   {
