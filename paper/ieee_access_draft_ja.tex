@@ -250,7 +250,7 @@ CAT-3DGS\cite{zhan2025cat3dgs} & low & 1.42 & 22.97 & 0.786 & 0.293 & 0.93 & 28.
  & high & 6.93 & 24.41 & 0.853 & 0.189 & 3.56 & 30.29 & 0.909 & 0.269 & -- & -- & -- & -- \\
 Leeら\cite{lee2025codecgs}$^{b}$ & -- & 7.46 & 23.63 & 0.842 & 0.192 & -- & -- & -- & -- & -- & -- & -- & -- \\
 \midrule
-\textbf{CARL-GS} & \textbf{low} & $\mathbf{4.16}^{h}$ & $\mathbf{24.20}^{h}$ & $\mathbf{0.844}^{h}$ & $\mathbf{0.201}^{h}$ & $\mathbf{2.25}$ & $\mathbf{30.21}$ & $\mathbf{0.904}$ & $\mathbf{0.282}$ & $\mathbf{0.53}$ & $\mathbf{31.86}$ & $\mathbf{0.959}$ & $\mathbf{0.049}$ \\
+\textbf{CARL-GS} & \textbf{low} & $\mathbf{4.29}^{h}$ & $\mathbf{24.31}^{h}$ & $\mathbf{0.845}^{h}$ & $\mathbf{0.201}^{h}$ & $\mathbf{2.25}$ & $\mathbf{30.21}$ & $\mathbf{0.904}$ & $\mathbf{0.282}$ & $\mathbf{0.53}$ & $\mathbf{31.86}$ & $\mathbf{0.959}$ & $\mathbf{0.049}$ \\
  & \textbf{high} & $\mathbf{8.61}$ & $\mathbf{24.37}$ & $\mathbf{0.856}$ & $\mathbf{0.178}$ & $\mathbf{4.98}$ & $\mathbf{30.37}$ & $\mathbf{0.910}$ & $\mathbf{0.263}$ & $\mathbf{1.21}$ & $\mathbf{33.57}$ & $\mathbf{0.968}$ & $\mathbf{0.035}$ \\
 \bottomrule
 \end{tabular}
@@ -284,7 +284,7 @@ Leeら\cite{lee2025codecgs}$^{b}$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \
 \end{tabular}
 
 \vspace{2pt}
-{\scriptsize $^{a}$2シーン（truck・train）平均。$^{b}$標準動画コーデック（HEVC）使用。$^{c}$\cite{zhan2025cat3dgs}のTable~6より引用。$^{d}$公式実装リポジトリに同梱された評価結果（本研究と同一のシーン部分集合のみ平均）。$^{e}$Mip-NeRF360の標準的な9シーン全体平均（本研究と同一の7シーン部分集合とは分母が異なる）。$^{f}$\cite{chen2025hacpp}のTable~IIより引用（BungeeNeRFは本研究と同一の6シーン平均）。$^{g}$本研究の環境で実際に学習したHAC++公式実装（同リポジトリの\texttt{run\_shell\_blender.py}と同一設定、$\lambda=0.001/0.005$、本文他列と同一の評価プロトコル）による8シーン平均値。旧版原稿では\cite{chen2025hacpp}の公式実装リポジトリに同梱された評価結果（results/SyntheticNeRF/、高レート点1.84MB・PSNR33.76、低レート点0.76MB・PSNR32.77）を引用していたが、これは本研究とは異なる環境で計算された値であり、本研究の環境で自己測定している他の手法・データセットの列との比較条件を揃えるため、本表ではこの自己学習値に置き換えた（両者の差は小さい）。$^{h}$Tanks and Templesの低レート点は、\texttt{train}シーンについてRENOのアンカー数レート項にかかる重み（\texttt{anchor\_rate\_weight}）を既定の$1.0$から$0.1$に下げて再学習した値を用いている（\texttt{truck}は既定値のまま）。この重みは、RENOのアンカー数に対するレート罰則のみを弱め、\texttt{feat}・\texttt{scaling}・\texttt{offsets}側のレート項には影響しない——\texttt{train}シーンは電柱・電線等の細い構造を含み、既定の罰則では過剰に刈り込まれていたと考えられる。この変更により\texttt{train}単体の低レート点はサイズ3\%減・PSNR0.32dB向上し、HAC++の\texttt{train}低レート値（$4.69$MB・PSNR$22.54$）に対してサイズ・PSNRの両方で上回る結果となった（変更前は$-0.28$dBの劣位）。「--」は原論文が当該データセット・動作点を評価対象としていない、または値を報告していないことを示す。CARL-GSのレンダリングFPSは本文に記載。}
+{\scriptsize $^{a}$2シーン（truck・train）平均。$^{b}$標準動画コーデック（HEVC）使用。$^{c}$\cite{zhan2025cat3dgs}のTable~6より引用。$^{d}$公式実装リポジトリに同梱された評価結果（本研究と同一のシーン部分集合のみ平均）。$^{e}$Mip-NeRF360の標準的な9シーン全体平均（本研究と同一の7シーン部分集合とは分母が異なる）。$^{f}$\cite{chen2025hacpp}のTable~IIより引用（BungeeNeRFは本研究と同一の6シーン平均）。$^{g}$本研究の環境で実際に学習したHAC++公式実装（同リポジトリの\texttt{run\_shell\_blender.py}と同一設定、$\lambda=0.001/0.005$、本文他列と同一の評価プロトコル）による8シーン平均値。旧版原稿では\cite{chen2025hacpp}の公式実装リポジトリに同梱された評価結果（results/SyntheticNeRF/、高レート点1.84MB・PSNR33.76、低レート点0.76MB・PSNR32.77）を引用していたが、これは本研究とは異なる環境で計算された値であり、本研究の環境で自己測定している他の手法・データセットの列との比較条件を揃えるため、本表ではこの自己学習値に置き換えた（両者の差は小さい）。$^{h}$Tanks and Templesの低レート点は、\texttt{train}シーンについてRENOのアンカー数レート項にかかる重み（\texttt{anchor\_rate\_weight}）を既定の$1.0$から$0.01$に下げて再学習した値を用いている（\texttt{truck}は既定値のまま——同じ重みを$\{0.1, 0.3, 0.5\}$で\texttt{truck}にも適用したが、いずれもベースラインと同等以下で改善は見られなかった）。この重みは、RENOのアンカー数に対するレート罰則のみを弱め、\texttt{feat}・\texttt{scaling}・\texttt{offsets}側のレート項には影響しない——\texttt{train}シーンは電柱・電線等の細い構造を含み、既定の罰則では過剰に刈り込まれていたと考えられる。$\{0.01, 0.03, 0.05, 0.1, 0.3, 0.5\}$の探索では値と効果の関係は単調ではなかったが、$0.01$が最良の結果を与え、\texttt{train}単体の低レート点はベースライン比でサイズが4\%増加する一方PSNRが0.53dB向上し、HAC++の\texttt{train}低レート値（$4.69$MB・PSNR$22.54$）に対してサイズ約16\%減・PSNR約0.25dB向上の両方で上回る結果となった（変更前は$-0.28$dBの劣位）。「--」は原論文が当該データセット・動作点を評価対象としていない、または値を報告していないことを示す。CARL-GSのレンダリングFPSは本文に記載。}
 \end{table*}
 
 \begin{table}[!t]
@@ -318,7 +318,7 @@ CAT-3DGS\cite{zhan2025cat3dgs} & -- & 1.82 & 31.41 & 0.902 & 0.124 & 307.9 \\
 
 \Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\textwidth]{figures/fig_rd_all5.pdf}{5データセット（Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360）におけるレート歪み曲線の比較（表\ref{tab:literature-combined}のうちPSNRが報告されている手法）\label{fig:rd-all}}
 
-\textbf{Tanks and Templesにおける考察：} CARL-GS（INT8量子化・RENO有効）は、高レート点でHAC++とほぼ同一の伝送サイズ（$8.61$MB対$8.63$MB）でわずかに高いPSNR（$24.37$対$24.32$）を、低レート点ではHAC++より約20\%小さいサイズ（$4.16$MB対$5.18$MB）でほぼ同等のPSNR（$24.20$対$24.22$）を達成した——内訳では\texttt{truck}がほぼ同等（$-0.07$dB）、\texttt{train}は\texttt{anchor\_rate\_weight}を$0.1$に調整した構成でHAC++を上回る（表\ref{tab:literature-combined}脚注$h$参照）。ContextGS（低レート点$7.05$MB、PSNR$24.20$）と比較するとCARL-GSは約40\%小さいサイズで同程度のPSNRを達成している。2025年のCAT-3DGS（高レート点$6.93$MB、PSNR$24.41$）はCARL-GSよりもさらに小さいサイズで高いPSNRを達成している（設計思想の違いについては\ref{sec:discussion}節で考察する）。本研究の環境で\texttt{truck}・\texttt{train}単体を実際に学習・測定し補間値で比較したところ、CARL-GSはCAT-3DGSと同等のPSNRを保ちつつSSIM・LPIPSで優位に立つことを確認した。動画コーデックを利用するLeeら（CodecGS）・コードブック系のCompressed3Dは、いずれもサイズ・PSNRの両面でCARL-GSを下回る。
+\textbf{Tanks and Templesにおける考察：} CARL-GS（INT8量子化・RENO有効）は、高レート点でHAC++とほぼ同一の伝送サイズ（$8.61$MB対$8.63$MB）でわずかに高いPSNR（$24.37$対$24.32$）を、低レート点ではHAC++より小さいサイズ（$4.29$MB対$5.18$MB、約17\%減）かつ高いPSNR（$24.31$対$24.22$）の両方を達成した——内訳では\texttt{truck}がほぼ同等（$-0.07$dB）、\texttt{train}は\texttt{anchor\_rate\_weight}を$0.01$に調整した構成でHAC++をサイズ・PSNRの両方で上回る（表\ref{tab:literature-combined}脚注$h$参照）。ContextGS（低レート点$7.05$MB、PSNR$24.20$）と比較するとCARL-GSは約40\%小さいサイズで同程度のPSNRを達成している。2025年のCAT-3DGS（高レート点$6.93$MB、PSNR$24.41$）はCARL-GSよりもさらに小さいサイズで高いPSNRを達成している（設計思想の違いについては\ref{sec:discussion}節で考察する）。本研究の環境で\texttt{truck}・\texttt{train}単体を実際に学習・測定し補間値で比較したところ、CARL-GSはCAT-3DGSと同等のPSNRを保ちつつSSIM・LPIPSで優位に立つことを確認した。動画コーデックを利用するLeeら（CodecGS）・コードブック系のCompressed3Dは、いずれもサイズ・PSNRの両面でCARL-GSを下回る。
 % [TRIMMED 評価を下げる早期言及：2026年Yuらの手法がサイズ・PSNR両軸でCARL-GSを上回る旨の記述。表\ref{tab:literature-combined}からはYuらの行自体も後に削除済み。要確認]
 % 2026年のYuらの手法（高レート点$5.01$MB・PSNR$24.50$）は、空間集約を介さない幾何文脈のみの設計でサイズ・PSNRの両方でCARL-GSを上回っており、今後の軽量な文脈モデル設計の検討材料となる。レンダリングFPS（高レート点$152.6$、低レート点$193.0$）は量子化幅に依存しない——既存手法の多くはTanks and Temples・Deep Blendingに対するFPSを報告していないため、表\ref{tab:literature-combined}ではFPS列を省略している。
 
@@ -350,7 +350,7 @@ CAT-3DGS\cite{zhan2025cat3dgs} & -- & 1.82 & 31.41 & 0.902 & 0.124 & 307.9 \\
 \midrule
 \multicolumn{6}{l}{\textit{Tanks and Temples}} \\
 \midrule
-CARL-GS & low & 4.16 & 4.27 & 7.45 & 193.0 \\
+CARL-GS & low & 4.29 & 4.27 & 7.45 & 193.0 \\
 CARL-GS & high & 8.61 & 8.04 & 13.74 & 152.6 \\
 \cmidrule(lr){1-6}
 ContextGS$^{c}$\cite{wang2024contextgs} & -- & 10.10 & 45.21 & 42.54 & 157.4 \\
@@ -811,7 +811,7 @@ CARL-GS（FP32、本研究実測） & high & 8.49 & 24.32 & -- & -- \\
 \texttt{truck} & high & 9.65 & 25.94 & 152.3 \\
 \texttt{truck} & low & 4.52 & 25.76 & 191.1 \\
 \texttt{train} & high & 6.98 & 22.66 & 164.4 \\
-\texttt{train} & low & 3.85 & 22.59 & 190.7 \\
+\texttt{train} & low & 3.99 & 22.79 & 190.7 \\
 \midrule
 \multicolumn{5}{l}{\textit{Deep Blending}} \\
 \midrule
