@@ -1,0 +1,607 @@
+{
+  "description": "CARL-ON Part B: mid-lambda (0.002/0.003/0.004) results for Deep Blending (drjohnson, playroom) and NeRF Synthetic (hotdog, ship). High(0.001)/Low(0.005) reference points already exist in the paper appendix table tab:appendix-full-tndbnerf (FP8, RENO) and are NOT reproduced here (different quant variant: these are int8).",
+  "note_on_fix": "All values here use eval_quant_variant.py with --exclude_anchor_cond_norm_size (the established convention): AnchorCondNorm's fixed ~1.4MB (int8) parameter overhead is excluded from reported size. The *_noacn fields are the corrected numbers; *_raw fields (with ACN included) are kept alongside for reference only.",
+  "note_on_ship_0003": "ship/lambda_0.003 originally crashed during training (RENO 'all anchors masked out' -> NaN mask -> IndexError at scene/gaussian_model.py:1477). Retrained with --seed 43 (others use default seed 42); completed cleanly.",
+  "per_scene": {
+    "db/drjohnson/lambda_0.002": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 1.4676094055175781,
+        "total_size_MB": 5.253,
+        "psnr": 29.75793757583156,
+        "ssim": 0.9069754499377627,
+        "lpips": 0.2636115871595614,
+        "l1": 0.020062946770904644,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2204, feat 1.474, scaling 0.8394, offsets 1.0571, hash 0.0268, masks 0.1676, MLPs 1.4676, Total 5.253"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.4474811553955078,
+        "total_size_MB": 4.2352,
+        "psnr": 29.75793757583156,
+        "ssim": 0.9069754499377627,
+        "lpips": 0.2636115871595614,
+        "l1": 0.020062946770904644,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2204, feat 1.4767, scaling 0.8391, offsets 1.0571, hash 0.0268, masks 0.1676, MLPs 0.4475, Total 4.2352"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.870197296142578,
+        "total_size_MB": 6.6556,
+        "psnr": 29.75793757583156,
+        "ssim": 0.9069754499377627,
+        "lpips": 0.2636115871595614,
+        "l1": 0.020062946770904644,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2204, feat 1.474, scaling 0.8394, offsets 1.0571, hash 0.0268, masks 0.1676, MLPs 2.8702, Total 6.6556"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.8500690460205078,
+        "total_size_MB": 5.6378,
+        "psnr": 29.75793757583156,
+        "ssim": 0.9069754499377627,
+        "lpips": 0.2636115871595614,
+        "l1": 0.020062946770904644,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2204, feat 1.4767, scaling 0.8391, offsets 1.0571, hash 0.0268, masks 0.1676, MLPs 1.8501, Total 5.6378"
+      }
+    },
+    "db/drjohnson/lambda_0.003": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 1.4676094055175781,
+        "total_size_MB": 4.3404,
+        "psnr": 29.741217642119437,
+        "ssim": 0.9047782764290319,
+        "lpips": 0.2698379204128728,
+        "l1": 0.02031207112877658,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2152, feat 1.0871, scaling 0.7032, offsets 0.6557, hash 0.0687, masks 0.1429, MLPs 1.4676, Total 4.3404"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.4474811553955078,
+        "total_size_MB": 3.3293,
+        "psnr": 29.741217642119437,
+        "ssim": 0.9047782764290319,
+        "lpips": 0.2698379204128728,
+        "l1": 0.02031207112877658,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2152, feat 1.0893, scaling 0.7097, offsets 0.656, hash 0.0687, masks 0.1429, MLPs 0.4475, Total 3.3293"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.870197296142578,
+        "total_size_MB": 5.743,
+        "psnr": 29.741217642119437,
+        "ssim": 0.9047782764290319,
+        "lpips": 0.2698379204128728,
+        "l1": 0.02031207112877658,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2152, feat 1.0871, scaling 0.7032, offsets 0.6557, hash 0.0687, masks 0.1429, MLPs 2.8702, Total 5.743"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.8500690460205078,
+        "total_size_MB": 4.7319,
+        "psnr": 29.741217642119437,
+        "ssim": 0.9047782764290319,
+        "lpips": 0.2698379204128728,
+        "l1": 0.02031207112877658,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2152, feat 1.0893, scaling 0.7097, offsets 0.656, hash 0.0687, masks 0.1429, MLPs 1.8501, Total 4.7319"
+      }
+    },
+    "db/drjohnson/lambda_0.004": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 1.4676094055175781,
+        "total_size_MB": 3.8621,
+        "psnr": 29.538180553551875,
+        "ssim": 0.9027895656498995,
+        "lpips": 0.27530257990866,
+        "l1": 0.020618314572581738,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1889, feat 0.8147, scaling 0.5955, offsets 0.6331, hash 0.0391, masks 0.1232, MLPs 1.4676, Total 3.8621"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.4474811553955078,
+        "total_size_MB": 2.8462,
+        "psnr": 29.538180553551875,
+        "ssim": 0.9027895656498995,
+        "lpips": 0.27530257990866,
+        "l1": 0.020618314572581738,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1889, feat 0.8171, scaling 0.5979, offsets 0.6326, hash 0.0391, masks 0.1232, MLPs 0.4475, Total 2.8462"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.870197296142578,
+        "total_size_MB": 5.2646,
+        "psnr": 29.538180553551875,
+        "ssim": 0.9027895656498995,
+        "lpips": 0.27530257990866,
+        "l1": 0.020618314572581738,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1889, feat 0.8147, scaling 0.5955, offsets 0.6331, hash 0.0391, masks 0.1232, MLPs 2.8702, Total 5.2646"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.8500690460205078,
+        "total_size_MB": 4.2488,
+        "psnr": 29.538180553551875,
+        "ssim": 0.9027895656498995,
+        "lpips": 0.27530257990866,
+        "l1": 0.020618314572581738,
+        "n_test_cameras": 33,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1889, feat 0.8171, scaling 0.5979, offsets 0.6326, hash 0.0391, masks 0.1232, MLPs 1.8501, Total 4.2488"
+      }
+    },
+    "db/playroom/lambda_0.002": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 1.4676094055175781,
+        "total_size_MB": 4.2731,
+        "psnr": 30.927242081740808,
+        "ssim": 0.9113713091817396,
+        "lpips": 0.2690244661322955,
+        "l1": 0.019404671476062,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2098, feat 1.0794, scaling 0.6173, offsets 0.7541, hash 0.0281, masks 0.1168, MLPs 1.4676, Total 4.2731"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.4474811553955078,
+        "total_size_MB": 3.2559,
+        "psnr": 30.927242081740808,
+        "ssim": 0.9113713091817396,
+        "lpips": 0.2690244661322955,
+        "l1": 0.019404671476062,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2098, feat 1.0816, scaling 0.6184, offsets 0.7537, hash 0.0281, masks 0.1168, MLPs 0.4475, Total 3.2559"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.870197296142578,
+        "total_size_MB": 5.6757,
+        "psnr": 30.927242081740808,
+        "ssim": 0.9113713091817396,
+        "lpips": 0.2690244661322955,
+        "l1": 0.019404671476062,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2098, feat 1.0794, scaling 0.6173, offsets 0.7541, hash 0.0281, masks 0.1168, MLPs 2.8702, Total 5.6757"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.8500690460205078,
+        "total_size_MB": 4.6585,
+        "psnr": 30.927242081740808,
+        "ssim": 0.9113713091817396,
+        "lpips": 0.2690244661322955,
+        "l1": 0.019404671476062,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2098, feat 1.0816, scaling 0.6184, offsets 0.7537, hash 0.0281, masks 0.1168, MLPs 1.8501, Total 4.6585"
+      }
+    },
+    "db/playroom/lambda_0.003": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 1.4676094055175781,
+        "total_size_MB": 3.5738,
+        "psnr": 30.65230468223835,
+        "ssim": 0.9074527312969339,
+        "lpips": 0.27786751091480255,
+        "l1": 0.020035788384747916,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1894, feat 0.8002, scaling 0.5139, offsets 0.4598, hash 0.0429, masks 0.1, MLPs 1.4676, Total 3.5738"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.4474811553955078,
+        "total_size_MB": 2.5568,
+        "psnr": 30.65230468223835,
+        "ssim": 0.9074527312969339,
+        "lpips": 0.27786751091480255,
+        "l1": 0.020035788384747916,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1894, feat 0.8016, scaling 0.5157, offsets 0.4598, hash 0.0429, masks 0.1, MLPs 0.4475, Total 2.5568"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.870197296142578,
+        "total_size_MB": 4.9764,
+        "psnr": 30.65230468223835,
+        "ssim": 0.9074527312969339,
+        "lpips": 0.27786751091480255,
+        "l1": 0.020035788384747916,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1894, feat 0.8002, scaling 0.5139, offsets 0.4598, hash 0.0429, masks 0.1, MLPs 2.8702, Total 4.9764"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.8500690460205078,
+        "total_size_MB": 3.9594,
+        "psnr": 30.65230468223835,
+        "ssim": 0.9074527312969339,
+        "lpips": 0.27786751091480255,
+        "l1": 0.020035788384747916,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1894, feat 0.8016, scaling 0.5157, offsets 0.4598, hash 0.0429, masks 0.1, MLPs 1.8501, Total 3.9594"
+      }
+    },
+    "db/playroom/lambda_0.004": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 1.4676094055175781,
+        "total_size_MB": 3.2468,
+        "psnr": 30.722506029852504,
+        "ssim": 0.9076193262790812,
+        "lpips": 0.2822638981301209,
+        "l1": 0.019918404326870524,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1731, feat 0.6061, scaling 0.4645, offsets 0.4312, hash 0.0174, masks 0.0868, MLPs 1.4676, Total 3.2468"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.4474811553955078,
+        "total_size_MB": 2.2276,
+        "psnr": 30.722506029852504,
+        "ssim": 0.9076193262790812,
+        "lpips": 0.2822638981301209,
+        "l1": 0.019918404326870524,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1731, feat 0.6065, scaling 0.465, offsets 0.4312, hash 0.0174, masks 0.0868, MLPs 0.4475, Total 2.2276"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.870197296142578,
+        "total_size_MB": 4.6494,
+        "psnr": 30.722506029852504,
+        "ssim": 0.9076193262790812,
+        "lpips": 0.2822638981301209,
+        "l1": 0.019918404326870524,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1731, feat 0.6061, scaling 0.4645, offsets 0.4312, hash 0.0174, masks 0.0868, MLPs 2.8702, Total 4.6494"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.8500690460205078,
+        "total_size_MB": 3.6301,
+        "psnr": 30.722506029852504,
+        "ssim": 0.9076193262790812,
+        "lpips": 0.2822638981301209,
+        "l1": 0.019918404326870524,
+        "n_test_cameras": 29,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1731, feat 0.6065, scaling 0.465, offsets 0.4312, hash 0.0174, masks 0.0868, MLPs 1.8501, Total 3.6301"
+      }
+    },
+    "nerf_synthetic/hotdog/lambda_0.002": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 0.9738,
+        "psnr": 36.90755092620849,
+        "ssim": 0.9809282714128494,
+        "lpips": 0.030300399726256727,
+        "l1": 0.004175150826340541,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0322, feat 0.1207, scaling 0.0463, offsets 0.0529, hash 0.0171, masks 0.0143, MLPs 0.6903, Total 0.9738"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.5333,
+        "psnr": 36.90755092620849,
+        "ssim": 0.9809282714128494,
+        "lpips": 0.030300399726256727,
+        "l1": 0.004175150826340541,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0322, feat 0.121, scaling 0.0493, offsets 0.0529, hash 0.0171, masks 0.0143, MLPs 0.2465, Total 0.5333"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.092914581298828,
+        "total_size_MB": 2.3764,
+        "psnr": 36.90755092620849,
+        "ssim": 0.9809282714128494,
+        "lpips": 0.030300399726256727,
+        "l1": 0.004175150826340541,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0322, feat 0.1207, scaling 0.0463, offsets 0.0529, hash 0.0171, masks 0.0143, MLPs 2.0929, Total 2.3764"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.6491260528564453,
+        "total_size_MB": 1.9359,
+        "psnr": 36.90755092620849,
+        "ssim": 0.9809282714128494,
+        "lpips": 0.030300399726256727,
+        "l1": 0.004175150826340541,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0322, feat 0.121, scaling 0.0493, offsets 0.0529, hash 0.0171, masks 0.0143, MLPs 1.6491, Total 1.9359"
+      }
+    },
+    "nerf_synthetic/hotdog/lambda_0.003": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 0.8768,
+        "psnr": 36.18632393836975,
+        "ssim": 0.9778935199975968,
+        "lpips": 0.036299023274332286,
+        "l1": 0.004580433093942702,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0258, feat 0.073, scaling 0.032, offsets 0.0311, hash 0.0148, masks 0.0098, MLPs 0.6903, Total 0.8768"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.4373,
+        "psnr": 36.18632393836975,
+        "ssim": 0.9778935199975968,
+        "lpips": 0.036299023274332286,
+        "l1": 0.004580433093942702,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0258, feat 0.0731, scaling 0.0361, offsets 0.0311, hash 0.0148, masks 0.0098, MLPs 0.2465, Total 0.4373"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.092914581298828,
+        "total_size_MB": 2.2794,
+        "psnr": 36.18632393836975,
+        "ssim": 0.9778935199975968,
+        "lpips": 0.036299023274332286,
+        "l1": 0.004580433093942702,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0258, feat 0.073, scaling 0.032, offsets 0.0311, hash 0.0148, masks 0.0098, MLPs 2.0929, Total 2.2794"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.6491260528564453,
+        "total_size_MB": 1.8399,
+        "psnr": 36.18632393836975,
+        "ssim": 0.9778935199975968,
+        "lpips": 0.036299023274332286,
+        "l1": 0.004580433093942702,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0258, feat 0.0731, scaling 0.0361, offsets 0.0311, hash 0.0148, masks 0.0098, MLPs 1.6491, Total 1.8399"
+      }
+    },
+    "nerf_synthetic/hotdog/lambda_0.004": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 0.8252,
+        "psnr": 35.63811601638794,
+        "ssim": 0.9747716924548149,
+        "lpips": 0.042600447414442896,
+        "l1": 0.004895850337343291,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0215, feat 0.0461, scaling 0.0229, offsets 0.0242, hash 0.013, masks 0.0071, MLPs 0.6903, Total 0.8252"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.3818,
+        "psnr": 35.63811601638794,
+        "ssim": 0.9747716924548149,
+        "lpips": 0.042600447414442896,
+        "l1": 0.004895850337343291,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0215, feat 0.0463, scaling 0.0232, offsets 0.0242, hash 0.013, masks 0.0071, MLPs 0.2465, Total 0.3818"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.092914581298828,
+        "total_size_MB": 2.2278,
+        "psnr": 35.63811601638794,
+        "ssim": 0.9747716924548149,
+        "lpips": 0.042600447414442896,
+        "l1": 0.004895850337343291,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0215, feat 0.0461, scaling 0.0229, offsets 0.0242, hash 0.013, masks 0.0071, MLPs 2.0929, Total 2.2278"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.6491260528564453,
+        "total_size_MB": 1.7844,
+        "psnr": 35.63811601638794,
+        "ssim": 0.9747716924548149,
+        "lpips": 0.042600447414442896,
+        "l1": 0.004895850337343291,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0215, feat 0.0463, scaling 0.0232, offsets 0.0242, hash 0.013, masks 0.0071, MLPs 1.6491, Total 1.7844"
+      }
+    },
+    "nerf_synthetic/ship/lambda_0.002": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 1.4761,
+        "psnr": 29.984091749191283,
+        "ssim": 0.8820648396015167,
+        "lpips": 0.1602267413213849,
+        "l1": 0.013604258545674383,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0658, feat 0.3653, scaling 0.1895, offsets 0.0819, hash 0.0558, masks 0.0274, MLPs 0.6903, Total 1.4761"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 1.0373,
+        "psnr": 29.984091749191283,
+        "ssim": 0.8820648396015167,
+        "lpips": 0.1602267413213849,
+        "l1": 0.013604258545674383,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0658, feat 0.3657, scaling 0.1941, offsets 0.0819, hash 0.0558, masks 0.0274, MLPs 0.2465, Total 1.0373"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.092914581298828,
+        "total_size_MB": 2.8786,
+        "psnr": 29.984091749191283,
+        "ssim": 0.8820648396015167,
+        "lpips": 0.1602267413213849,
+        "l1": 0.013604258545674383,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0658, feat 0.3653, scaling 0.1895, offsets 0.0819, hash 0.0558, masks 0.0274, MLPs 2.0929, Total 2.8786"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.6491260528564453,
+        "total_size_MB": 2.4399,
+        "psnr": 29.984091749191283,
+        "ssim": 0.8820648396015167,
+        "lpips": 0.1602267413213849,
+        "l1": 0.013604258545674383,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0658, feat 0.3657, scaling 0.1941, offsets 0.0819, hash 0.0558, masks 0.0274, MLPs 1.6491, Total 2.4399"
+      }
+    },
+    "nerf_synthetic/ship/lambda_0.003": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 1.4483,
+        "psnr": 31.189731397628783,
+        "ssim": 0.9001178628206253,
+        "lpips": 0.12700422167778014,
+        "l1": 0.011855933398474008,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0664, feat 0.4248, scaling 0.0969, offsets 0.0917, hash 0.0514, masks 0.0267, MLPs 0.6903, Total 1.4483"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 1.0204,
+        "psnr": 31.189731397628783,
+        "ssim": 0.9001178628206253,
+        "lpips": 0.12700422167778014,
+        "l1": 0.011855933398474008,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0664, feat 0.4251, scaling 0.1125, offsets 0.0917, hash 0.0514, masks 0.0267, MLPs 0.2465, Total 1.0204"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.092914581298828,
+        "total_size_MB": 2.8509,
+        "psnr": 31.189731397628783,
+        "ssim": 0.9001178628206253,
+        "lpips": 0.12700422167778014,
+        "l1": 0.011855933398474008,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0664, feat 0.4248, scaling 0.0969, offsets 0.0917, hash 0.0514, masks 0.0267, MLPs 2.0929, Total 2.8509"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.6491260528564453,
+        "total_size_MB": 2.423,
+        "psnr": 31.189731397628783,
+        "ssim": 0.9001178628206253,
+        "lpips": 0.12700422167778014,
+        "l1": 0.011855933398474008,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0664, feat 0.4251, scaling 0.1125, offsets 0.0917, hash 0.0514, masks 0.0267, MLPs 1.6491, Total 2.423"
+      }
+    },
+    "nerf_synthetic/ship/lambda_0.004": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 1.0864,
+        "psnr": 29.34240839958191,
+        "ssim": 0.8747095867991448,
+        "lpips": 0.16926665704697372,
+        "l1": 0.014606324792839586,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0481, feat 0.1783, scaling 0.0636, offsets 0.0487, hash 0.0392, masks 0.0181, MLPs 0.6903, Total 1.0864"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.6445,
+        "psnr": 29.34240839958191,
+        "ssim": 0.8747095867991448,
+        "lpips": 0.16926665704697372,
+        "l1": 0.014606324792839586,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0481, feat 0.1786, scaling 0.0653, offsets 0.0487, hash 0.0392, masks 0.0181, MLPs 0.2465, Total 0.6445"
+      },
+      "fp32_raw_with_acn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 2.092914581298828,
+        "total_size_MB": 2.489,
+        "psnr": 29.34240839958191,
+        "ssim": 0.8747095867991448,
+        "lpips": 0.16926665704697372,
+        "l1": 0.014606324792839586,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0481, feat 0.1783, scaling 0.0636, offsets 0.0487, hash 0.0392, masks 0.0181, MLPs 2.0929, Total 2.489"
+      },
+      "int8_raw_with_acn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 1.6491260528564453,
+        "total_size_MB": 2.0471,
+        "psnr": 29.34240839958191,
+        "ssim": 0.8747095867991448,
+        "lpips": 0.16926665704697372,
+        "l1": 0.014606324792839586,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0481, feat 0.1786, scaling 0.0653, offsets 0.0487, hash 0.0392, masks 0.0181, MLPs 1.6491, Total 2.0471"
+      }
+    }
+  }
+}
