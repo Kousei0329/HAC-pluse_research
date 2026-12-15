@@ -2,7 +2,7 @@
   "description": "CARL-ON Part B: full 5-point (lambda=0.001/0.002/0.003/0.004/0.005) rate-distortion sweep for Deep Blending (drjohnson, playroom) and NeRF Synthetic (chair, drums, ficus, hotdog, lego, materials, ship). Supersedes/extends carl_on_partb_db_nerfsynthetic_midlambda.json -- in particular nerf_synthetic/ship/lambda_0.003 here uses the corrected seed=42 retrain (int8_noacn total_size_MB=1.0804, psnr=30.6410), replacing the earlier seed=43 value (1.0204/31.1897) recorded in that older file, which was a seed mismatch relative to lambda_0.002/0.004 (also seed=42).",
   "note_on_acn_exclusion": "All values use eval_quant_variant.py with --exclude_anchor_cond_norm_size (established convention): AnchorCondNorm's fixed parameter overhead is excluded from reported transmitted size. Only *_noacn variants are stored here; *_raw (with ACN) differ by a fixed per-dataset-type MLP delta documented in the main results (db/tnt: +1.4026MB fp32 / +1.4026MB-ish int8 delta via mlp_size_MB difference; nerf_synthetic: similar fixed delta) and were omitted here to keep the file compact.",
   "note_on_seeds": "Default seed=42 for all points except nerf_synthetic/ship/lambda_0.001 and lambda_0.005, which use seed=43 (seed=42 crashed during training: RENO 'all anchors masked out' -> NaN mask -> IndexError at scene/gaussian_model.py:1477, inside update_anchor_bound()). ship/lambda_0.003 also crashed at seed=42 on the first attempt but was successfully retrained at seed=42 on a second attempt (non-deterministic trigger), so it keeps seed=42. Residual small RD-curve irregularities in the ship scene (size/PSNR reversals between 0.002<->0.003 and 0.004<->0.005) are attributed to this scene-specific seed/init sensitivity and are documented as known training noise rather than a bug.",
-  "note_on_scope": "nerf_synthetic/mic is not included in this file -- it is being trained separately (see run_nf_mic_5pt.py) and will be added once complete. All other 8 canonical NeRF Synthetic scenes minus mic (7 of 8) plus both Deep Blending scenes (2 of 2) are complete here.",
+  "note_on_scope": "nerf_synthetic/mic has now been added (trained via run_nf_mic_5pt.py). Its first attempt at lambda=0.001 produced a corrupted result (training.log recorded seed=43 despite --seed 42 being passed, with an anomalous PSNR of 31.02dB that was lower than all other lambda points despite having the largest size -- consistent with GPU process contention during a period when another job was concurrently active on the same GPU). This was fixed by deleting that output directory and re-running lambda=0.001 alone, cleanly, with GPU0 otherwise idle; the corrected result (seed=42 confirmed in training.log, size=0.7575MB, psnr=36.0677) is what is stored here and restores the expected monotonic trend. All 8 canonical NeRF Synthetic scenes (chair, drums, ficus, hotdog, lego, materials, ship, mic) and both Deep Blending scenes (drjohnson, playroom) are now complete -- 45 scene/lambda data points in total.",
   "per_scene": {
     "db/drjohnson/lambda_0.001": {
       "fp32_noacn": {
@@ -1172,6 +1172,136 @@
         "l1": 0.01251541577046737,
         "n_test_cameras": 200,
         "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0518, feat 0.2186, scaling 0.0637, offsets 0.0505, hash 0.039, masks 0.0174, MLPs 0.2465, Total 0.6875"
+      }
+    },
+    "nerf_synthetic/mic/lambda_0.001": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 1.1799,
+        "psnr": 36.06766891479492,
+        "ssim": 0.9907260781526566,
+        "lpips": 0.009135721826460212,
+        "l1": 0.0030733455403242262,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0342, feat 0.2199, scaling 0.1039, offsets 0.0881, hash 0.0235, masks 0.0201, MLPs 0.6903, Total 1.1799"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.7575,
+        "psnr": 36.06766891479492,
+        "ssim": 0.9907260781526566,
+        "lpips": 0.009135721826460212,
+        "l1": 0.0030733455403242262,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0342, feat 0.22, scaling 0.1251, offsets 0.0881, hash 0.0235, masks 0.0201, MLPs 0.2465, Total 0.7575"
+      }
+    },
+    "nerf_synthetic/mic/lambda_0.002": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 0.9467,
+        "psnr": 35.52467697143555,
+        "ssim": 0.9894835430383683,
+        "lpips": 0.010856702369637787,
+        "l1": 0.003356368476524949,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0296, feat 0.1179, scaling 0.036, offsets 0.0416, hash 0.0177, masks 0.0134, MLPs 0.6903, Total 0.9467"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.5063,
+        "psnr": 35.52467697143555,
+        "ssim": 0.9894835430383683,
+        "lpips": 0.010856702369637787,
+        "l1": 0.003356368476524949,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0296, feat 0.1181, scaling 0.0393, offsets 0.0416, hash 0.0177, masks 0.0134, MLPs 0.2465, Total 0.5063"
+      }
+    },
+    "nerf_synthetic/mic/lambda_0.003": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 0.8543,
+        "psnr": 34.647955684661866,
+        "ssim": 0.9873779019713402,
+        "lpips": 0.013400663882493972,
+        "l1": 0.0038106957054696976,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0236, feat 0.0673, scaling 0.0253, offsets 0.0288, hash 0.01, masks 0.0089, MLPs 0.6903, Total 0.8543"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.4127,
+        "psnr": 34.647955684661866,
+        "ssim": 0.9873779019713402,
+        "lpips": 0.013400663882493972,
+        "l1": 0.0038106957054696976,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0236, feat 0.0674, scaling 0.0274, offsets 0.0288, hash 0.01, masks 0.0089, MLPs 0.2465, Total 0.4127"
+      }
+    },
+    "nerf_synthetic/mic/lambda_0.004": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 0.8355,
+        "psnr": 34.13149782180786,
+        "ssim": 0.9856058731675148,
+        "lpips": 0.01580599502660334,
+        "l1": 0.004122857861220837,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0201, feat 0.0451, scaling 0.0447, offsets 0.0171, hash 0.0111, masks 0.0071, MLPs 0.6903, Total 0.8355"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.3928,
+        "psnr": 34.13149782180786,
+        "ssim": 0.9856058731675148,
+        "lpips": 0.01580599502660334,
+        "l1": 0.004122857861220837,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0201, feat 0.0452, scaling 0.0456, offsets 0.0172, hash 0.0111, masks 0.0071, MLPs 0.2465, Total 0.3928"
+      }
+    },
+    "nerf_synthetic/mic/lambda_0.005": {
+      "fp32_noacn": {
+        "variant": "fp32",
+        "iteration": 30000,
+        "mlp_size_MB": 0.6903266906738281,
+        "total_size_MB": 0.7807,
+        "psnr": 33.24001434326172,
+        "ssim": 0.9824211063981056,
+        "lpips": 0.021180641450919212,
+        "l1": 0.004593839605804533,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0156, feat 0.0323, scaling 0.0136, offsets 0.0138, hash 0.01, masks 0.0051, MLPs 0.6903, Total 0.7807"
+      },
+      "int8_noacn": {
+        "variant": "int8",
+        "iteration": 30000,
+        "mlp_size_MB": 0.2465381622314453,
+        "total_size_MB": 0.3379,
+        "psnr": 33.24001434326172,
+        "ssim": 0.9824211063981056,
+        "lpips": 0.021180641450919212,
+        "l1": 0.004593839605804533,
+        "n_test_cameras": 200,
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0156, feat 0.0324, scaling 0.0145, offsets 0.0138, hash 0.01, masks 0.0051, MLPs 0.2465, Total 0.3379"
       }
     }
   }
