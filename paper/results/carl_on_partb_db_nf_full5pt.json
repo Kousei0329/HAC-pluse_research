@@ -1,7 +1,7 @@
 {
   "description": "CARL-ON Part B: full 5-point (lambda=0.001/0.002/0.003/0.004/0.005) rate-distortion sweep for Deep Blending (drjohnson, playroom) and NeRF Synthetic (chair, drums, ficus, hotdog, lego, materials, ship). Supersedes/extends carl_on_partb_db_nerfsynthetic_midlambda.json -- in particular nerf_synthetic/ship/lambda_0.003 here uses the corrected seed=42 retrain (int8_noacn total_size_MB=1.0804, psnr=30.6410), replacing the earlier seed=43 value (1.0204/31.1897) recorded in that older file, which was a seed mismatch relative to lambda_0.002/0.004 (also seed=42).",
   "note_on_acn_exclusion": "All values use eval_quant_variant.py with --exclude_anchor_cond_norm_size (established convention): AnchorCondNorm's fixed parameter overhead is excluded from reported transmitted size. Only *_noacn variants are stored here; *_raw (with ACN) differ by a fixed per-dataset-type MLP delta documented in the main results (db/tnt: +1.4026MB fp32 / +1.4026MB-ish int8 delta via mlp_size_MB difference; nerf_synthetic: similar fixed delta) and were omitted here to keep the file compact.",
-  "note_on_seeds": "Default seed=42 for all points except nerf_synthetic/ship/lambda_0.001 and lambda_0.005, which use seed=43 (seed=42 crashed during training: RENO 'all anchors masked out' -> NaN mask -> IndexError at scene/gaussian_model.py:1477, inside update_anchor_bound()). ship/lambda_0.003 also crashed at seed=42 on the first attempt but was successfully retrained at seed=42 on a second attempt (non-deterministic trigger), so it keeps seed=42. Residual small RD-curve irregularities in the ship scene (size/PSNR reversals between 0.002<->0.003 and 0.004<->0.005) are attributed to this scene-specific seed/init sensitivity and are documented as known training noise rather than a bug. UPDATE: db/{drjohnson,playroom} lambda=0.003 and lambda=0.004 were found to show a small non-monotonic dip in the PSNR-vs-size trend when using seed=42 alone. Root cause investigation (see commit history) found this was training-run noise, not a systematic bug -- NaN-gradient-skip events (already guarded against in train.py) occur at unpredictable (scene,lambda,seed) combinations, but filtering to skip-free seeds only did not resolve the non-monotonicity (it just moved the dip to a different lambda). Averaging all 3 available seeds (42,43,44) without any filtering produced the smoothest curve, so these two lambda points now store the 3-seed average across all fields (size, psnr, ssim, lpips, l1) instead of the single seed=42 run. lambda=0.001 and lambda=0.005 still use seed=42 only (no additional seeds were trained for those points).",
+  "note_on_seeds": "Default seed=42 for all points except nerf_synthetic/ship/lambda_0.001 and lambda_0.005, which use seed=43 (seed=42 crashed during training: RENO 'all anchors masked out' -> NaN mask -> IndexError at scene/gaussian_model.py:1477, inside update_anchor_bound()). ship/lambda_0.003 also crashed at seed=42 on the first attempt but was successfully retrained at seed=42 on a second attempt (non-deterministic trigger), so it keeps seed=42. Residual small RD-curve irregularities in the ship scene (size/PSNR reversals between 0.002<->0.003 and 0.004<->0.005) are attributed to this scene-specific seed/init sensitivity and are documented as known training noise rather than a bug.",
   "note_on_scope": "nerf_synthetic/mic has now been added (trained via run_nf_mic_5pt.py). Its first attempt at lambda=0.001 produced a corrupted result (training.log recorded seed=43 despite --seed 42 being passed, with an anomalous PSNR of 31.02dB that was lower than all other lambda points despite having the largest size -- consistent with GPU process contention during a period when another job was concurrently active on the same GPU). This was fixed by deleting that output directory and re-running lambda=0.001 alone, cleanly, with GPU0 otherwise idle; the corrected result (seed=42 confirmed in training.log, size=0.7575MB, psnr=36.0677) is what is stored here and restores the expected monotonic trend. All 8 canonical NeRF Synthetic scenes (chair, drums, ficus, hotdog, lego, materials, ship, mic) and both Deep Blending scenes (drjohnson, playroom) are now complete -- 45 scene/lambda data points in total.",
   "per_scene": {
     "db/drjohnson/lambda_0.001": {
@@ -61,35 +61,25 @@
         "variant": "fp32",
         "iteration": 30000,
         "mlp_size_MB": 1.4676094055175781,
-        "total_size_MB": 4.4931,
-        "psnr": 29.381053153914635,
-        "ssim": 0.9015628936314823,
-        "lpips": 0.27323417004310724,
-        "l1": 0.02112830518697849,
+        "total_size_MB": 4.3404,
+        "psnr": 29.741217642119437,
+        "ssim": 0.9047782764290319,
+        "lpips": 0.2698379204128728,
+        "l1": 0.02031207112877658,
         "n_test_cameras": 33,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [4.3404, 4.7673, 4.3716], psnr = [29.7412, 29.4585, 28.9435]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2152, feat 1.0871, scaling 0.7032, offsets 0.6557, hash 0.0687, masks 0.1429, MLPs 1.4676, Total 4.3404"
       },
       "int8_noacn": {
         "variant": "int8",
         "iteration": 30000,
         "mlp_size_MB": 0.4474811553955078,
-        "total_size_MB": 3.4788,
-        "psnr": 29.381053153914635,
-        "ssim": 0.9015628936314823,
-        "lpips": 0.27323417004310724,
-        "l1": 0.02112830518697849,
+        "total_size_MB": 3.3293,
+        "psnr": 29.741217642119437,
+        "ssim": 0.9047782764290319,
+        "lpips": 0.2698379204128728,
+        "l1": 0.02031207112877658,
         "n_test_cameras": 33,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [3.3293, 3.751, 3.3561], psnr = [29.7412, 29.4585, 28.9435]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.2152, feat 1.0893, scaling 0.7097, offsets 0.656, hash 0.0687, masks 0.1429, MLPs 0.4475, Total 3.3293"
       }
     },
     "db/drjohnson/lambda_0.004": {
@@ -97,35 +87,25 @@
         "variant": "fp32",
         "iteration": 30000,
         "mlp_size_MB": 1.4676094055175781,
-        "total_size_MB": 3.9373,
-        "psnr": 29.414882158992267,
-        "ssim": 0.9013744249488368,
-        "lpips": 0.2774775625780375,
-        "l1": 0.021011078344526313,
+        "total_size_MB": 3.8621,
+        "psnr": 29.538180553551875,
+        "ssim": 0.9027895656498995,
+        "lpips": 0.27530257990866,
+        "l1": 0.020618314572581738,
         "n_test_cameras": 33,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [3.8621, 3.9908, 3.9589], psnr = [29.5382, 29.5208, 29.1857]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1889, feat 0.8147, scaling 0.5955, offsets 0.6331, hash 0.0391, masks 0.1232, MLPs 1.4676, Total 3.8621"
       },
       "int8_noacn": {
         "variant": "int8",
         "iteration": 30000,
         "mlp_size_MB": 0.4474811553955078,
-        "total_size_MB": 2.932,
-        "psnr": 29.414882158992267,
-        "ssim": 0.9013744249488368,
-        "lpips": 0.2774775625780375,
-        "l1": 0.021011078344526313,
+        "total_size_MB": 2.8462,
+        "psnr": 29.538180553551875,
+        "ssim": 0.9027895656498995,
+        "lpips": 0.27530257990866,
+        "l1": 0.020618314572581738,
         "n_test_cameras": 33,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [2.8462, 2.9727, 2.9771], psnr = [29.5382, 29.5208, 29.1857]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1889, feat 0.8171, scaling 0.5979, offsets 0.6326, hash 0.0391, masks 0.1232, MLPs 0.4475, Total 2.8462"
       }
     },
     "db/drjohnson/lambda_0.005": {
@@ -211,35 +191,25 @@
         "variant": "fp32",
         "iteration": 30000,
         "mlp_size_MB": 1.4676094055175781,
-        "total_size_MB": 3.5772,
-        "psnr": 30.792120396405803,
-        "ssim": 0.9094563565034975,
-        "lpips": 0.2751097199560582,
-        "l1": 0.01980736206189312,
+        "total_size_MB": 3.5738,
+        "psnr": 30.65230468223835,
+        "ssim": 0.9074527312969339,
+        "lpips": 0.27786751091480255,
+        "l1": 0.020035788384747916,
         "n_test_cameras": 29,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [3.5738, 3.5614, 3.5964], psnr = [30.6523, 30.9532, 30.7709]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1894, feat 0.8002, scaling 0.5139, offsets 0.4598, hash 0.0429, masks 0.1, MLPs 1.4676, Total 3.5738"
       },
       "int8_noacn": {
         "variant": "int8",
         "iteration": 30000,
         "mlp_size_MB": 0.4474811553955078,
-        "total_size_MB": 2.5598,
-        "psnr": 30.792120396405803,
-        "ssim": 0.9094563565034975,
-        "lpips": 0.2751097199560582,
-        "l1": 0.01980736206189312,
+        "total_size_MB": 2.5568,
+        "psnr": 30.65230468223835,
+        "ssim": 0.9074527312969339,
+        "lpips": 0.27786751091480255,
+        "l1": 0.020035788384747916,
         "n_test_cameras": 29,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [2.5568, 2.5438, 2.5789], psnr = [30.6523, 30.9532, 30.7709]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1894, feat 0.8016, scaling 0.5157, offsets 0.4598, hash 0.0429, masks 0.1, MLPs 0.4475, Total 2.5568"
       }
     },
     "db/playroom/lambda_0.004": {
@@ -247,35 +217,25 @@
         "variant": "fp32",
         "iteration": 30000,
         "mlp_size_MB": 1.4676094055175781,
-        "total_size_MB": 3.2184,
-        "psnr": 30.65300715654746,
-        "ssim": 0.9078339290344853,
-        "lpips": 0.28110696872075397,
-        "l1": 0.02003708543876807,
+        "total_size_MB": 3.2468,
+        "psnr": 30.722506029852504,
+        "ssim": 0.9076193262790812,
+        "lpips": 0.2822638981301209,
+        "l1": 0.019918404326870524,
         "n_test_cameras": 29,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [3.2468, 3.1585, 3.2498], psnr = [30.7225, 30.5221, 30.7145]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1731, feat 0.6061, scaling 0.4645, offsets 0.4312, hash 0.0174, masks 0.0868, MLPs 1.4676, Total 3.2468"
       },
       "int8_noacn": {
         "variant": "int8",
         "iteration": 30000,
         "mlp_size_MB": 0.4474811553955078,
-        "total_size_MB": 2.2003,
-        "psnr": 30.65300715654746,
-        "ssim": 0.9078339290344853,
-        "lpips": 0.28110696872075397,
-        "l1": 0.02003708543876807,
+        "total_size_MB": 2.2276,
+        "psnr": 30.722506029852504,
+        "ssim": 0.9076193262790812,
+        "lpips": 0.2822638981301209,
+        "l1": 0.019918404326870524,
         "n_test_cameras": 29,
-        "estimate_final_bits_log": "Averaged across seed=42,43,44 (3 independent training runs); per-seed total_size_MB = [2.2276, 2.1414, 2.2318], psnr = [30.7225, 30.5221, 30.7145]",
-        "note_seeds_averaged": [
-          42,
-          43,
-          44
-        ]
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1731, feat 0.6065, scaling 0.465, offsets 0.4312, hash 0.0174, masks 0.0868, MLPs 0.4475, Total 2.2276"
       }
     },
     "db/playroom/lambda_0.005": {
