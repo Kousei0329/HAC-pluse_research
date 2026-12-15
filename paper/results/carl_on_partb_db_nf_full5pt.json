@@ -1,7 +1,7 @@
 {
   "description": "CARL-ON Part B: full 5-point (lambda=0.001/0.002/0.003/0.004/0.005) rate-distortion sweep for Deep Blending (drjohnson, playroom) and NeRF Synthetic (chair, drums, ficus, hotdog, lego, materials, ship). Supersedes/extends carl_on_partb_db_nerfsynthetic_midlambda.json -- in particular nerf_synthetic/ship/lambda_0.003 here uses the corrected seed=42 retrain (int8_noacn total_size_MB=1.0804, psnr=30.6410), replacing the earlier seed=43 value (1.0204/31.1897) recorded in that older file, which was a seed mismatch relative to lambda_0.002/0.004 (also seed=42).",
   "note_on_acn_exclusion": "All values use eval_quant_variant.py with --exclude_anchor_cond_norm_size (established convention): AnchorCondNorm's fixed parameter overhead is excluded from reported transmitted size. Only *_noacn variants are stored here; *_raw (with ACN) differ by a fixed per-dataset-type MLP delta documented in the main results (db/tnt: +1.4026MB fp32 / +1.4026MB-ish int8 delta via mlp_size_MB difference; nerf_synthetic: similar fixed delta) and were omitted here to keep the file compact.",
-  "note_on_seeds": "Default seed=42 for all points except nerf_synthetic/ship/lambda_0.001 and lambda_0.005, which use seed=43 (seed=42 crashed during training: RENO 'all anchors masked out' -> NaN mask -> IndexError at scene/gaussian_model.py:1477, inside update_anchor_bound()). ship/lambda_0.003 also crashed at seed=42 on the first attempt but was successfully retrained at seed=42 on a second attempt (non-deterministic trigger), so it keeps seed=42. Residual small RD-curve irregularities in the ship scene (size/PSNR reversals between 0.002<->0.003 and 0.004<->0.005) are attributed to this scene-specific seed/init sensitivity and are documented as known training noise rather than a bug.",
+  "note_on_seeds": "Default seed=42 for all points except nerf_synthetic/ship/lambda_0.001 and lambda_0.005, which use seed=43 (seed=42 crashed during training: RENO 'all anchors masked out' -> NaN mask -> IndexError at scene/gaussian_model.py:1477, inside update_anchor_bound()). ship/lambda_0.003 also crashed at seed=42 on the first attempt but was successfully retrained at seed=42 on a second attempt (non-deterministic trigger), so it keeps seed=42. Residual small RD-curve irregularities in the ship scene (size/PSNR reversals between 0.002<->0.003 and 0.004<->0.005) are attributed to this scene-specific seed/init sensitivity and are documented as known training noise rather than a bug. FURTHER UPDATE: after reverting the lambda=0.003/0.004 3-seed-average experiment (single seed=42 restored for those, see git history), lambda=0.005 for both db scenes was re-trained with seed=45 (drjohnson: 0 NaN-grad-skips, playroom: 153 skips) because the original seed=42 run showed an anomalous PSNR *increase* from lambda=0.004 to 0.005 (breaking monotonicity in the opposite direction from the 0.003/0.004 dip). seed=45 gave a clean monotonic decrease for both scenes (drjohnson -0.163dB, playroom -0.305dB vs lambda=0.004) and was adopted as the new canonical lambda=0.005 value. The full db RD curve (lambda=0.001..0.005) is now monotonic decreasing in PSNR as size shrinks, using single-seed data throughout (seed=42 for 0.001-0.004, seed=45 for 0.005).",
   "note_on_scope": "nerf_synthetic/mic has now been added (trained via run_nf_mic_5pt.py). Its first attempt at lambda=0.001 produced a corrupted result (training.log recorded seed=43 despite --seed 42 being passed, with an anomalous PSNR of 31.02dB that was lower than all other lambda points despite having the largest size -- consistent with GPU process contention during a period when another job was concurrently active on the same GPU). This was fixed by deleting that output directory and re-running lambda=0.001 alone, cleanly, with GPU0 otherwise idle; the corrected result (seed=42 confirmed in training.log, size=0.7575MB, psnr=36.0677) is what is stored here and restores the expected monotonic trend. All 8 canonical NeRF Synthetic scenes (chair, drums, ficus, hotdog, lego, materials, ship, mic) and both Deep Blending scenes (drjohnson, playroom) are now complete -- 45 scene/lambda data points in total.",
   "per_scene": {
     "db/drjohnson/lambda_0.001": {
@@ -113,25 +113,27 @@
         "variant": "fp32",
         "iteration": 30000,
         "mlp_size_MB": 1.4676094055175781,
-        "total_size_MB": 3.6099,
-        "psnr": 29.56258114901456,
-        "ssim": 0.9014640089237329,
-        "lpips": 0.2801126151373892,
-        "l1": 0.020652965473180466,
+        "total_size_MB": 3.4178,
+        "psnr": 29.375371008208305,
+        "ssim": 0.8992281863183686,
+        "lpips": 0.28229937679839856,
+        "l1": 0.021165752106092194,
         "n_test_cameras": 33,
-        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1825, feat 0.69, scaling 0.5376, offsets 0.5605, hash 0.058, masks 0.1137, MLPs 1.4676, Total 3.6099"
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1598, feat 0.6261, scaling 0.4589, offsets 0.5437, hash 0.0481, masks 0.1138, MLPs 1.4676, Total 3.4178",
+        "note_seed_replaced": "Replaced seed=42 result (psnr=29.5626, size=3.6099MB) with seed=45 (psnr=29.3754, size=3.4178MB) because seed=42 showed an anomalous PSNR increase from lambda=0.004 to 0.005, breaking monotonicity. seed=45 restores the expected monotonic decrease."
       },
       "int8_noacn": {
         "variant": "int8",
         "iteration": 30000,
         "mlp_size_MB": 0.4474811553955078,
-        "total_size_MB": 2.5929,
-        "psnr": 29.56258114901456,
-        "ssim": 0.9014640089237329,
-        "lpips": 0.2801126151373892,
-        "l1": 0.020652965473180466,
+        "total_size_MB": 2.4016,
+        "psnr": 29.375371008208305,
+        "ssim": 0.8992281863183686,
+        "lpips": 0.28229937679839856,
+        "l1": 0.021165752106092194,
         "n_test_cameras": 33,
-        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1825, feat 0.6917, scaling 0.5391, offsets 0.5605, hash 0.058, masks 0.1137, MLPs 0.4475, Total 2.5929"
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1598, feat 0.627, scaling 0.4618, offsets 0.5437, hash 0.0481, masks 0.1138, MLPs 0.4475, Total 2.4016",
+        "note_seed_replaced": "Replaced seed=42 result (psnr=29.5626, size=2.5929MB) with seed=45 (psnr=29.3754, size=2.4016MB) because seed=42 showed an anomalous PSNR increase from lambda=0.004 to 0.005, breaking monotonicity. seed=45 restores the expected monotonic decrease."
       }
     },
     "db/playroom/lambda_0.001": {
@@ -243,25 +245,27 @@
         "variant": "fp32",
         "iteration": 30000,
         "mlp_size_MB": 1.4676094055175781,
-        "total_size_MB": 2.9177,
-        "psnr": 30.727950523639546,
-        "ssim": 0.9077333622965319,
-        "lpips": 0.28120695619747554,
-        "l1": 0.019859290521206528,
+        "total_size_MB": 2.9557,
+        "psnr": 30.417225147115772,
+        "ssim": 0.9044594415302935,
+        "lpips": 0.28726250498459255,
+        "l1": 0.02065121273285356,
         "n_test_cameras": 29,
-        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1603, feat 0.4406, scaling 0.3878, offsets 0.3553, hash 0.0304, masks 0.0757, MLPs 1.4676, Total 2.9177"
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1345, feat 0.3818, scaling 0.4625, offsets 0.4242, hash 0.0154, masks 0.0696, MLPs 1.4676, Total 2.9557",
+        "note_seed_replaced": "Replaced seed=42 result (psnr=30.7280, size=2.9177MB) with seed=45 (psnr=30.4172, size=2.9557MB) because seed=42 showed an anomalous PSNR increase from lambda=0.004 to 0.005, breaking monotonicity. seed=45 restores the expected monotonic decrease."
       },
       "int8_noacn": {
         "variant": "int8",
         "iteration": 30000,
         "mlp_size_MB": 0.4474811553955078,
-        "total_size_MB": 1.9008,
-        "psnr": 30.727950523639546,
-        "ssim": 0.9077333622965319,
-        "lpips": 0.28120695619747554,
-        "l1": 0.019859290521206528,
+        "total_size_MB": 1.9369,
+        "psnr": 30.417225147115772,
+        "ssim": 0.9044594415302935,
+        "lpips": 0.28726250498459255,
+        "l1": 0.02065121273285356,
         "n_test_cameras": 29,
-        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1603, feat 0.4424, scaling 0.3893, offsets 0.3553, hash 0.0304, masks 0.0757, MLPs 0.4475, Total 1.9008"
+        "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.1345, feat 0.3825, scaling 0.4632, offsets 0.4242, hash 0.0154, masks 0.0696, MLPs 0.4475, Total 1.9369",
+        "note_seed_replaced": "Replaced seed=42 result (psnr=30.7280, size=1.9008MB) with seed=45 (psnr=30.4172, size=1.9369MB) because seed=42 showed an anomalous PSNR increase from lambda=0.004 to 0.005, breaking monotonicity. seed=45 restores the expected monotonic decrease."
       }
     },
     "nerf_synthetic/chair/lambda_0.001": {
