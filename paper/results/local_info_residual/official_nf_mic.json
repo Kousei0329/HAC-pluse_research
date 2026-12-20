@@ -1,0 +1,107 @@
+{
+ "repo": "official",
+ "code_dir": "/workspace/HAC-plus-origin",
+ "model_path": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_midlambda_official/mic/lambda_0.003",
+ "n_anchors": 18242,
+ "k": 8,
+ "all_knn": {
+  "n_pairs": 145936,
+  "corr_raw": 0.40414797203311636,
+  "corr_resid": 0.05126219555435654,
+  "retained": 0.1268401652406561
+ },
+ "by_rank": [
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.4571846509923247,
+   "corr_resid": 0.07589905877590453,
+   "retained": 0.16601401339954155
+  },
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.4331016717301427,
+   "corr_resid": 0.06420028271080168,
+   "retained": 0.148233744871813
+  },
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.41266108922306555,
+   "corr_resid": 0.053135246647540706,
+   "retained": 0.1287624349259114
+  },
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.4014815945984479,
+   "corr_resid": 0.048829953339749134,
+   "retained": 0.12162438825766761
+  },
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.3928473795818443,
+   "corr_resid": 0.04500573708805895,
+   "retained": 0.11456290515661345
+  },
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.38615526911803705,
+   "corr_resid": 0.0448928798478879,
+   "retained": 0.11625603335782887
+  },
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.37664234518948725,
+   "corr_resid": 0.038784879064608986,
+   "retained": 0.10297535463012389
+  },
+  {
+   "n_pairs": 18242,
+   "corr_raw": 0.37290154523106067,
+   "corr_resid": 0.039473924526940644,
+   "retained": 0.10585615702525837
+  }
+ ],
+ "by_distance_quintile": [
+  {
+   "n_pairs": 29243,
+   "corr_raw": 0.4571653033079069,
+   "corr_resid": 0.06741218890793804,
+   "retained": 0.147456922955798,
+   "mean_dist": 0.0012611258289684836
+  },
+  {
+   "n_pairs": 29134,
+   "corr_raw": 0.3939240514866886,
+   "corr_resid": 0.047628229000069286,
+   "retained": 0.12090713633838307,
+   "mean_dist": 0.0024762711064022815
+  },
+  {
+   "n_pairs": 29320,
+   "corr_raw": 0.3722167085253281,
+   "corr_resid": 0.03894881042335624,
+   "retained": 0.10464014519301436,
+   "mean_dist": 0.0034097923432757646
+  },
+  {
+   "n_pairs": 29054,
+   "corr_raw": 0.4012902498929553,
+   "corr_resid": 0.04459710995168722,
+   "retained": 0.111134297341098,
+   "mean_dist": 0.0045140717305565126
+  },
+  {
+   "n_pairs": 29185,
+   "corr_raw": 0.33449469338174964,
+   "corr_resid": 0.056710714642903455,
+   "retained": 0.16954144793615925,
+   "mean_dist": 0.012246090836256569
+  }
+ ],
+ "random_pairs": {
+  "n_pairs": 199990,
+  "corr_raw": -0.000725596121744833,
+  "corr_resid": -6.842999200844935e-05,
+  "retained": null
+ },
+ "mean_feat_bits_note": "see measure_entropy_calibration for bits"
+}
