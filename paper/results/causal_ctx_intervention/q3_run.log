@@ -1,0 +1,17 @@
+=== carl_mip_bicycle
+[fixed symbols] shuffled  feat +2.79%  attrs +2.86%
+[fixed symbols] zero_ctx  feat +1.31%  attrs +1.49%
+[fixed symbols] no_corr   feat +65.21%  attrs +62.17%
+=== carl_mip_garden
+[fixed symbols] shuffled  feat +1.51%  attrs +1.45%
+[fixed symbols] zero_ctx  feat +1.19%  attrs +1.30%
+[fixed symbols] no_corr   feat +70.31%  attrs +78.67%
+=== carl_bg_pompidou
+[fixed symbols] shuffled  feat +2.11%  attrs +1.62%
+[fixed symbols] zero_ctx  feat +1.65%  attrs +2.06%
+[fixed symbols] no_corr   feat +41.50%  attrs +60.00%
+=== carl_bg_rome
+[fixed symbols] shuffled  feat +1.29%  attrs +1.13%
+[fixed symbols] zero_ctx  feat +1.62%  attrs +3.87%
+[fixed symbols] no_corr   feat +70.70%  attrs +83.07%
+ALLDONE

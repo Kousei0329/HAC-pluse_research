@@ -1,0 +1,302 @@
+{
+ "repo": "official",
+ "code_dir": "/workspace/HAC-plus-origin",
+ "model_path": "/workspace/HAC-plus-origin/outputs/mipnerf360_midlambda_official/stump/lambda_0.003",
+ "n_anchors": 341917,
+ "min_dist": 0.05,
+ "n_pairs": 20000,
+ "levels": [
+  {
+   "level": 0,
+   "res": 18,
+   "hashed": false,
+   "n_colliding_pairs": 0
+  },
+  {
+   "level": 1,
+   "res": 24,
+   "hashed": true,
+   "n_colliding_pairs": 740,
+   "hash_level": {
+    "colliding": 0.8072754339385382,
+    "random": -0.10300405159913266,
+    "excess": 0.9102794855376708
+   },
+   "feat": {
+    "colliding": 0.13770430608957177,
+    "random": -0.005381250382614321,
+    "excess": 0.1430855564721861
+   },
+   "pred_mean": {
+    "colliding": 0.1834903259326335,
+    "random": -0.009633973935870482,
+    "excess": 0.193124299868504
+   },
+   "pred_logsd": {
+    "colliding": 0.11779216796038092,
+    "random": -0.12344135797531516,
+    "excess": 0.24123352593569608
+   }
+  },
+  {
+   "level": 2,
+   "res": 33,
+   "hashed": true,
+   "n_colliding_pairs": 2238,
+   "hash_level": {
+    "colliding": 0.44769811863437875,
+    "random": 0.01851911823340438,
+    "excess": 0.42917900040097434
+   },
+   "feat": {
+    "colliding": 0.051601689981104516,
+    "random": -0.005381250382614321,
+    "excess": 0.056982940363718836
+   },
+   "pred_mean": {
+    "colliding": 0.05935697950145162,
+    "random": -0.009633973935870482,
+    "excess": 0.0689909534373221
+   },
+   "pred_logsd": {
+    "colliding": 0.12457189180580606,
+    "random": -0.12344135797531516,
+    "excess": 0.24801324978112121
+   }
+  },
+  {
+   "level": 3,
+   "res": 44,
+   "hashed": true,
+   "n_colliding_pairs": 6373,
+   "hash_level": {
+    "colliding": 0.6046533828596669,
+    "random": -0.156470729999682,
+    "excess": 0.7611241128593489
+   },
+   "feat": {
+    "colliding": 0.03487216423930207,
+    "random": -0.005381250382614321,
+    "excess": 0.04025341462191639
+   },
+   "pred_mean": {
+    "colliding": 0.045596870718078476,
+    "random": -0.009633973935870482,
+    "excess": 0.05523084465394896
+   },
+   "pred_logsd": {
+    "colliding": 0.12614563113787874,
+    "random": -0.12344135797531516,
+    "excess": 0.2495869891131939
+   }
+  },
+  {
+   "level": 4,
+   "res": 59,
+   "hashed": true,
+   "n_colliding_pairs": 8372,
+   "hash_level": {
+    "colliding": 0.6132881601877558,
+    "random": 0.17605079805772447,
+    "excess": 0.4372373621300313
+   },
+   "feat": {
+    "colliding": 0.01950816416840942,
+    "random": -0.005381250382614321,
+    "excess": 0.02488941455102374
+   },
+   "pred_mean": {
+    "colliding": 0.023462802624350475,
+    "random": -0.009633973935870482,
+    "excess": 0.03309677656022096
+   },
+   "pred_logsd": {
+    "colliding": 0.15731353703104853,
+    "random": -0.12344135797531516,
+    "excess": 0.2807548950063637
+   }
+  },
+  {
+   "level": 5,
+   "res": 80,
+   "hashed": true,
+   "n_colliding_pairs": 13655,
+   "hash_level": {
+    "colliding": 0.6696773410326096,
+    "random": -0.15194240242781082,
+    "excess": 0.8216197434604204
+   },
+   "feat": {
+    "colliding": 0.03394536815995923,
+    "random": -0.005381250382614321,
+    "excess": 0.03932661854257355
+   },
+   "pred_mean": {
+    "colliding": 0.04640149454397074,
+    "random": -0.009633973935870482,
+    "excess": 0.05603546847984122
+   },
+   "pred_logsd": {
+    "colliding": 0.1335959485025082,
+    "random": -0.12344135797531516,
+    "excess": 0.25703730647782336
+   }
+  },
+  {
+   "level": 6,
+   "res": 108,
+   "hashed": true,
+   "n_colliding_pairs": 20000,
+   "hash_level": {
+    "colliding": 0.6241007032420391,
+    "random": -0.027184571664902103,
+    "excess": 0.6512852749069412
+   },
+   "feat": {
+    "colliding": 0.015408543696795389,
+    "random": -0.005381250382614321,
+    "excess": 0.02078979407940971
+   },
+   "pred_mean": {
+    "colliding": 0.020045221398616576,
+    "random": -0.009633973935870482,
+    "excess": 0.029679195334487058
+   },
+   "pred_logsd": {
+    "colliding": 0.14339022663308781,
+    "random": -0.12344135797531516,
+    "excess": 0.26683158460840295
+   }
+  },
+  {
+   "level": 7,
+   "res": 148,
+   "hashed": true,
+   "n_colliding_pairs": 20000,
+   "hash_level": {
+    "colliding": 0.5814419176647331,
+    "random": -0.03112748669633885,
+    "excess": 0.6125694043610719
+   },
+   "feat": {
+    "colliding": 0.01129926785038567,
+    "random": -0.005381250382614321,
+    "excess": 0.016680518232999993
+   },
+   "pred_mean": {
+    "colliding": 0.014275552820639234,
+    "random": -0.009633973935870482,
+    "excess": 0.023909526756509716
+   },
+   "pred_logsd": {
+    "colliding": 0.13280464157881247,
+    "random": -0.12344135797531516,
+    "excess": 0.25624599955412763
+   }
+  },
+  {
+   "level": 8,
+   "res": 201,
+   "hashed": true,
+   "n_colliding_pairs": 20000,
+   "hash_level": {
+    "colliding": 0.5717461398893194,
+    "random": 0.015298050660196929,
+    "excess": 0.5564480892291225
+   },
+   "feat": {
+    "colliding": 0.006488311988443581,
+    "random": -0.005381250382614321,
+    "excess": 0.011869562371057903
+   },
+   "pred_mean": {
+    "colliding": 0.008337637170917275,
+    "random": -0.009633973935870482,
+    "excess": 0.017971611106787758
+   },
+   "pred_logsd": {
+    "colliding": 0.13490719300052653,
+    "random": -0.12344135797531516,
+    "excess": 0.2583485509758417
+   }
+  },
+  {
+   "level": 9,
+   "res": 275,
+   "hashed": true,
+   "n_colliding_pairs": 20000,
+   "hash_level": {
+    "colliding": 0.6148151640474558,
+    "random": -0.005252038854609637,
+    "excess": 0.6200672029020655
+   },
+   "feat": {
+    "colliding": 0.003966916859699115,
+    "random": -0.005381250382614321,
+    "excess": 0.009348167242313436
+   },
+   "pred_mean": {
+    "colliding": 0.006087619681009521,
+    "random": -0.009633973935870482,
+    "excess": 0.015721593616880004
+   },
+   "pred_logsd": {
+    "colliding": 0.119856102349099,
+    "random": -0.12344135797531516,
+    "excess": 0.24329746032441418
+   }
+  },
+  {
+   "level": 10,
+   "res": 376,
+   "hashed": true,
+   "n_colliding_pairs": 20000,
+   "hash_level": {
+    "colliding": 0.5879052568438993,
+    "random": 0.025472104140908162,
+    "excess": 0.5624331527029911
+   },
+   "feat": {
+    "colliding": 0.003198468538699336,
+    "random": -0.005381250382614321,
+    "excess": 0.008579718921313657
+   },
+   "pred_mean": {
+    "colliding": 0.004365040110195968,
+    "random": -0.009633973935870482,
+    "excess": 0.01399901404606645
+   },
+   "pred_logsd": {
+    "colliding": 0.11131361571454439,
+    "random": -0.12344135797531516,
+    "excess": 0.23475497368985954
+   }
+  },
+  {
+   "level": 11,
+   "res": 514,
+   "hashed": true,
+   "n_colliding_pairs": 20000,
+   "hash_level": {
+    "colliding": 0.6393196926135796,
+    "random": 0.0756921534153241,
+    "excess": 0.5636275391982555
+   },
+   "feat": {
+    "colliding": 0.0013595998660544237,
+    "random": -0.005381250382614321,
+    "excess": 0.006740850248668745
+   },
+   "pred_mean": {
+    "colliding": 0.0007969855869219989,
+    "random": -0.009633973935870482,
+    "excess": 0.010430959522792481
+   },
+   "pred_logsd": {
+    "colliding": 0.09337319665424261,
+    "random": -0.12344135797531516,
+    "excess": 0.2168145546295578
+   }
+  }
+ ]
+}

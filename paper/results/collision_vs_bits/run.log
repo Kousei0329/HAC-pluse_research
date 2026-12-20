@@ -1,0 +1,81 @@
+=== official_tt_truck
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=11.93±1.68  rho(deg,feat)=-0.311  partial|dens=-0.168  rho(deg,dens)=+0.304  rho(deg,logsd)=-0.316 p|d=-0.169  rho(deg,|x|)=-0.296 p|d=-0.149
+hashed_mean  deg=3.56±0.24  rho(deg,feat)=-0.033  partial|dens=-0.031  rho(deg,dens)=+0.013  rho(deg,logsd)=-0.027 p|d=-0.024  rho(deg,|x|)=-0.030 p|d=-0.027
+rho(knndist,feat)= -0.601  N= 265811
+=== carl_tt_truck
+ninja: no work to do.
+finest       deg=12.98±1.79  rho(deg,feat)=+0.031  partial|dens=+0.000  rho(deg,dens)=-0.055  rho(deg,logsd)=+0.031 p|d=-0.000  rho(deg,|x|)=+0.021 p|d=-0.012
+hashed_mean  deg=3.64±0.23  rho(deg,feat)=-0.015  partial|dens=-0.014  rho(deg,dens)=+0.006  rho(deg,logsd)=-0.015 p|d=-0.014  rho(deg,|x|)=-0.030 p|d=-0.032
+rho(knndist,feat)= -0.555  N= 281170
+=== official_tt_train
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=9.91±1.25  rho(deg,feat)=+0.083  partial|dens=+0.010  rho(deg,dens)=-0.132  rho(deg,logsd)=+0.090 p|d=+0.011  rho(deg,|x|)=+0.058 p|d=-0.011
+hashed_mean  deg=3.49±0.23  rho(deg,feat)=+0.329  partial|dens=+0.086  rho(deg,dens)=-0.472  rho(deg,logsd)=+0.353 p|d=+0.094  rho(deg,|x|)=+0.252 p|d=+0.017
+rho(knndist,feat)= -0.566  N= 185745
+=== carl_tt_train
+ninja: no work to do.
+finest       deg=6.94±1.10  rho(deg,feat)=-0.052  partial|dens=-0.062  rho(deg,dens)=-0.003  rho(deg,logsd)=-0.057 p|d=-0.069  rho(deg,|x|)=-0.058 p|d=-0.070
+hashed_mean  deg=2.73±0.15  rho(deg,feat)=+0.009  partial|dens=-0.059  rho(deg,dens)=-0.125  rho(deg,logsd)=+0.003 p|d=-0.071  rho(deg,|x|)=+0.008 p|d=-0.069
+rho(knndist,feat)= -0.485  N= 172744
+=== official_mip_bonsai
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=8.03±1.30  rho(deg,feat)=-0.064  partial|dens=-0.024  rho(deg,dens)=+0.146  rho(deg,logsd)=-0.074 p|d=-0.027  rho(deg,|x|)=-0.051 p|d=-0.014
+hashed_mean  deg=2.66±0.16  rho(deg,feat)=-0.008  partial|dens=-0.027  rho(deg,dens)=-0.062  rho(deg,logsd)=-0.002 p|d=-0.023  rho(deg,|x|)=-0.003 p|d=-0.020
+rho(knndist,feat)= -0.283  N= 255304
+=== carl_mip_bonsai
+ninja: no work to do.
+finest       deg=7.55±1.13  rho(deg,feat)=-0.023  partial|dens=-0.026  rho(deg,dens)=-0.012  rho(deg,logsd)=-0.023 p|d=-0.027  rho(deg,|x|)=-0.022 p|d=-0.027
+hashed_mean  deg=2.44±0.15  rho(deg,feat)=-0.102  partial|dens=-0.082  rho(deg,dens)=+0.109  rho(deg,logsd)=-0.107 p|d=-0.086  rho(deg,|x|)=-0.104 p|d=-0.076
+rho(knndist,feat)= -0.205  N= 249180
+=== official_mip_kitchen
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=9.01±1.21  rho(deg,feat)=-0.041  partial|dens=-0.049  rho(deg,dens)=+0.028  rho(deg,logsd)=-0.045 p|d=-0.053  rho(deg,|x|)=-0.042 p|d=-0.048
+hashed_mean  deg=3.52±0.19  rho(deg,feat)=+0.071  partial|dens=+0.101  rho(deg,dens)=-0.117  rho(deg,logsd)=+0.072 p|d=+0.104  rho(deg,|x|)=+0.091 p|d=+0.112
+rho(knndist,feat)= 0.224  N= 244814
+=== carl_mip_kitchen
+ninja: no work to do.
+finest       deg=9.40±1.44  rho(deg,feat)=-0.033  partial|dens=-0.039  rho(deg,dens)=+0.011  rho(deg,logsd)=-0.034 p|d=-0.040  rho(deg,|x|)=-0.030 p|d=-0.034
+hashed_mean  deg=3.41±0.24  rho(deg,feat)=+0.097  partial|dens=+0.066  rho(deg,dens)=+0.103  rho(deg,logsd)=+0.100 p|d=+0.067  rho(deg,|x|)=+0.124 p|d=+0.100
+rho(knndist,feat)= 0.341  N= 236278
+=== official_mip_garden
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=17.31±1.82  rho(deg,feat)=-0.005  partial|dens=-0.004  rho(deg,dens)=+0.003  rho(deg,logsd)=-0.005 p|d=-0.004  rho(deg,|x|)=-0.007 p|d=-0.006
+hashed_mean  deg=4.73±0.28  rho(deg,feat)=+0.122  partial|dens=+0.073  rho(deg,dens)=-0.108  rho(deg,logsd)=+0.128 p|d=+0.079  rho(deg,|x|)=+0.107 p|d=+0.057
+rho(knndist,feat)= -0.591  N= 523665
+=== carl_mip_garden
+ninja: no work to do.
+finest       deg=17.78±1.93  rho(deg,feat)=-0.022  partial|dens=-0.021  rho(deg,dens)=+0.009  rho(deg,logsd)=-0.022 p|d=-0.020  rho(deg,|x|)=-0.026 p|d=-0.025
+hashed_mean  deg=4.79±0.29  rho(deg,feat)=-0.032  partial|dens=-0.012  rho(deg,dens)=+0.038  rho(deg,logsd)=-0.032 p|d=-0.012  rho(deg,|x|)=-0.038 p|d=-0.021
+rho(knndist,feat)= -0.57  N= 468497
+=== official_mip_room
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=6.68±1.22  rho(deg,feat)=-0.031  partial|dens=-0.028  rho(deg,dens)=+0.028  rho(deg,logsd)=-0.033 p|d=-0.029  rho(deg,|x|)=-0.021 p|d=-0.017
+hashed_mean  deg=2.36±0.18  rho(deg,feat)=+0.024  partial|dens=+0.023  rho(deg,dens)=-0.010  rho(deg,logsd)=+0.031 p|d=+0.029  rho(deg,|x|)=+0.020 p|d=+0.018
+rho(knndist,feat)= -0.125  N= 167346
+=== carl_mip_room
+ninja: no work to do.
+finest       deg=5.12±1.04  rho(deg,feat)=+0.099  partial|dens=+0.092  rho(deg,dens)=-0.104  rho(deg,logsd)=+0.106 p|d=+0.098  rho(deg,|x|)=+0.120 p|d=+0.104
+hashed_mean  deg=1.89±0.14  rho(deg,feat)=-0.011  partial|dens=-0.014  rho(deg,dens)=-0.034  rho(deg,logsd)=-0.014 p|d=-0.017  rho(deg,|x|)=+0.013 p|d=+0.007
+rho(knndist,feat)= -0.079  N= 148111
+=== official_bg_rome
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=82.23±3.69  rho(deg,feat)=-0.010  partial|dens=+0.011  rho(deg,dens)=+0.040  rho(deg,logsd)=-0.012 p|d=+0.011  rho(deg,|x|)=-0.013 p|d=+0.009
+hashed_mean  deg=18.71±0.54  rho(deg,feat)=-0.016  partial|dens=-0.009  rho(deg,dens)=+0.017  rho(deg,logsd)=-0.018 p|d=-0.010  rho(deg,|x|)=-0.019 p|d=-0.011
+rho(knndist,feat)= -0.493  N= 448025
+=== carl_bg_rome
+ninja: no work to do.
+finest       deg=79.24±3.67  rho(deg,feat)=-0.006  partial|dens=+0.001  rho(deg,dens)=+0.017  rho(deg,logsd)=-0.007 p|d=+0.001  rho(deg,|x|)=-0.011 p|d=-0.003
+hashed_mean  deg=17.96±0.54  rho(deg,feat)=-0.025  partial|dens=-0.016  rho(deg,dens)=+0.026  rho(deg,logsd)=-0.027 p|d=-0.017  rho(deg,|x|)=-0.031 p|d=-0.020
+rho(knndist,feat)= -0.438  N= 438577
+=== official_bg_quebec
+encoding_param_num=1766272, size=0.2105560302734375MB.
+finest       deg=62.92±3.37  rho(deg,feat)=+0.012  partial|dens=+0.009  rho(deg,dens)=-0.012  rho(deg,logsd)=+0.013 p|d=+0.010  rho(deg,|x|)=+0.012 p|d=+0.009
+hashed_mean  deg=14.34±0.48  rho(deg,feat)=-0.017  partial|dens=-0.005  rho(deg,dens)=+0.035  rho(deg,logsd)=-0.021 p|d=-0.008  rho(deg,|x|)=-0.016 p|d=-0.002
+rho(knndist,feat)= -0.355  N= 383006
+=== carl_bg_quebec
+ninja: no work to do.
+finest       deg=58.67±3.36  rho(deg,feat)=+0.010  partial|dens=-0.003  rho(deg,dens)=-0.039  rho(deg,logsd)=+0.011 p|d=-0.003  rho(deg,|x|)=+0.018 p|d=+0.000
+hashed_mean  deg=13.43±0.47  rho(deg,feat)=-0.034  partial|dens=-0.036  rho(deg,dens)=+0.001  rho(deg,logsd)=-0.036 p|d=-0.037  rho(deg,|x|)=-0.035 p|d=-0.038
+rho(knndist,feat)= -0.336  N= 341834
+ALLDONE

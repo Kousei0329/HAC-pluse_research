@@ -135,3 +135,51 @@ python paper/scripts/run_codec_timing_batch.py \
 4. 失敗したジョブ、PSNR やサイズが一致しなかったジョブとその理由の推測
 5. 可能であれば：この PC に公式 HAC++（HAC-plus-origin）の DB・NF・BungeeNeRF・Mip-NeRF360 のチェックポイントがあるかどうか（あれば、同じ GPU で両手法を比べられるので、パスを報告してください）
 ```
+
+---
+
+# 依頼5：BungeeNeRF rome でのアブレーション（5点のλ）
+
+```
+HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で、BungeeNeRF の rome シーンについて、CARL-GS の構成要素を1つずつ外したアブレーションを、5点のλで学習・評価してください。論文(.tex)の編集と、既存の出力ディレクトリの上書き・削除はしないでください。結果は日本語で報告し、結果のファイル（チェックポイント本体は除く）をコミットして push してください。
+
+## 背景
+これまでのアブレーションは Tanks and Temples の truck・train で行いましたが、λを変えても PSNR が 0.2〜0.3 dB しか動かず、構成ごとの差を BD-Rate で示せませんでした。rome は CARL-GS の5点のλで PSNR が 1.31 dB 動き、λ に対して単調なので、ここで改めて比べます。
+
+## 前提（依頼2との関係）
+- ON（CARL-GS 全体）は、依頼2の rome の5点（outputs/experiments/carl_retrain_bungee_mip360_2026-12/bungeenerf/rome/lambda_<λ>/）をそのまま使います。
+- 依頼2の rome がまだ終わっていなければ、先に rome の ON の5点を依頼2の設定で済ませてから、このアブレーションに進んでください。
+- コード・環境・データセット固有の設定は、依頼2とまったく同じにしてください（同じコミット、voxel_size=0、lod=30、update_init_factor=128、mask_lr_final=0.0001×λ/0.001、iterations 30000、causal_knn_K=8、causal_knn_hidden_mult=2、mlp_grid_hidden_mult=4、anchor_rate_weight=1.0、seed=42、RENO 有効）。違いは下の「外すフラグ」だけにします。始める前に `git log -1` のハッシュを記録し、依頼2と同じであることを確認してください。違う場合は、どのコミットで依頼2を回したかを報告ファイルに書き、依頼2と同じコミットに合わせてください。
+
+## 構成（各5点のλ = 0.001, 0.002, 0.003, 0.004, 0.005）
+| 名前 | 外すフラグ（train.py と eval_quant_variant.py の両方に付ける） |
+|---|---|
+| context_OFF | --no_use_causal_knn --no_use_anchor_cond_norm |
+| causal_knn_OFF | --no_use_causal_knn |
+| levelgate_OFF | --no_use_level_gate |
+| anchor_cond_norm_OFF | --no_use_anchor_cond_norm |
+
+- 合計 20 回の学習。
+- 実行の順番：context_OFF → causal_knn_OFF → levelgate_OFF → anchor_cond_norm_OFF。各構成の中では λ=0.003 → 0.001 → 0.005 → 0.002 → 0.004 の順。途中で止まっても、重要な構成からそろうようにするためです。
+- 出力先：outputs/experiments/ablation_rome_2026-12/<構成名>/lambda_<λ>/
+- 参考：構成とフラグの組み合わせは run_ablation_sweep_train.py と run_context_split_sweep_train.py（train シーン用）と同じです。データセット固有の部分だけ BungeeNeRF 用に置き換えてください。
+
+## 学習後の評価（各チェックポイント。依頼2と同じ手順）
+1. eval_quant_variant.py で INT8 を評価する（--variant int8 --exclude_anchor_cond_norm_size、構成のフラグも付ける。出力は quant_eval_int8_noacn.json）。
+2. bitstreams/xyz_gpcc.npz のサイズと、reno_adapted.pt があるかを記録する。
+3. 伝送サイズ = INT8 の total_size_MB − estimate_final_bits_log の anchor の値 + xyz_gpcc.npz のサイズ（バイト ÷ 1048576）
+4. causal_knn を有効にしている構成では、checkpoint.pth の causal_knn.correction.0.weight の入力次元が 194 で、gate.weight があることを確認する。
+
+## BD-Rate の計算
+- 各 OFF 構成について、ON（依頼2の rome の5点）を基準とした BD-Rate を、paper/results/compute_bd_rate_carlgs_vs_all.py の pareto・strict・bd_rate 関数（PCHIP）で計算してください。点は (伝送サイズ MB, PSNR) です。
+- PSNR の共通区間の幅（dB）も一緒に記録してください。
+- 参考として、HAC++ を基準とした BungeeNeRF rome 単独の値は不要です（ON と OFF の比較だけで十分です）。
+
+## 報告してほしいこと（paper/results/ablation_rome_2026-12/ に保存）
+1. 使ったコミットのハッシュと、依頼2の rome の ON と同じ設定であることの確認（ON と context_OFF の λ0.003 の学習コマンドを並べて書く）
+2. 構成 × λ の表：psnr・ssim・lpips、INT8 の total_size_MB、推定の anchor の値、npz のサイズ、伝送サイズ、入力次元と gate の有無
+3. ON 基準の BD-Rate と PSNR の共通区間（構成ごと）。points.json として (MB, PSNR) の点も保存
+4. 学習時間（構成 × λ）
+5. 失敗した実行・λ に対して単調にならなかった点と、その理由の推測
+6. 作成したファイルの一覧
+```

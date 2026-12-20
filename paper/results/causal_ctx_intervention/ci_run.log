@@ -1,0 +1,74 @@
+=== carl_tt_train
+[fixed symbols] shuffled  feat +11.35%  attrs +6.75%
+[fixed symbols] zero_ctx  feat +4.89%  attrs +3.21%
+[fixed symbols] no_corr   feat +74.97%  attrs +41.21%
+shuffled  attrs vs true: +6.25%
+zero_ctx  attrs vs true: +2.90%
+no_corr   attrs vs true: +41.72%
+=== carl_mip_bicycle
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 418.00 MiB. GPU 0 has a total capacity of 15.56 GiB of which 121.06 MiB is free. Process 2912602 has 8.14 GiB memory in use. Process 3121885 has 7.21 GiB memory in use. Of the allocated memory 6.32 GiB is allocated by PyTorch, and 657.76 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== carl_mip_bonsai
+[fixed symbols] shuffled  feat +12.08%  attrs +7.10%
+[fixed symbols] zero_ctx  feat +5.56%  attrs +3.22%
+[fixed symbols] no_corr   feat +340.25%  attrs +201.28%
+shuffled  attrs vs true: +10.29%
+zero_ctx  attrs vs true: +4.02%
+no_corr   attrs vs true: +185.75%
+=== carl_mip_counter
+[fixed symbols] shuffled  feat +3.13%  attrs +2.78%
+[fixed symbols] zero_ctx  feat +3.49%  attrs +2.81%
+[fixed symbols] no_corr   feat +162.24%  attrs +135.68%
+shuffled  attrs vs true: +4.11%
+zero_ctx  attrs vs true: +4.59%
+no_corr   attrs vs true: +114.07%
+=== carl_mip_garden
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 436.00 MiB. GPU 0 has a total capacity of 15.56 GiB of which 359.06 MiB is free. Process 2912602 has 8.14 GiB memory in use. Process 3122227 has 6.98 GiB memory in use. Of the allocated memory 6.14 GiB is allocated by PyTorch, and 609.76 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== carl_mip_kitchen
+[fixed symbols] shuffled  feat +5.18%  attrs +4.08%
+[fixed symbols] zero_ctx  feat +10.31%  attrs +6.85%
+[fixed symbols] no_corr   feat +126.27%  attrs +122.95%
+shuffled  attrs vs true: +6.74%
+zero_ctx  attrs vs true: +8.27%
+no_corr   attrs vs true: +105.93%
+=== carl_mip_room
+[fixed symbols] shuffled  feat +2.77%  attrs +2.30%
+[fixed symbols] zero_ctx  feat +3.44%  attrs +3.50%
+[fixed symbols] no_corr   feat +111.61%  attrs +112.63%
+shuffled  attrs vs true: +4.69%
+zero_ctx  attrs vs true: +9.72%
+no_corr   attrs vs true: +111.35%
+=== carl_mip_stump
+[fixed symbols] shuffled  feat +12.25%  attrs +8.90%
+[fixed symbols] zero_ctx  feat +6.58%  attrs +5.00%
+[fixed symbols] no_corr   feat +46.72%  attrs +66.12%
+shuffled  attrs vs true: +12.01%
+zero_ctx  attrs vs true: +7.56%
+no_corr   attrs vs true: +55.52%
+=== carl_bg_amsterdam
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/HAC-plus/outputs/experiments/shrunk_causalknn_bungee_mip360_midlambda/bungeenerf/amsterdam/lambda_0.003/point_cloud/iteration_30000/point_cloud.ply'
+=== carl_bg_bilbao
+[fixed symbols] shuffled  feat +2.84%  attrs +1.96%
+[fixed symbols] zero_ctx  feat +3.45%  attrs +4.15%
+[fixed symbols] no_corr   feat +81.98%  attrs +91.13%
+shuffled  attrs vs true: +2.03%
+zero_ctx  attrs vs true: +10.08%
+no_corr   attrs vs true: +64.78%
+=== carl_bg_hollywood
+[fixed symbols] shuffled  feat +1.26%  attrs +0.99%
+[fixed symbols] zero_ctx  feat +1.56%  attrs +2.30%
+[fixed symbols] no_corr   feat +26.37%  attrs +53.87%
+shuffled  attrs vs true: -0.26%
+zero_ctx  attrs vs true: +5.02%
+no_corr   attrs vs true: +28.20%
+=== carl_bg_pompidou
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 306.00 MiB. GPU 0 has a total capacity of 15.56 GiB of which 259.06 MiB is free. Process 2912602 has 8.14 GiB memory in use. Process 3123046 has 7.08 GiB memory in use. Of the allocated memory 5.91 GiB is allocated by PyTorch, and 939.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== carl_bg_quebec
+[fixed symbols] shuffled  feat +1.68%  attrs +1.32%
+[fixed symbols] zero_ctx  feat +2.48%  attrs +3.71%
+[fixed symbols] no_corr   feat +55.70%  attrs +73.55%
+shuffled  attrs vs true: +1.89%
+zero_ctx  attrs vs true: +6.64%
+no_corr   attrs vs true: +46.65%
+=== carl_bg_rome
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 322.00 MiB. GPU 0 has a total capacity of 15.56 GiB of which 9.06 MiB is free. Process 2912602 has 8.14 GiB memory in use. Process 3123237 has 7.32 GiB memory in use. Of the allocated memory 6.22 GiB is allocated by PyTorch, and 872.63 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+ALLDONE

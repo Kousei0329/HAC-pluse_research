@@ -1,0 +1,83 @@
+{
+ "model_path": "/workspace/HAC-plus/outputs/experiments/shrunk_causalknn_bungee_mip360_midlambda/mipnerf360/stump/lambda_0.003",
+ "code_dir": "/tmp/claude-0/s/114759515521/scratchpad/hac_pre_f0610df",
+ "conditions": {
+  "true": {
+   "anchor": 0.7413,
+   "feat": 4.0028,
+   "scaling": 1.3372,
+   "offsets": 1.2157,
+   "hash": 0.0988,
+   "masks": 0.2478,
+   "MLPs": 1.4661,
+   "Total": 9.1097,
+   "attrs": 6.5557,
+   "fixed_symbols_MB": {
+    "feat": 4.002841064281024,
+    "scaling": 1.337228621686708,
+    "offsets": 1.2156556477830693,
+    "attrs": 6.555725333750802
+   }
+  },
+  "shuffled": {
+   "anchor": 0.7413,
+   "feat": 4.7064,
+   "scaling": 1.3831,
+   "offsets": 1.2534,
+   "hash": 0.0988,
+   "masks": 0.2478,
+   "MLPs": 1.4661,
+   "Total": 9.897,
+   "attrs": 7.3429,
+   "fixed_symbols_MB": {
+    "feat": 4.493270484235883,
+    "scaling": 1.4122992474131144,
+    "offsets": 1.2333001382692759,
+    "attrs": 7.138869869918273,
+    "feat_vs_true_pct": 12.252033295330156,
+    "attrs_vs_true_pct": 8.895194756944313
+   },
+   "attrs_vs_true_pct": 12.007871013011574
+  },
+  "zero_ctx": {
+   "anchor": 0.7413,
+   "feat": 4.4279,
+   "scaling": 1.3791,
+   "offsets": 1.2444,
+   "hash": 0.0988,
+   "masks": 0.2478,
+   "MLPs": 1.4661,
+   "Total": 9.6054,
+   "attrs": 7.0514,
+   "fixed_symbols_MB": {
+    "feat": 4.266393355128233,
+    "scaling": 1.3867463070122676,
+    "offsets": 1.2305812270457777,
+    "attrs": 6.883720889186279,
+    "feat_vs_true_pct": 6.584130786480458,
+    "attrs_vs_true_pct": 5.003192457543326
+   },
+   "attrs_vs_true_pct": 7.561358817517583
+  },
+  "no_corr": {
+   "anchor": 0.7413,
+   "feat": 5.2718,
+   "scaling": 2.0565,
+   "offsets": 2.8668,
+   "hash": 0.0988,
+   "masks": 0.2478,
+   "MLPs": 1.4661,
+   "Total": 12.7491,
+   "attrs": 10.1951,
+   "fixed_symbols_MB": {
+    "feat": 5.872786783831286,
+    "scaling": 2.100955920514887,
+    "offsets": 2.916757550284152,
+    "attrs": 10.890500254630325,
+    "feat_vs_true_pct": 46.71546258072914,
+    "attrs_vs_true_pct": 66.12197278252077
+   },
+   "attrs_vs_true_pct": 55.51504797351923
+  }
+ }
+}

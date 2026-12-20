@@ -1,0 +1,12 @@
+{
+  "variant": "int8",
+  "iteration": 30000,
+  "mlp_size_MB": 0.44710731506347656,
+  "total_size_MB": 4.7356,
+  "psnr": 25.771746397018433,
+  "ssim": 0.8798667713999748,
+  "lpips": 0.16419994365423918,
+  "l1": 0.0297640057397075,
+  "n_test_cameras": 32,
+  "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.3639, feat 1.6133, scaling 1.1593, offsets 0.9101, hash 0.0492, masks 0.1927, MLPs 0.4471, Total 4.7356"
+}

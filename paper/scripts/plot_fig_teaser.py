@@ -39,22 +39,21 @@ def arrow(x0, y0, x1, y1, c=GREY):
 lc = (1.0, 0.93, 0.93)
 box(0.0, 0.05, 2.85, 1.85, "HAC++ hash grid:\n81–99% of positions\nshare an entry", "#eeeeee", GREY, fs=5.3)
 box(3.3, 0.05, 3.75, 1.85, "+ causal_knn, LevelSEGate,\nAnchorCondNorm\n+ RENO, INT8 MLPs", lc, RED, fs=5.3)
-box(7.6, 0.05, 2.35, 1.85, "feat bits\n−11 to −25%", "#ffffff", RED, bold=True, fs=5.3)
+box(7.6, 0.05, 2.35, 1.85, "feat bits\n−12 to −25%", "#ffffff", RED, bold=True, fs=5.3)
 arrow(2.87, 0.97, 3.27, 0.97); arrow(7.07, 0.97, 7.57, 0.97, RED)
 
 # ---------------- bottom: results ----------------
 bx = fig.add_subplot(gs[1])
 order = [("DB", "DB"), ("NeRF", "NeRF-Syn."), ("Bungee", "Bungee"),
-         ("Mip360", "Mip360"), ("TT", "T&T†")]
+         ("Mip360", "Mip360")]
 vals = [BD[k]["bd_rate"] for k, _ in order]
 xs = range(len(order))
-bars = bx.bar(xs, vals, width=0.5, color=[RED] * 4 + ["white"], edgecolor=RED, lw=0.9)
-bars[-1].set_hatch("////")
+bars = bx.bar(xs, vals, width=0.5, color=RED, edgecolor=RED, lw=0.9)
 for x, v in zip(xs, vals):
-    bx.text(x, v - 2.5, f"{v:.1f}%".replace("-", "−"), ha="center", va="top", fontsize=5.2, color=INK)
+    bx.text(x, v - 1.0, f"{v:.1f}%".replace("-", "−"), ha="center", va="top", fontsize=5.2, color=INK)
 bx.axhline(0, color=INK, lw=0.6)
 bx.set_xticks(list(xs)); bx.set_xticklabels([n for _, n in order], fontsize=5.6)
-bx.set_ylim(-62, 3); bx.set_yticks([0, -20, -40])
+bx.set_ylim(-26, 2); bx.set_yticks([0, -10, -20])
 bx.set_ylabel("%", fontsize=5.6, labelpad=1)
 bx.tick_params(axis="both", labelsize=5.6, pad=1)
 bx.spines[["top", "right"]].set_visible(False)

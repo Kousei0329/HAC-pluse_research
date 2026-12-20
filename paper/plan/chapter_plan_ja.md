@@ -172,3 +172,31 @@ HAC++ のコンテキストモデル（あわせて位置符号化とネット�
 18. 【実施済み・2026-12-20】レイアウト修正：表1の列整理、MLPサイズの表を削除（図に MB と % を記載）、全体図を3.1節に移して全幅に、序論に概要図（fig_teaser）、文献比較表に最良・2番目の色付け、NeRF の個別比較表と節を削除、BD-Rate の2表を「各手法を基準にした CARL-GS の BD-Rate」1表に統合（results/compute_bd_rate_carlgs_vs_all.py）、較正の表・図を付録へ、truck の RD 曲線図とサーベイ表を削除、付録のシーン別3表を全データセット・全λの1表に統合（results/carlgs_perscene_all_lambda.json）、参考文献の前に \FloatBarrier
 19. 【計測中・2026-12-20】表7（符号化・復号時間）を5データセットに広げる。scripts/measure_codec_timing.py で GPU を占有して測り直す。手元（TT の CARL-GS・全データセットの公式 HAC++、results/codec_timing_jobs_local.json）は GPU が空き次第自動で開始（results/codec_timing_2026-12/local/runner.log）。別 PC は依頼4。以下は旧記述：学習ログの時間は GPU を共有していた時期のもので不正確（NF の公式 HAC++ の FPS が 42〜454 とばらつく）。現在も別のプロセスが GPU を 100% 使用中。測り方の決定待ち
 20. 【実施済み・2026-12-20】要旨を約1050字に短縮し、概要図（fig_teaser）を1ページ目に配置
+
+### 21. 2026-12-20 項目5（集計の不整合）対応
+- train単一点表：新集計（INT8・微調整後RENO・ACN除外）に更新。ON 4.60MB（−25.8% vs HAC++ 6.19）、causal_knn_OFF 4.64、LevelSEGate_OFF 4.91。ACN_OFFはチェックポイントが手元に無く省略。
+- K近傍アブレーション：K=4/16/32を旧コード（hac_pre_f0610df）でINT8再評価、K=8は本文truck。BD-Rate K4 −1.32%、K16 +14.65%、K32 −1.56%（PSNR共通区間0.2〜0.3dB）→「最適Kは決められない」に結論を修正。元データ results/causal_knn_K_ablation_int8/。
+- キャリブレーション：trainを論文と同じ ablation_sweep_train/ON（aw=1.0）で再測定 → TT feat −13.9%、bits/anchor −11.5%。本文・要旨の範囲を12〜25%に更新。Mipは論文と同一チェックポイント（INT8 PSNR一致）を確認。Bungeeは論文のλ0.003が別PCのため未差し替え（別PC依頼が必要）。
+
+### 22. 2026-12-20 分量削減（A〜D・F、ユーザー承認済み）
+- 本文（Intro〜付録、表・図除く）約40,200字 → 約24,200字（−40%）、22ページ → 18ページ。図表ラベル・引用キーは削減前と同一。
+- 主な変更：文献表脚注の旧版履歴削除（i/j/k/lをgに統合）、既存手法比較・Bungee/Mip節を各データセット数文に圧縮（Bungee/Mip節は比較節内の段落に統合、label sec:bungee-mip360は維持）、関連研究・Intro・手法・付録の文体整理（「——」全廃）。
+- 修正した誤り：関連研究で「HAC++がcausal_knn等を追加した」と読める記述、「HAC-plus」の呼称（HAC++に統一）。
+- 量子化スキームの記述がコメントアウトされていたため、短く本文に戻した。
+- バックアップ：scratchpad/ieee_access_draft_ja.before_cut_2026-12-20.tex
+
+### 23. 2026-12-20 重み除外の記載（著者判断）
+- 今回の論文ではAnchorCondNorm・微調整RENOの重みの扱いに触れない方針。記載は実験設定の1文「伝送サイズには、AnchorCondNormの重みとシーンごとに微調整したRENOの重みは含めない。」のみ残す（数値はこの数え方のため開示は必須）。
+- 削除：除外理由のauthortodo、限界の第四項目、付録2箇所の除外注記、パラメータ数・MB値。
+
+## 24. 査読シミュレーション後の学習不要の修正（2026-12-20）
+- 伝送サイズの定義の「エントロピー予測ネットワーク（INT8）」を「INT8化したネットワーク」に変更
+- 図1：TTの棒を削除（参考値は表bdrate-vs-hacppに残す）。feat bitsを「−12 to −25%」に修正。キャプションを更新
+- 符号化・復号時間：測定条件を記入する欄（authortodo）を追加。再計測（codec_timing_2026-12）の完了後に記入
+
+## 25. 衝突による汚染と局所情報の獲得の分析を追加（2026-12-21）
+- 新しい付録「ハッシュ衝突による文脈の汚染と局所情報の獲得」（sec:appendix-local-info、表 tab:collision-contamination・tab:local-info）
+- 本文：ハッシュ衝突の節に汚染の実測を2文、考察の最初の節を測定値に基づく記述に書き換え（causal_knn単独の寄与は未分離と明記）、限界の節にtrainの例外を1文
+- スクリプト：results/measure_collision_contamination.py、measure_local_info_residual.py、measure_causal_ctx_intervention.py（結果は同名のディレクトリ）
+- 使わなかった分析：アンカーごとの衝突の度合いと符号長（measure_collision_vs_bits.py、関係なし）
+- 未対応：DB・NFのCARL-GS（別PCのチェックポイント）、依頼2の再学習後の測り直し、context_OFFとの比較

@@ -1,0 +1,328 @@
+{
+ "repo": "official",
+ "code_dir": "/workspace/HAC-plus-origin",
+ "model_path": "/workspace/HAC-plus-origin/outputs/mipnerf360_midlambda_official/room/lambda_0.003",
+ "n_anchors": 167346,
+ "log2": 13,
+ "levels": [
+  {
+   "level": 0,
+   "res": 18,
+   "hashmap_size": 5832,
+   "hashed": false,
+   "mean_degree": 1.0,
+   "frac_used_slots_shared": 0.0
+  },
+  {
+   "level": 1,
+   "res": 24,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 1.0002442544189882,
+   "frac_used_slots_shared": 0.0070921985815602835
+  },
+  {
+   "level": 2,
+   "res": 33,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 1.1062969834952732,
+   "frac_used_slots_shared": 0.08796296296296297
+  },
+  {
+   "level": 3,
+   "res": 44,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 1.1265760759145722,
+   "frac_used_slots_shared": 0.055710306406685235
+  },
+  {
+   "level": 4,
+   "res": 59,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 1.2772556559463626,
+   "frac_used_slots_shared": 0.08124459809853068
+  },
+  {
+   "level": 5,
+   "res": 80,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 1.2909264338556046,
+   "frac_used_slots_shared": 0.14278131634819533
+  },
+  {
+   "level": 6,
+   "res": 108,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 1.3275795358120301,
+   "frac_used_slots_shared": 0.194322406218317
+  },
+  {
+   "level": 7,
+   "res": 148,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 1.8742993558256547,
+   "frac_used_slots_shared": 0.3453117563065207
+  },
+  {
+   "level": 8,
+   "res": 201,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 2.347864603874607,
+   "frac_used_slots_shared": 0.5171669962250585
+  },
+  {
+   "level": 9,
+   "res": 275,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 3.607806580378378,
+   "frac_used_slots_shared": 0.6894299287410927
+  },
+  {
+   "level": 10,
+   "res": 376,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 4.290984696377565,
+   "frac_used_slots_shared": 0.8861386138613861
+  },
+  {
+   "level": 11,
+   "res": 514,
+   "hashmap_size": 8192,
+   "hashed": true,
+   "mean_degree": 6.6848520430724365,
+   "frac_used_slots_shared": 0.97165991902834
+  }
+ ],
+ "mean_feat_bits_per_anchor": 80.70102012654046,
+ "mean_total_bits_per_anchor": 148.36721651717966,
+ "finest": {
+  "degree_mean": 6.6848520430724365,
+  "degree_std": 1.2179242494546192,
+  "spearman_deg_featbits": -0.03139737278755905,
+  "spearman_deg_totalbits": -0.031909705510154936,
+  "spearman_deg_knndist": 0.02771971308225113,
+  "spearman_deg_featlogsd": -0.03276757795691511,
+  "spearman_deg_featdev": -0.03281910519318357,
+  "spearman_deg_featmag": -0.020930561032182323,
+  "partial_spearman_deg_featlogsd_given_knndist": -0.029007591065466954,
+  "partial_spearman_deg_featmag_given_knndist": -0.01701387245554697,
+  "partial_spearman_deg_featbits_given_knndist": -0.028175076591720055,
+  "strat_by_knndist": [
+   {
+    "density_quintile": 0,
+    "n": 33470,
+    "feat_bits_by_degree_quintile": [
+     83.96401632503373,
+     84.1585639439933,
+     85.03710836855728,
+     85.28049934814548,
+     81.08426005781644
+    ],
+    "degree_quintile_means": [
+     5.238568687136051,
+     6.07374574829932,
+     6.640238402061856,
+     7.305956457925636,
+     8.422968902637578
+    ],
+    "spearman_deg_bits": -0.007275991253554758
+   },
+   {
+    "density_quintile": 1,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     83.92441967312807,
+     83.16885083274614,
+     84.15797630956084,
+     85.35245313308687,
+     81.45190512244989
+    ],
+    "degree_quintile_means": [
+     5.0893487708814344,
+     6.0174228080396155,
+     6.625721917412648,
+     7.286655546288574,
+     8.452108719734134
+    ],
+    "spearman_deg_bits": -0.011951029306520485
+   },
+   {
+    "density_quintile": 2,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     82.21393301943839,
+     83.2020903371806,
+     81.28349913986301,
+     81.24359531040258,
+     78.95806391367475
+    ],
+    "degree_quintile_means": [
+     5.062273676880223,
+     6.010741459048187,
+     6.60507136349833,
+     7.341583441887393,
+     8.527704810375965
+    ],
+    "spearman_deg_bits": -0.03859830317176514
+   },
+   {
+    "density_quintile": 3,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     76.56728737715933,
+     77.83934369366668,
+     76.07295080681718,
+     75.0804183380261,
+     74.011650405471
+    ],
+    "degree_quintile_means": [
+     5.083865170187793,
+     6.0783529048207665,
+     6.747289972899729,
+     7.429468535166579,
+     8.5231033701073
+    ],
+    "spearman_deg_bits": -0.033572305889697805
+   },
+   {
+    "density_quintile": 4,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     78.78244937558222,
+     81.19848132027725,
+     79.57566880567741,
+     76.88829801627953,
+     75.66458483230181
+    ],
+    "degree_quintile_means": [
+     5.068378259595663,
+     6.0820334165280086,
+     6.739941194676571,
+     7.421566677275621,
+     8.586948391922213
+    ],
+    "spearman_deg_bits": -0.03936622299791074
+   }
+  ]
+ },
+ "hashed_mean": {
+  "degree_mean": 2.3576987471792243,
+  "degree_std": 0.181115253009858,
+  "spearman_deg_featbits": 0.023913572535213902,
+  "spearman_deg_totalbits": 0.01900197377211755,
+  "spearman_deg_knndist": -0.01027239191278302,
+  "spearman_deg_featlogsd": 0.030601588086973705,
+  "spearman_deg_featdev": 0.02101068421016179,
+  "spearman_deg_featmag": 0.01969988676104598,
+  "partial_spearman_deg_featlogsd_given_knndist": 0.029409718156108548,
+  "partial_spearman_deg_featmag_given_knndist": 0.01838055937193287,
+  "partial_spearman_deg_featbits_given_knndist": 0.02281299654353995,
+  "strat_by_knndist": [
+   {
+    "density_quintile": 0,
+    "n": 33470,
+    "feat_bits_by_degree_quintile": [
+     80.87682972121964,
+     82.09698512970303,
+     84.04368346306424,
+     84.42648095810013,
+     88.53752121392657
+    ],
+    "degree_quintile_means": [
+     2.1254238405606,
+     2.257814920836346,
+     2.3542748681758714,
+     2.458558577146866,
+     2.6165282036407835
+    ],
+    "spearman_deg_bits": 0.07030310954643589
+   },
+   {
+    "density_quintile": 1,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     83.92139431976749,
+     82.37948836261185,
+     82.84250075566685,
+     82.64639824815076,
+     86.56114540421373
+    ],
+    "degree_quintile_means": [
+     2.1098939283101683,
+     2.2518465693772654,
+     2.3515916102407948,
+     2.465014266243774,
+     2.6249832147173358
+    ],
+    "spearman_deg_bits": 0.011489022406060166
+   },
+   {
+    "density_quintile": 2,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     83.94852756549987,
+     80.55553576016307,
+     79.93893208515813,
+     79.09409939118966,
+     83.62073069214284
+    ],
+    "degree_quintile_means": [
+     2.114692106879607,
+     2.2625678920986863,
+     2.3622492381919753,
+     2.470708090852591,
+     2.6259206397629216
+    ],
+    "spearman_deg_bits": -0.017051147853105995
+   },
+   {
+    "density_quintile": 3,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     76.88404224069787,
+     75.2885418291857,
+     74.51156396353124,
+     74.88233898205053,
+     78.52354277612984
+    ],
+    "degree_quintile_means": [
+     2.1159590155262253,
+     2.2639026458616014,
+     2.3568985411687136,
+     2.456626844790695,
+     2.6238634654561865
+    ],
+    "spearman_deg_bits": 0.012360139467706484
+   },
+   {
+    "density_quintile": 4,
+    "n": 33469,
+    "feat_bits_by_degree_quintile": [
+     75.66346325983639,
+     77.4962329999038,
+     78.71792074841002,
+     79.34561491855513,
+     81.25689302448373
+    ],
+    "degree_quintile_means": [
+     2.1052750754780276,
+     2.2515027937399044,
+     2.345986790397529,
+     2.4458471703334714,
+     2.6133652731364663
+    ],
+    "spearman_deg_bits": 0.05233503474397812
+   }
+  ]
+ },
+ "spearman_knndist_featbits": -0.12454744770325563
+}

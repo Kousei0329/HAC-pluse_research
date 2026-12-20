@@ -1,0 +1,156 @@
+=== official_bg_amsterdam (contamination rerun)
+L 0 res=  18 hashed=0 pairs=0 (too few)
+L 1 res=  24 hashed=1 pairs=  1208  hash_level: +0.904/+0.552 (ex +0.352)  feat: +0.025/-0.003 (ex +0.028)  pred_mean: +0.043/-0.006 (ex +0.049)  pred_logsd: -0.011/+0.005 (ex -0.017)
+L 2 res=  33 hashed=1 pairs=  3097  hash_level: +0.470/+0.211 (ex +0.259)  feat: +0.033/-0.003 (ex +0.036)  pred_mean: +0.057/-0.006 (ex +0.063)  pred_logsd: +0.022/+0.005 (ex +0.017)
+L 3 res=  44 hashed=1 pairs= 10222  hash_level: +0.768/+0.437 (ex +0.331)  feat: +0.011/-0.003 (ex +0.015)  pred_mean: +0.014/-0.006 (ex +0.019)  pred_logsd: +0.006/+0.005 (ex +0.001)
+L 4 res=  59 hashed=1 pairs= 16838  hash_level: +0.855/+0.600 (ex +0.255)  feat: +0.013/-0.003 (ex +0.016)  pred_mean: +0.021/-0.006 (ex +0.027)  pred_logsd: +0.013/+0.005 (ex +0.008)
+L 5 res=  80 hashed=1 pairs= 20000  hash_level: +0.573/+0.028 (ex +0.546)  feat: +0.015/-0.003 (ex +0.019)  pred_mean: +0.025/-0.006 (ex +0.031)  pred_logsd: +0.007/+0.005 (ex +0.002)
+L 6 res= 108 hashed=1 pairs= 20000  hash_level: +0.781/+0.398 (ex +0.383)  feat: +0.012/-0.003 (ex +0.015)  pred_mean: +0.017/-0.006 (ex +0.023)  pred_logsd: +0.001/+0.005 (ex -0.005)
+L 7 res= 148 hashed=1 pairs= 20000  hash_level: +0.807/+0.564 (ex +0.243)  feat: +0.010/-0.003 (ex +0.013)  pred_mean: +0.016/-0.006 (ex +0.022)  pred_logsd: +0.012/+0.005 (ex +0.006)
+L 8 res= 201 hashed=1 pairs= 20000  hash_level: +0.770/+0.456 (ex +0.313)  feat: +0.004/-0.003 (ex +0.008)  pred_mean: +0.008/-0.006 (ex +0.014)  pred_logsd: +0.008/+0.005 (ex +0.003)
+L 9 res= 275 hashed=1 pairs= 20000  hash_level: +0.816/+0.523 (ex +0.293)  feat: +0.002/-0.003 (ex +0.005)  pred_mean: +0.003/-0.006 (ex +0.009)  pred_logsd: +0.005/+0.005 (ex -0.000)
+L10 res= 376 hashed=1 pairs= 20000  hash_level: +0.880/+0.699 (ex +0.181)  feat: +0.004/-0.003 (ex +0.007)  pred_mean: +0.002/-0.006 (ex +0.007)  pred_logsd: +0.002/+0.005 (ex -0.003)
+L11 res= 514 hashed=1 pairs= 20000  hash_level: +0.905/+0.758 (ex +0.147)  feat: -0.003/-0.003 (ex -0.000)  pred_mean: -0.005/-0.006 (ex +0.001)  pred_logsd: +0.004/+0.005 (ex -0.001)
+=== LI carl_tt_truck
+kNN(k=8) corr_raw=+0.341 corr_resid=+0.051 retained=0.151
+by rank retained: [0.167, 0.158, 0.155, 0.151, 0.145, 0.143, 0.14, 0.138]
+by dist quintile (raw/resid): [(0.24, 0.043), (0.361, 0.061), (0.366, 0.082), (0.315, 0.071), (0.337, 0.076)]
+random corr_raw=-0.000 corr_resid=-0.000
+=== LI official_tt_train
+kNN(k=8) corr_raw=+0.333 corr_resid=+0.062 retained=0.185
+by rank retained: [0.223, 0.205, 0.194, 0.185, 0.177, 0.166, 0.164, 0.158]
+by dist quintile (raw/resid): [(0.199, 0.055), (0.181, 0.043), (0.217, 0.044), (0.344, 0.066), (0.428, 0.075)]
+random corr_raw=+0.001 corr_resid=-0.000
+=== LI carl_tt_train
+kNN(k=8) corr_raw=+0.252 corr_resid=+0.063 retained=0.252
+by rank retained: [0.271, 0.261, 0.255, 0.253, 0.247, 0.244, 0.24, 0.24]
+by dist quintile (raw/resid): [(0.191, 0.035), (0.171, 0.028), (0.185, 0.03), (0.269, 0.048), (0.344, 0.099)]
+random corr_raw=+0.000 corr_resid=-0.000
+=== LI official_mip_bicycle
+kNN(k=8) corr_raw=+0.355 corr_resid=+0.076 retained=0.215
+by rank retained: [0.26, 0.241, 0.227, 0.212, 0.202, 0.191, 0.185, 0.178]
+by dist quintile (raw/resid): [(0.347, 0.143), (0.301, 0.089), (0.357, 0.073), (0.371, 0.059), (0.368, 0.039)]
+random corr_raw=+0.001 corr_resid=+0.000
+=== LI carl_mip_bicycle
+kNN(k=8) corr_raw=+0.332 corr_resid=+0.067 retained=0.201
+by rank retained: [0.248, 0.228, 0.211, 0.197, 0.186, 0.18, 0.173, 0.168]
+by dist quintile (raw/resid): [(0.317, 0.106), (0.279, 0.078), (0.348, 0.071), (0.359, 0.063), (0.328, 0.044)]
+random corr_raw=-0.001 corr_resid=-0.000
+=== LI official_mip_bonsai
+kNN(k=8) corr_raw=+0.319 corr_resid=+0.041 retained=0.129
+by rank retained: [0.166, 0.148, 0.134, 0.124, 0.117, 0.11, 0.106, 0.105]
+by dist quintile (raw/resid): [(0.256, 0.046), (0.208, 0.032), (0.357, 0.054), (0.351, 0.034), (0.352, 0.037)]
+random corr_raw=-0.000 corr_resid=-0.000
+=== LI carl_mip_bonsai
+kNN(k=8) corr_raw=+0.313 corr_resid=+0.026 retained=0.084
+by rank retained: [0.097, 0.088, 0.085, 0.084, 0.08, 0.081, 0.076, 0.076]
+by dist quintile (raw/resid): [(0.268, 0.027), (0.238, 0.028), (0.357, 0.042), (0.336, 0.03), (0.29, 0.024)]
+random corr_raw=+0.001 corr_resid=+0.000
+=== LI official_mip_counter
+kNN(k=8) corr_raw=+0.307 corr_resid=+0.056 retained=0.182
+by rank retained: [0.221, 0.205, 0.189, 0.177, 0.169, 0.162, 0.154, 0.151]
+by dist quintile (raw/resid): [(0.333, 0.069), (0.269, 0.051), (0.272, 0.053), (0.311, 0.064), (0.334, 0.044)]
+random corr_raw=+0.001 corr_resid=-0.000
+=== LI carl_mip_counter
+kNN(k=8) corr_raw=+0.285 corr_resid=+0.022 retained=0.076
+by rank retained: [0.092, 0.084, 0.078, 0.074, 0.071, 0.067, 0.066, 0.063]
+by dist quintile (raw/resid): [(0.325, 0.046), (0.258, 0.017), (0.254, 0.02), (0.283, 0.028), (0.275, 0.039)]
+random corr_raw=-0.001 corr_resid=-0.000
+=== LI official_mip_garden
+kNN(k=8) corr_raw=+0.263 corr_resid=+0.046 retained=0.176
+by rank retained: [0.224, 0.205, 0.187, 0.173, 0.162, 0.153, 0.145, 0.137]
+by dist quintile (raw/resid): [(0.263, 0.079), (0.22, 0.052), (0.225, 0.041), (0.254, 0.036), (0.308, 0.029)]
+random corr_raw=-0.001 corr_resid=-0.000
+=== LI carl_mip_garden
+kNN(k=8) corr_raw=+0.228 corr_resid=+0.030 retained=0.131
+by rank retained: [0.165, 0.15, 0.137, 0.129, 0.123, 0.115, 0.109, 0.103]
+by dist quintile (raw/resid): [(0.233, 0.047), (0.195, 0.035), (0.201, 0.028), (0.223, 0.025), (0.25, 0.026)]
+random corr_raw=+0.001 corr_resid=-0.000
+=== LI official_mip_kitchen
+kNN(k=8) corr_raw=+0.308 corr_resid=+0.040 retained=0.130
+by rank retained: [0.164, 0.15, 0.139, 0.127, 0.119, 0.115, 0.109, 0.104]
+by dist quintile (raw/resid): [(0.323, 0.043), (0.277, 0.033), (0.223, 0.024), (0.258, 0.038), (0.355, 0.061)]
+random corr_raw=+0.000 corr_resid=-0.000
+=== LI carl_mip_kitchen
+kNN(k=8) corr_raw=+0.301 corr_resid=+0.021 retained=0.069
+by rank retained: [0.083, 0.077, 0.073, 0.068, 0.064, 0.062, 0.062, 0.057]
+by dist quintile (raw/resid): [(0.356, 0.022), (0.283, 0.02), (0.22, 0.015), (0.261, 0.024), (0.315, 0.035)]
+random corr_raw=-0.000 corr_resid=+0.000
+=== LI official_mip_room
+kNN(k=8) corr_raw=+0.359 corr_resid=+0.054 retained=0.150
+by rank retained: [0.186, 0.17, 0.156, 0.145, 0.142, 0.135, 0.128, 0.126]
+by dist quintile (raw/resid): [(0.406, 0.078), (0.335, 0.055), (0.336, 0.052), (0.343, 0.046), (0.359, 0.04)]
+random corr_raw=-0.000 corr_resid=+0.000
+=== LI carl_mip_room
+kNN(k=8) corr_raw=+0.326 corr_resid=+0.044 retained=0.136
+by rank retained: [0.157, 0.148, 0.143, 0.136, 0.129, 0.123, 0.126, 0.116]
+by dist quintile (raw/resid): [(0.393, 0.06), (0.321, 0.045), (0.305, 0.041), (0.303, 0.042), (0.289, 0.036)]
+random corr_raw=+0.001 corr_resid=+0.000
+=== LI official_mip_stump
+kNN(k=8) corr_raw=+0.367 corr_resid=+0.076 retained=0.207
+by rank retained: [0.258, 0.236, 0.218, 0.204, 0.193, 0.181, 0.174, 0.169]
+by dist quintile (raw/resid): [(0.303, 0.155), (0.247, 0.107), (0.345, 0.083), (0.427, 0.047), (0.427, 0.026)]
+random corr_raw=-0.001 corr_resid=+0.000
+=== LI carl_mip_stump
+kNN(k=8) corr_raw=+0.291 corr_resid=+0.060 retained=0.205
+by rank retained: [0.251, 0.23, 0.213, 0.2, 0.192, 0.179, 0.176, 0.171]
+by dist quintile (raw/resid): [(0.261, 0.108), (0.213, 0.079), (0.279, 0.069), (0.341, 0.05), (0.324, 0.031)]
+random corr_raw=+0.001 corr_resid=-0.000
+=== LI official_bg_amsterdam
+kNN(k=8) corr_raw=+0.294 corr_resid=+0.075 retained=0.257
+by rank retained: [0.302, 0.287, 0.269, 0.255, 0.244, 0.232, 0.223, 0.217]
+by dist quintile (raw/resid): [(0.336, 0.108), (0.284, 0.084), (0.259, 0.069), (0.261, 0.063), (0.267, 0.058)]
+random corr_raw=+0.000 corr_resid=-0.000
+=== LI carl_bg_amsterdam
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/HAC-plus/outputs/experiments/shrunk_causalknn_bungee_mip360_midlambda/bungeenerf/amsterdam/lambda_0.003/point_cloud/iteration_30000/point_cloud.ply'
+=== LI official_bg_bilbao
+kNN(k=8) corr_raw=+0.299 corr_resid=+0.073 retained=0.245
+by rank retained: [0.289, 0.272, 0.254, 0.244, 0.233, 0.223, 0.216, 0.208]
+by dist quintile (raw/resid): [(0.343, 0.103), (0.286, 0.078), (0.27, 0.071), (0.257, 0.059), (0.271, 0.057)]
+random corr_raw=-0.001 corr_resid=-0.001
+=== LI carl_bg_bilbao
+kNN(k=8) corr_raw=+0.301 corr_resid=+0.039 retained=0.130
+by rank retained: [0.161, 0.148, 0.138, 0.13, 0.122, 0.115, 0.111, 0.106]
+by dist quintile (raw/resid): [(0.35, 0.054), (0.288, 0.04), (0.269, 0.038), (0.255, 0.035), (0.27, 0.039)]
+random corr_raw=+0.000 corr_resid=-0.000
+=== LI official_bg_hollywood
+kNN(k=8) corr_raw=+0.228 corr_resid=+0.048 retained=0.212
+by rank retained: [0.264, 0.24, 0.225, 0.21, 0.197, 0.186, 0.179, 0.17]
+by dist quintile (raw/resid): [(0.247, 0.069), (0.213, 0.053), (0.194, 0.043), (0.201, 0.039), (0.238, 0.041)]
+random corr_raw=+0.000 corr_resid=+0.000
+=== LI carl_bg_hollywood
+kNN(k=8) corr_raw=+0.221 corr_resid=+0.029 retained=0.130
+by rank retained: [0.164, 0.15, 0.137, 0.128, 0.119, 0.115, 0.108, 0.103]
+by dist quintile (raw/resid): [(0.24, 0.038), (0.204, 0.043), (0.183, 0.035), (0.191, 0.032), (0.23, 0.026)]
+random corr_raw=-0.000 corr_resid=+0.000
+=== LI official_bg_pompidou
+kNN(k=8) corr_raw=+0.223 corr_resid=+0.053 retained=0.238
+by rank retained: [0.288, 0.269, 0.25, 0.234, 0.222, 0.211, 0.203, 0.195]
+by dist quintile (raw/resid): [(0.254, 0.086), (0.209, 0.058), (0.186, 0.047), (0.193, 0.04), (0.21, 0.038)]
+random corr_raw=-0.000 corr_resid=-0.000
+=== LI carl_bg_pompidou
+kNN(k=8) corr_raw=+0.236 corr_resid=+0.033 retained=0.141
+by rank retained: [0.17, 0.159, 0.148, 0.141, 0.133, 0.125, 0.12, 0.115]
+by dist quintile (raw/resid): [(0.299, 0.069), (0.221, 0.047), (0.189, 0.037), (0.192, 0.033), (0.193, 0.025)]
+random corr_raw=+0.001 corr_resid=+0.000
+=== LI official_bg_quebec
+kNN(k=8) corr_raw=+0.294 corr_resid=+0.056 retained=0.190
+by rank retained: [0.235, 0.217, 0.2, 0.187, 0.177, 0.168, 0.159, 0.154]
+by dist quintile (raw/resid): [(0.335, 0.091), (0.282, 0.061), (0.262, 0.05), (0.264, 0.043), (0.268, 0.037)]
+random corr_raw=+0.000 corr_resid=-0.001
+=== LI carl_bg_quebec
+kNN(k=8) corr_raw=+0.273 corr_resid=+0.031 retained=0.112
+by rank retained: [0.14, 0.128, 0.118, 0.11, 0.102, 0.1, 0.094, 0.088]
+by dist quintile (raw/resid): [(0.326, 0.049), (0.262, 0.033), (0.242, 0.028), (0.236, 0.024), (0.238, 0.021)]
+random corr_raw=+0.000 corr_resid=+0.000
+=== LI official_bg_rome
+kNN(k=8) corr_raw=+0.295 corr_resid=+0.057 retained=0.192
+by rank retained: [0.243, 0.221, 0.203, 0.189, 0.177, 0.167, 0.158, 0.152]
+by dist quintile (raw/resid): [(0.31, 0.087), (0.271, 0.065), (0.264, 0.054), (0.261, 0.044), (0.251, 0.038)]
+random corr_raw=-0.000 corr_resid=+0.000
+=== LI carl_bg_rome
+kNN(k=8) corr_raw=+0.270 corr_resid=+0.039 retained=0.145
+by rank retained: [0.182, 0.165, 0.156, 0.141, 0.135, 0.13, 0.122, 0.117]
+by dist quintile (raw/resid): [(0.29, 0.057), (0.249, 0.045), (0.241, 0.037), (0.235, 0.033), (0.219, 0.03)]
+random corr_raw=-0.000 corr_resid=-0.000
+ALLDONE
