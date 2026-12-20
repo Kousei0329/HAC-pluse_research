@@ -175,6 +175,14 @@ HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で�
 - PSNR の共通区間の幅（dB）も一緒に記録してください。
 - 参考として、HAC++ を基準とした BungeeNeRF rome 単独の値は不要です（ON と OFF の比較だけで十分です）。
 
+## 追加の分析（学習後、λ=0.003 の ON と context_OFF で実行）
+先に `git pull` して、paper/results/ の分析スクリプトを最新にしてください。
+1. `python paper/results/measure_local_info_residual.py --repo carl --repo_dir <リポジトリ> --model_path <ONのλ0.003> --out_json paper/results/ablation_rome_2026-12/local_info/carl_on.json`
+2. 同じスクリプトを context_OFF の λ0.003 に対して `--context_off` を付けて実行（出力 carl_context_off.json）
+3. `python paper/results/measure_causal_ctx_intervention.py --repo_dir <リポジトリ> --model_path <ONのλ0.003> --out_json paper/results/ablation_rome_2026-12/causal_ctx_intervention/carl_on.json`
+どのスクリプトも、RENO の事前学習モデルの場所が <リポジトリ>/submodules/reno/model/Ford/ckpt.pt と違う場合は `--reno_ckpt <パス>` で指定してください。
+報告には、ON と context_OFF の残存率（all_knn.retained と by_rank の1位・8位）と、入れ替えの fixed_symbols_MB.feat_vs_true_pct を表にして含めてください。
+
 ## 報告してほしいこと（paper/results/ablation_rome_2026-12/ に保存）
 1. 使ったコミットのハッシュと、依頼2の rome の ON と同じ設定であることの確認（ON と context_OFF の λ0.003 の学習コマンドを並べて書く）
 2. 構成 × λ の表：psnr・ssim・lpips、INT8 の total_size_MB、推定の anchor の値、npz のサイズ、伝送サイズ、入力次元と gate の有無
@@ -182,4 +190,38 @@ HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で�
 4. 学習時間（構成 × λ）
 5. 失敗した実行・λ に対して単調にならなかった点と、その理由の推測
 6. 作成したファイルの一覧
+```
+
+---
+
+# 依頼6：Deep Blending・NeRF Synthetic（と再学習後の BungeeNeRF・Mip-NeRF360）の局所情報の分析
+
+```
+HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で、学習済みの CARL-GS チェックポイントに対して、局所情報の獲得を調べる2つの分析スクリプトを実行してください。学習は不要です。論文(.tex)の編集と、既存の出力ディレクトリの上書き・削除はしないでください。結果は日本語で報告し、結果のファイルをコミットして push してください。
+
+## 背景
+論文の付録に、HAC++ と CARL-GS について「隣接するアンカーで共有される情報のうち、予測残差に残る割合（残存率）」と「CARL-GS の近傍の文脈を別のアンカーのものに入れ替えたときの符号長の増加」を載せました。この PC には Deep Blending・NeRF Synthetic の CARL-GS の正式なチェックポイントがないため、そちらで実行してほしいです。HAC++ 側はこちらで測ります。
+
+## 準備
+1. `git pull` して、次のスクリプトがあることを確認する：paper/results/measure_local_info_residual.py、paper/results/measure_causal_ctx_intervention.py
+2. 使う環境は HAC_env_pytorch2（measure_entropy_calibration.py と同じ）。
+3. RENO の事前学習モデルの場所が <リポジトリ>/submodules/reno/model/Ford/ckpt.pt と違う場合は、両スクリプトに `--reno_ckpt <パス>` を付ける。
+
+## 対象（λ=0.003、予測分布の分析と同じチェックポイント）
+- Deep Blending：drjohnson, playroom
+- NeRF Synthetic：chair, drums, ficus, hotdog, lego, materials, mic, ship
+- チェックポイントは paper/results/remote_recheck_2026-12/entropy_calibration/carl_<db|nf>_<scene>.json の model_path と同じもの（outputs/experiments/carl_full_mid3_4scenes/<db|nerf_synthetic>/<scene>/lambda_0.003）。
+
+## 実行（各シーン）
+- `python paper/results/measure_local_info_residual.py --repo carl --repo_dir <リポジトリ> --causal_knn_hidden_mult 2 --mlp_grid_hidden_mult 4 --model_path <チェックポイント> --out_json paper/results/local_info_residual/remote/carl_<db|nf>_<scene>.json`
+- `python paper/results/measure_causal_ctx_intervention.py --repo_dir <リポジトリ> --causal_knn_hidden_mult 2 --mlp_grid_hidden_mult 4 --model_path <チェックポイント> --out_json paper/results/causal_ctx_intervention/remote/carl_<db|nf>_<scene>.json`
+- GPU のメモリが足りない場合は、環境変数 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True を付けて、他の GPU プロセスがない状態で実行してください。
+
+## 依頼2が終わったら（追加）
+依頼2で学習し直した BungeeNeRF 6シーン・Mip-NeRF360 7シーンの λ=0.003 についても、同じ2つのスクリプトを実行してください。出力名は carl_<bg|mip>_<scene>.json（同じ remote/ ディレクトリ）。
+
+## 報告してほしいこと
+1. 使ったコミットのハッシュと、各チェックポイントのパス
+2. シーンごとの表：all_knn の corr_raw・corr_resid・retained、by_rank の1位と8位の retained、入れ替え（shuffled）と0にした場合（zero_ctx）の fixed_symbols_MB.feat_vs_true_pct と attrs_vs_true_pct
+3. 失敗した実行とその理由
 ```

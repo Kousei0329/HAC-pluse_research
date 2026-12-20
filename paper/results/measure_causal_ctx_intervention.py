@@ -25,6 +25,7 @@ p.add_argument("--iteration", type=int, default=30000)
 p.add_argument("--causal_knn_K", type=int, default=8)
 p.add_argument("--causal_knn_hidden_mult", type=int, default=2)
 p.add_argument("--mlp_grid_hidden_mult", type=int, default=4)
+p.add_argument("--reno_ckpt", default=None, help="RENO pretrained ckpt (default: <repo>/submodules/reno/model/Ford/ckpt.pt)")
 p.add_argument("--repo_dir", default=None)
 args = p.parse_args()
 
@@ -63,7 +64,7 @@ if args.repo == "carl":
                        causal_knn_hidden_mult=args.causal_knn_hidden_mult,
                        mlp_grid_hidden_mult=args.mlp_grid_hidden_mult,
                        use_3gmm=False, use_reno=True,
-                       reno_ckpt_path="/workspace/HAC-plus/submodules/reno/model/Ford/ckpt.pt"))
+                       reno_ckpt_path=(args.reno_ckpt or os.path.join(REPO, "submodules/reno/model/Ford/ckpt.pt"))))
 g = GaussianModel(cfg.feat_dim, cfg.n_offsets, cfg.voxel_size, cfg.update_depth,
                   cfg.update_init_factor, cfg.update_hierachy_factor, cfg.use_feat_bank, **common)
 pc_dir = os.path.join(MODEL_PATH, "point_cloud", f"iteration_{args.iteration}")

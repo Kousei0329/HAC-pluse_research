@@ -26,11 +26,13 @@ p.add_argument("--repo", choices=["carl", "official"], required=True)
 p.add_argument("--model_path", required=True)
 p.add_argument("--out_json", required=True)
 p.add_argument("--k", type=int, default=8)
+p.add_argument("--context_off", action="store_true", help="CARL-GS checkpoint trained without causal_knn and AnchorCondNorm")
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--iteration", type=int, default=30000)
 p.add_argument("--causal_knn_K", type=int, default=8)
 p.add_argument("--causal_knn_hidden_mult", type=int, default=2)
 p.add_argument("--mlp_grid_hidden_mult", type=int, default=4)
+p.add_argument("--reno_ckpt", default=None, help="RENO pretrained ckpt (default: <repo>/submodules/reno/model/Ford/ckpt.pt)")
 p.add_argument("--repo_dir", default=None)
 args = p.parse_args()
 
@@ -64,12 +66,12 @@ common = dict(n_features_per_level=n_features, log2_hashmap_size=log2,
 if args.repo == "carl":
     common.update(dict(plane_fusion='concat', use_level_gate=True, use_gated_mlp=False,
                        use_spatial_context=False, use_joint_context=False,
-                       use_anchor_cond_norm=True, use_causal_knn=True,
+                       use_anchor_cond_norm=not args.context_off, use_causal_knn=not args.context_off,
                        causal_knn_K=args.causal_knn_K,
                        causal_knn_hidden_mult=args.causal_knn_hidden_mult,
                        mlp_grid_hidden_mult=args.mlp_grid_hidden_mult,
                        use_3gmm=False, use_reno=True,
-                       reno_ckpt_path="/workspace/HAC-plus/submodules/reno/model/Ford/ckpt.pt"))
+                       reno_ckpt_path=(args.reno_ckpt or os.path.join(REPO, "submodules/reno/model/Ford/ckpt.pt"))))
 g = GaussianModel(cfg.feat_dim, cfg.n_offsets, cfg.voxel_size, cfg.update_depth,
                   cfg.update_init_factor, cfg.update_hierachy_factor, cfg.use_feat_bank, **common)
 pc_dir = os.path.join(MODEL_PATH, "point_cloud", f"iteration_{args.iteration}")
@@ -79,7 +81,7 @@ g.eval()
 bs = os.path.join(MODEL_PATH, "bitstreams")
 g.x_bound_min = torch.load(os.path.join(bs, "x_bound_min.pkl")).cuda()
 g.x_bound_max = torch.load(os.path.join(bs, "x_bound_max.pkl")).cuda()
-if args.repo == "carl":
+if args.repo == "carl" and not args.context_off:
     g._exclude_anchor_cond_norm_size = True
 
 captured = {"mix": [], "gauss": []}
