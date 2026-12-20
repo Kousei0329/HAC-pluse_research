@@ -416,11 +416,10 @@ Deep Blending（\texttt{drjohnson}・\texttt{playroom}平均）についても�
 
 \Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=\textwidth]{figures/fig_qual_nonan8.pdf}{全評価シーンにおける定性比較のまとめ（HAC++は公式実装、$\lambda=0.001$。各シーンでCARL-GSとHAC++のPSNR差が最大のテスト視点を表示。各パネルに手法名・サイズ・PSNRを付記）\label{fig:qual-summary-all}}
 
-\authortodo{Deep Blending（\texttt{drjohnson}・\texttt{playroom}）のCARL-GSの画像は別PCの正式チェックポイントから取得待ち。届いたら図と下の段落の数値を更新する}
 
 図\ref{fig:qual-summary-all}に示す通り、いずれのシーンにおいても、CARL-GSのレンダリング結果は他手法と比較して視覚的に大きな破綻なく、Ground Truthとおおむね同程度の再現性を保っている。本図は、同じ枠組みの基準であるHAC++公式実装との見え方の違いを示すことを主眼としている。
 
-選択した視点では、\texttt{truck}（CARL-GS $9.67$MB・PSNR$26.19$、HAC++ $9.58$MB・PSNR$25.43$）・\texttt{train}（$7.41$MB・$25.92$、$7.44$MB・$22.80$）・\texttt{quebec}（$15.94$MB・$31.93$、$17.22$MB・$31.50$）・\texttt{hollywood}（$18.71$MB・$25.54$、$19.35$MB・$24.56$）・\texttt{bicycle}（$21.75$MB・$22.80$、$23.30$MB・$22.38$）・\texttt{bonsai}（$8.31$MB・$32.35$、$8.91$MB・$29.71$）であり、CARL-GSはHAC++と同程度以下のサイズで、PSNRが$0.42$〜$3.12$dB高い視点が存在する。\authortodo{Deep Blending 2シーンの値を追記}3DGS・Scaffold-GSは、いずれのシーンでも数十〜数百MB規模（3DGSは$174$--$927$MB、Scaffold-GSは$51$--$272$MB）の伝送サイズを要しており、CARL-GSとの圧縮率の差が大きい。なお、\texttt{train}の選択視点ではScaffold-GSのPSNRが$17.94$と他手法より明確に低く、本研究の環境で学習したScaffold-GSが同視点で破綻していることを示す数値である点には注意が必要である。
+選択した視点では、\texttt{truck}（CARL-GS $9.67$MB・PSNR$26.19$、HAC++ $9.58$MB・PSNR$25.43$）・\texttt{train}（$7.41$MB・$25.92$、$7.44$MB・$22.80$）・\texttt{drjohnson}（$5.85$MB・$33.50$、$6.33$MB・$32.36$）・\texttt{playroom}（$4.34$MB・$35.37$、$4.34$MB・$34.91$）・\texttt{quebec}（$15.94$MB・$31.93$、$17.22$MB・$31.50$）・\texttt{hollywood}（$18.71$MB・$25.54$、$19.35$MB・$24.56$）・\texttt{bicycle}（$21.75$MB・$22.80$、$23.30$MB・$22.38$）・\texttt{bonsai}（$8.31$MB・$32.35$、$8.91$MB・$29.71$）であり、CARL-GSはHAC++と同程度以下のサイズで、PSNRが$0.42$〜$3.12$dB高い視点が存在する。3DGS・Scaffold-GSは、いずれのシーンでも数十〜数百MB規模（3DGSは$174$--$927$MB、Scaffold-GSは$51$--$272$MB）の伝送サイズを要しており、CARL-GSとの圧縮率の差が大きい。なお、\texttt{train}の選択視点ではScaffold-GSのPSNRが$17.94$と他手法より明確に低く、本研究の環境で学習したScaffold-GSが同視点で破綻していることを示す数値である点には注意が必要である。
 
 \subsection{BungeeNeRF・Mip-NeRF360データセットにおける評価}
 \label{sec:bungee-mip360}

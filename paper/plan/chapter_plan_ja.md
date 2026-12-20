@@ -159,7 +159,7 @@ HAC++ のコンテキストモデル（あわせて位置符号化とネット�
 14. 【状況】8 の revision は実施済み（2026-12-20）。原稿に残した `\authortodo`：除外する理由（実験設定）、距離ゲート（限界）、学習時間の GPU（付録）、定性比較の図の作り直し
 15. 【未着手】付録の train の単一点比較の表（古い数え方のまま）、causal_knn の K アブレーション（FP16 併用の注記あり）
 16. 【要確認】較正の分析の Bungee の CARL は、手元の旧チェックポイント（shrunk_midlambda）で測っている。正式な λ0.003 とは別。TT・Mip が正式なチェックポイントかも未確認
-17. 【作業中・2026-12-20】定性比較の図を公式 HAC++ 基準に作り直した（`scripts/plot_fig_qual_vs_hacpp.py`、公式の画像は `scripts/render_official_hacpp_test.py` で描き直し、per_view.json と一致を確認済み）。DB 2シーンの CARL-GS の画像は別 PC の依頼3の結果待ち
+17. 【完了・2026-12-20、DB の画像は依頼3で受領】定性比較の図を公式 HAC++ 基準に作り直した（`scripts/plot_fig_qual_vs_hacpp.py`、公式の画像は `scripts/render_official_hacpp_test.py` で描き直し、per_view.json と一致を確認済み）。DB 2シーンの CARL-GS の画像は別 PC の依頼3の結果待ち
 
 ## 参考：データのファイル
 
