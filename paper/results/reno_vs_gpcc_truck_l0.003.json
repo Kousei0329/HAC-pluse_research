@@ -1,0 +1,33 @@
+{
+ "scene": "truck",
+ "lambda": 0.003,
+ "note": "All sizes exclude AnchorCondNorm. RENO-OFF anchor size replaced by the actual G-PCC encoded size from the same checkpoint's training log (Encoded sizes line); estimate_final_bits() with use_reno=False uses a fixed-bit placeholder (1.5732 MB) that overstates it ~4x. The paper's ablation row (9.86/8.85 MB) used that placeholder AND included AnchorCondNorm (+1.4026 MB) while the ON row excluded it.",
+ "rows": {
+  "fp32": {
+   "ON_psnr": 25.927282750606537,
+   "OFF_psnr": 25.958204805850983,
+   "ON_MB": 7.2088,
+   "ON_MB_with_encoded_reno": 7.1303,
+   "OFF_paper_MB": 9.86,
+   "OFF_noACN_placeholder_anchor_MB": 8.4583,
+   "OFF_noACN_actual_gpcc_MB": 7.2639,
+   "delta_paper_pct": 36.8,
+   "delta_acn_aligned_pct": 17.3,
+   "delta_fair_pct": 0.8,
+   "delta_fair_both_encoded_pct": 1.9
+  },
+  "int8": {
+   "ON_psnr": 25.927282750606537,
+   "OFF_psnr": 25.958204805850983,
+   "ON_MB": 6.2017,
+   "ON_MB_with_encoded_reno": 6.1232,
+   "OFF_paper_MB": 8.85,
+   "OFF_noACN_placeholder_anchor_MB": 7.4495,
+   "OFF_noACN_actual_gpcc_MB": 6.2551,
+   "delta_paper_pct": 42.7,
+   "delta_acn_aligned_pct": 20.1,
+   "delta_fair_pct": 0.9,
+   "delta_fair_both_encoded_pct": 2.2
+  }
+ }
+}

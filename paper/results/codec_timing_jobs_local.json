@@ -1,0 +1,380 @@
+[
+ {
+  "repo": "carl",
+  "dataset": "tandt",
+  "scene": "truck",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus/outputs/experiments/tnt_highrate_anchor_rate_weight/truck/aw0.5"
+ },
+ {
+  "repo": "carl",
+  "dataset": "tandt",
+  "scene": "train",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus/outputs/experiments/tnt_highrate_anchor_rate_weight/train/aw1.0"
+ },
+ {
+  "repo": "carl",
+  "dataset": "tandt",
+  "scene": "truck",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus/outputs/experiments/tnt_lowrate_anchor_rate_weight2/truck/aw0.5"
+ },
+ {
+  "repo": "carl",
+  "dataset": "tandt",
+  "scene": "train",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus/outputs/experiments/tnt_lowrate_anchor_rate_weight2/train/aw0.01"
+ },
+ {
+  "repo": "official",
+  "dataset": "tandt",
+  "scene": "truck",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/experiments/multi_lambda_comparison_2026-06-13_12-25-30/tandt/truck/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "tandt",
+  "scene": "truck",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/experiments/multi_lambda_comparison_2026-06-13_12-25-30/tandt/truck/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "tandt",
+  "scene": "train",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/experiments/multi_lambda_comparison_2026-06-13_12-25-30/tandt/train/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "tandt",
+  "scene": "train",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/experiments/multi_lambda_comparison_2026-06-13_12-25-30/tandt/train/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/db/drjohnson/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/db/drjohnson/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/db/playroom/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/db/playroom/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "amsterdam",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/amsterdam/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "amsterdam",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/amsterdam/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "bilbao",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/bilbao/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "bilbao",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/bilbao/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "hollywood",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/hollywood/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "hollywood",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/hollywood/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "pompidou",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/pompidou/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "pompidou",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/pompidou/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "quebec",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/quebec/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "quebec",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/quebec/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "rome",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/rome/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "bungeenerf",
+  "scene": "rome",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/rome/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "bicycle",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/bicycle/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "bicycle",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/bicycle/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "bonsai",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/bonsai/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "bonsai",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/bonsai/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "counter",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/counter/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "counter",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/counter/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "garden",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/garden/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "garden",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/garden/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "kitchen",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/kitchen/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "kitchen",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/kitchen/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "room",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/room/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "room",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/room/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "stump",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/stump/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "mipnerf360",
+  "scene": "stump",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/stump/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "chair",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/chair/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "chair",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/chair/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "drums",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/drums/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "drums",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/drums/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "ficus",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/ficus/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "ficus",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/ficus/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "hotdog",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/hotdog/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "hotdog",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/hotdog/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "lego",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/lego/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "lego",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/lego/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "materials",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/materials/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "materials",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/materials/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "mic",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/mic/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "mic",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/mic/lambda_0.005"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "ship",
+  "lam": 0.001,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/ship/lambda_0.001"
+ },
+ {
+  "repo": "official",
+  "dataset": "nf",
+  "scene": "ship",
+  "lam": 0.005,
+  "dir": "/workspace/HAC-plus-origin/outputs/nerf_synthetic_official_lowhigh/ship/lambda_0.005"
+ }
+]

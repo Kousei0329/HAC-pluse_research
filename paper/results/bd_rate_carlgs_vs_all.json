@@ -1,0 +1,117 @@
+{
+ "HAC": {
+  "TT": {
+   "bd_rate": -51.17,
+   "psnr_overlap_dB": 0.087,
+   "n_points": 5
+  },
+  "DB": {
+   "bd_rate": -47.19,
+   "psnr_overlap_dB": 0.36,
+   "n_points": 5
+  },
+  "NeRF": {
+   "bd_rate": -23.56,
+   "psnr_overlap_dB": 0.881,
+   "n_points": 5
+  },
+  "Bungee": {
+   "bd_rate": -53.59,
+   "psnr_overlap_dB": 0.588,
+   "n_points": 6
+  },
+  "Mip360": {
+   "bd_rate": -56.21,
+   "psnr_overlap_dB": 0.366,
+   "n_points": 6
+  }
+ },
+ "CompGS": {
+  "TT": {
+   "bd_rate": null,
+   "psnr_overlap_dB": 0.0,
+   "n_points": 3
+  },
+  "DB": {
+   "bd_rate": null,
+   "psnr_overlap_dB": 0.0,
+   "n_points": 3
+  },
+  "Mip360": {
+   "bd_rate": null,
+   "psnr_overlap_dB": 0.0,
+   "n_points": 2
+  }
+ },
+ "ContextGS": {
+  "TT": {
+   "bd_rate": null,
+   "psnr_overlap_dB": 0.0,
+   "n_points": 2
+  },
+  "DB": {
+   "bd_rate": -33.58,
+   "psnr_overlap_dB": 0.28,
+   "n_points": 2
+  },
+  "Bungee": {
+   "bd_rate": -32.06,
+   "psnr_overlap_dB": 0.25,
+   "n_points": 2
+  },
+  "Mip360": {
+   "bd_rate": -46.76,
+   "psnr_overlap_dB": 0.17,
+   "n_points": 2
+  }
+ },
+ "HAC++": {
+  "TT": {
+   "bd_rate": -45.66,
+   "psnr_overlap_dB": 0.047,
+   "n_points": 5
+  },
+  "DB": {
+   "bd_rate": -16.8,
+   "psnr_overlap_dB": 0.31,
+   "n_points": 5
+  },
+  "NeRF": {
+   "bd_rate": -10.6,
+   "psnr_overlap_dB": 1.07,
+   "n_points": 5
+  },
+  "Bungee": {
+   "bd_rate": -19.51,
+   "psnr_overlap_dB": 0.682,
+   "n_points": 5
+  },
+  "Mip360": {
+   "bd_rate": -19.43,
+   "psnr_overlap_dB": 0.268,
+   "n_points": 5
+  }
+ },
+ "CAT-3DGS": {
+  "TT": {
+   "bd_rate": -23.83,
+   "psnr_overlap_dB": 0.087,
+   "n_points": 6
+  },
+  "DB": {
+   "bd_rate": -4.16,
+   "psnr_overlap_dB": 0.389,
+   "n_points": 6
+  },
+  "Bungee": {
+   "bd_rate": -38.47,
+   "psnr_overlap_dB": 0.888,
+   "n_points": 6
+  },
+  "Mip360": {
+   "bd_rate": -16.62,
+   "psnr_overlap_dB": 0.344,
+   "n_points": 6
+  }
+ }
+}

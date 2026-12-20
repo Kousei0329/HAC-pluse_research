@@ -123,11 +123,17 @@
   \definecolor{accessblue}{cmyk}{.24,1,1,0}
   \definecolor{greycolor}{cmyk}{0,0,0,1}
 \else
-  \RequirePackage{spotcolor}
-  \NewSpotColorSpace{PANTONE}
-  \AddSpotColor{PANTONE} {PANTONE3015C} {PANTONE\SpotSpace 3015\SpotSpace C} {1 0.3 0 0.2}
-  \SetPageColorSpace{PANTONE}%
-  \definecolor{accessblue}{spotcolor}{PANTONE3015C,1.0}%
+  \ifxetex
+    % spotcolor.sty calls the pdfTeX-only \pdfobj primitive, which XeTeX does
+    % not provide; fall back to the plain CMYK equivalent of PANTONE 3015 C.
+    \definecolor{accessblue}{cmyk}{1,0.3,0,0.2}
+  \else
+    \RequirePackage{spotcolor}
+    \NewSpotColorSpace{PANTONE}
+    \AddSpotColor{PANTONE} {PANTONE3015C} {PANTONE\SpotSpace 3015\SpotSpace C} {1 0.3 0 0.2}
+    \SetPageColorSpace{PANTONE}%
+    \definecolor{accessblue}{spotcolor}{PANTONE3015C,1.0}%
+  \fi
   \definecolor{greycolor}{cmyk}{0,0,0,.8}
 \fi
 \definecolor{grey}{cmyk}{0,0,0,.1}

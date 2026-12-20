@@ -1,0 +1,334 @@
+{
+ "description": "Local re-measurement of CARL-GS transmitted size (INT8, AnchorCondNorm excluded) with the anchor-position size replaced by the actually encoded RENO bitstream (bitstreams/xyz_gpcc.npz, written by conduct_encoding() with the scene-fine-tuned RENO weights reno_adapted.pt). 'old' = paper-convention size from quant_eval_int8.json (position estimated with the base Ford RENO weights; AnchorCondNorm subtracted where the json included it). The fine-tuned RENO weights themselves (~1.11 MB/scene) are NOT included (to be stated explicitly in the paper). BungeeNeRF: quant_eval_int8.json reports anchor 0.0001 MB for every scene/lambda (voxel_size=0 auto-voxel is not restored at eval time), i.e. the paper's BungeeNeRF CARL-GS sizes omit the position bitstream entirely; 'new' adds the actual encoded size. train lambda=0.005 is a candidate match only (tnt_lowrate_anchor_rate_weight2/train/aw0.01).",
+ "points": {
+  "truck/0.001": {
+   "psnr": 26.103838562965393,
+   "old": 9.7571,
+   "pos_base": 0.51,
+   "pos_adapted": 0.4196453094482422,
+   "new": 9.666745309448242
+  },
+  "truck/0.002": {
+   "psnr": 26.011575937271118,
+   "old": 7.3376,
+   "pos_base": 0.4642,
+   "pos_adapted": 0.37940025329589844,
+   "new": 7.252800253295899
+  },
+  "truck/0.003": {
+   "psnr": 25.927282750606537,
+   "old": 6.2017,
+   "pos_base": 0.4323,
+   "pos_adapted": 0.3538055419921875,
+   "new": 6.123205541992188
+  },
+  "truck/0.004": {
+   "psnr": 25.95899987220764,
+   "old": 5.3935,
+   "pos_base": 0.3952,
+   "pos_adapted": 0.32404422760009766,
+   "new": 5.322344227600098
+  },
+  "truck/0.005": {
+   "psnr": 25.79580807685852,
+   "old": 4.6911,
+   "pos_base": 0.3446,
+   "pos_adapted": 0.2794666290283203,
+   "new": 4.62596662902832
+  },
+  "train/0.001": {
+   "psnr": 22.65570239016884,
+   "old": 7.4612,
+   "pos_base": 0.2507,
+   "pos_adapted": 0.19937515258789062,
+   "new": 7.40987515258789
+  },
+  "train/0.002": {
+   "psnr": 22.73674498106304,
+   "old": 6.0077,
+   "pos_base": 0.2317,
+   "pos_adapted": 0.1868438720703125,
+   "new": 5.962843872070312
+  },
+  "train/0.003": {
+   "psnr": 22.824615478515625,
+   "old": 4.9996,
+   "pos_base": 0.2039,
+   "pos_adapted": 0.16497802734375,
+   "new": 4.96067802734375
+  },
+  "train/0.004": {
+   "psnr": 22.689334618417842,
+   "old": 4.1958,
+   "pos_base": 0.1881,
+   "pos_adapted": 0.153106689453125,
+   "new": 4.160806689453125
+  },
+  "train/0.005(\u5019\u88dc)": {
+   "psnr": 22.79008092378315,
+   "old": 4.3094,
+   "pos_base": 0.1754,
+   "pos_adapted": 0.14419174194335938,
+   "new": 4.27819174194336
+  },
+  "amsterdam/0.004": {
+   "psnr": 26.862289551765688,
+   "old": 10.3296,
+   "pos_base": 0.0001,
+   "pos_adapted": 1.086008071899414,
+   "new": 11.415508071899414
+  },
+  "bilbao/0.002": {
+   "psnr": 28.207346454743416,
+   "old": 12.568,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.7114830017089844,
+   "new": 13.279383001708984
+  },
+  "bilbao/0.003": {
+   "psnr": 28.203393382410848,
+   "old": 10.3128,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.652745246887207,
+   "new": 10.965445246887207
+  },
+  "bilbao/0.004": {
+   "psnr": 27.834823362288937,
+   "old": 7.9207,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.6291236877441406,
+   "new": 8.549723687744141
+  },
+  "hollywood/0.002": {
+   "psnr": 24.740483007123395,
+   "old": 13.6213,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.7291440963745117,
+   "new": 14.350344096374512
+  },
+  "hollywood/0.003": {
+   "psnr": 24.529491424560547,
+   "old": 10.7314,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.6991758346557617,
+   "new": 11.430475834655763
+  },
+  "hollywood/0.004": {
+   "psnr": 24.350830939508253,
+   "old": 8.9177,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.6586713790893555,
+   "new": 9.576271379089356
+  },
+  "pompidou/0.002": {
+   "psnr": 25.965166399555823,
+   "old": 14.6128,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.8398780822753906,
+   "new": 15.45257808227539
+  },
+  "pompidou/0.003": {
+   "psnr": 25.682864096856886,
+   "old": 11.6206,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.7591285705566406,
+   "new": 12.37962857055664
+  },
+  "pompidou/0.004": {
+   "psnr": 25.555322647094727,
+   "old": 9.3454,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.716618537902832,
+   "new": 10.061918537902832
+  },
+  "quebec/0.002": {
+   "psnr": 30.236228327597342,
+   "old": 11.0548,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.8085107803344727,
+   "new": 11.863210780334473
+  },
+  "quebec/0.003": {
+   "psnr": 30.00830065819525,
+   "old": 8.7763,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.7517976760864258,
+   "new": 9.527997676086427
+  },
+  "quebec/0.004": {
+   "psnr": 29.7591366306428,
+   "old": 7.4261,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.7153520584106445,
+   "new": 8.141352058410645
+  },
+  "rome/0.002": {
+   "psnr": 26.526655443253055,
+   "old": 13.7775,
+   "pos_base": 0.0001,
+   "pos_adapted": 1.0580101013183594,
+   "new": 14.83541010131836
+  },
+  "rome/0.003": {
+   "psnr": 26.40169100607595,
+   "old": 11.2232,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.9996461868286133,
+   "new": 12.222746186828614
+  },
+  "rome/0.004": {
+   "psnr": 26.16351847494802,
+   "old": 9.578,
+   "pos_base": 0.0001,
+   "pos_adapted": 0.917658805847168,
+   "new": 10.495558805847168
+  },
+  "bicycle/0.002": {
+   "psnr": 25.161411972045897,
+   "old": 16.2101,
+   "pos_base": 1.3773,
+   "pos_adapted": 1.0349321365356445,
+   "new": 15.867732136535645
+  },
+  "bicycle/0.003": {
+   "psnr": 24.839920196533203,
+   "old": 11.8435,
+   "pos_base": 1.1211,
+   "pos_adapted": 0.8508138656616211,
+   "new": 11.573213865661621
+  },
+  "bicycle/0.004": {
+   "psnr": 25.116599197387696,
+   "old": 10.3864,
+   "pos_base": 1.0875,
+   "pos_adapted": 0.7487916946411133,
+   "new": 10.047691694641113
+  },
+  "garden/0.002": {
+   "psnr": 27.40656320254008,
+   "old": 16.2506,
+   "pos_base": 1.2107,
+   "pos_adapted": 0.9501247406005859,
+   "new": 15.990024740600585
+  },
+  "garden/0.003": {
+   "psnr": 27.229764699935913,
+   "old": 12.7484,
+   "pos_base": 1.0783,
+   "pos_adapted": 0.8467702865600586,
+   "new": 12.516870286560058
+  },
+  "garden/0.004": {
+   "psnr": 27.02613417307536,
+   "old": 10.8218,
+   "pos_base": 1.015,
+   "pos_adapted": 0.7996816635131836,
+   "new": 10.606481663513183
+  },
+  "stump/0.002": {
+   "psnr": 26.828155279159546,
+   "old": 10.2856,
+   "pos_base": 0.8739,
+   "pos_adapted": 0.6674728393554688,
+   "new": 10.079172839355468
+  },
+  "stump/0.003": {
+   "psnr": 26.769954681396484,
+   "old": 8.1002,
+   "pos_base": 0.7413,
+   "pos_adapted": 0.5187206268310547,
+   "new": 7.877620626831054
+  },
+  "stump/0.004": {
+   "psnr": 26.720406889915466,
+   "old": 6.7687,
+   "pos_base": 0.6884,
+   "pos_adapted": 0.5283803939819336,
+   "new": 6.608680393981934
+  },
+  "room/0.002": {
+   "psnr": 31.901774479792667,
+   "old": 3.8358,
+   "pos_base": 0.3515,
+   "pos_adapted": 0.3048429489135742,
+   "new": 3.789142948913574
+  },
+  "room/0.003": {
+   "psnr": 31.736986209184696,
+   "old": 2.9804,
+   "pos_base": 0.3282,
+   "pos_adapted": 0.2737398147583008,
+   "new": 2.925939814758301
+  },
+  "room/0.004": {
+   "psnr": 31.670474076882385,
+   "old": 2.5973,
+   "pos_base": 0.308,
+   "pos_adapted": 0.26812267303466797,
+   "new": 2.5574226730346683
+  },
+  "counter/0.002": {
+   "psnr": 29.66140817006429,
+   "old": 5.6449,
+   "pos_base": 0.4298,
+   "pos_adapted": 0.37744140625,
+   "new": 5.59254140625
+  },
+  "counter/0.003": {
+   "psnr": 29.533005650838216,
+   "old": 4.579,
+   "pos_base": 0.3911,
+   "pos_adapted": 0.34454345703125,
+   "new": 4.53244345703125
+  },
+  "counter/0.004": {
+   "psnr": 29.40269603729248,
+   "old": 4.0408,
+   "pos_base": 0.3694,
+   "pos_adapted": 0.3256254196166992,
+   "new": 3.997025419616699
+  },
+  "kitchen/0.002": {
+   "psnr": 31.40213132585798,
+   "old": 6.233,
+   "pos_base": 0.4518,
+   "pos_adapted": 0.39330196380615234,
+   "new": 6.1745019638061525
+  },
+  "kitchen/0.003": {
+   "psnr": 31.386408070155554,
+   "old": 4.995,
+   "pos_base": 0.4277,
+   "pos_adapted": 0.3757286071777344,
+   "new": 4.943028607177735
+  },
+  "kitchen/0.004": {
+   "psnr": 31.121841539655414,
+   "old": 4.3691,
+   "pos_base": 0.4138,
+   "pos_adapted": 0.3614645004272461,
+   "new": 4.316764500427246
+  },
+  "bonsai/0.002": {
+   "psnr": 32.86342919839395,
+   "old": 6.1689,
+   "pos_base": 0.6362,
+   "pos_adapted": 0.5473537445068359,
+   "new": 6.080053744506836
+  },
+  "bonsai/0.003": {
+   "psnr": 32.835832441175306,
+   "old": 5.0583,
+   "pos_base": 0.5527,
+   "pos_adapted": 0.4955930709838867,
+   "new": 5.001193070983887
+  },
+  "bonsai/0.004": {
+   "psnr": 32.651684116672826,
+   "old": 4.4475,
+   "pos_base": 0.5534,
+   "pos_adapted": 0.4743328094482422,
+   "new": 4.368432809448242
+  }
+ }
+}

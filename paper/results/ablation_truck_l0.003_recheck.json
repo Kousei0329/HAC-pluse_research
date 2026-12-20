@@ -1,0 +1,63 @@
+{
+ "note": "truck lambda=0.003 fixed-point ablation, all rows: INT8/FP32 MLPs, AnchorCondNorm excluded, anchor positions = actual encoded bitstream (RENO: bitstreams/xyz_gpcc.npz with reno_adapted.pt; G-PCC row: encoded size from training log). ON=fullmodel_lambda_sweep_aw0.5_truck (current code, distance gate, anchor_rate_weight=0.5); ctx_off=context_ablation_truck (no causal_knn/ACN, anchor_rate_weight not in Namespace -> pre-decoupling code); lsg_off=levelsegate_ablation_truck (pre-f0610df causal_knn without distance gate, evaluated with old code snapshot).",
+ "rows": {
+  "ON": {
+   "int8": {
+    "total_est": 6.2017,
+    "anchor_est": 0.4323,
+    "mlp": 0.4474811553955078,
+    "new": 6.123205541992188,
+    "psnr": 25.927282750606537
+   },
+   "fp32": {
+    "total_est": 7.2088,
+    "anchor_est": 0.4323,
+    "mlp": 1.4676094055175781,
+    "new": 7.130305541992188,
+    "psnr": 25.927282750606537
+   }
+  },
+  "ctx_off": {
+   "int8": {
+    "total_est": 6.2729,
+    "anchor_est": 0.4102,
+    "mlp": 0.37917137145996094,
+    "new": 6.198133959960938,
+    "psnr": 25.992273569107056
+   },
+   "fp32": {
+    "total_est": 7.099,
+    "anchor_est": 0.4102,
+    "mlp": 1.2145423889160156,
+    "new": 7.024233959960938,
+    "psnr": 25.992273569107056
+   }
+  },
+  "lsg_off": {
+   "int8": {
+    "total_est": 6.5328,
+    "anchor_est": 0.4437,
+    "mlp": 0.44710731506347656,
+    "new": 6.453974839782715,
+    "psnr": 25.93363630771637
+   },
+   "fp32": {
+    "total_est": 7.5407,
+    "anchor_est": 0.4437,
+    "mlp": 1.4661331176757812,
+    "new": 7.461874839782715,
+    "psnr": 25.93363630771637
+   }
+  },
+  "reno_to_gpcc": {
+   "int8": {
+    "new": 6.2551,
+    "psnr": 25.958204805850983
+   },
+   "fp32": {
+    "new": 7.2639,
+    "psnr": 25.958204805850983
+   }
+  }
+ }
+}

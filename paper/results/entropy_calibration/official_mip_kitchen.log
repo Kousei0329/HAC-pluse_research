@@ -1,0 +1,11 @@
+/workspace/HAC-plus-origin/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/HAC-plus-origin/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=1766272, size=0.2105560302734375MB.
+11751072 23721954.0 8440556.0 8958576.0 531873.3125 1845417.0
+feat     n=  12240700 bits/el=1.9380 MB=2.8279 z=-0.001/0.999 KLz=0.0005 KLpit=0.0001
+scaling  n=   1468884 bits/el=5.7462 MB=1.0062 z=+0.079/1.253 KLz=0.2374 KLpit=0.0849
+offsets  n=   1590327 bits/el=5.6332 MB=1.0679 z=+0.004/0.988 KLz=0.0041 KLpit=0.0016
+ALL {'bits_per_element': 2.6876681566119878, 'total_MB': 4.9020151607629625, 'bits_per_anchor': 167.96867660222648}

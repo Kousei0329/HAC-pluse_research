@@ -1,0 +1,15 @@
+/tmp/claude-0/s/114759515521/scratchpad/hac_pre_f0610df/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/tmp/claude-0/s/114759515521/scratchpad/hac_pre_f0610df/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+[DEBUG2 estimate_final_bits] hash_feats: -0.1910/0.6267 causal_ctx: -0.1916/0.5916 grid_scaling: 0.0419/0.1412 offsets_full: 0.0241/1.3249 hash_feats_cond: -0.0021/1.0838 feat_ctx_wso: -0.0494/1.2737 N_anchor=115882
+[DEBUG estimate_final_bits] mean: -0.0245/0.1983 scale: 0.0982/0.2059 prob: -0.0312/0.1532 Q_feat: 1.070540/0.215056 min=0.342507 max=1.506142 feat: -0.0870/1.1492 N=115882
+ninja: no work to do.
+1556240 6810435.5 4595574.0 3701166.75 187483.59375 844700.5
+feat     n=   5794100 bits/el=1.1754 MB=0.8119 z=-0.005/1.017 KLz=0.0007 KLpit=0.0001
+scaling  n=    695292 bits/el=6.6096 MB=0.5478 z=+0.305/1.743 KLz=0.6088 KLpit=0.1426
+offsets  n=    707514 bits/el=5.2312 MB=0.4412 z=-0.000/1.031 KLz=0.0103 KLpit=0.0015
+ALL {'bits_per_element': 2.0991205435331173, 'total_MB': 1.8009153884025517, 'bits_per_anchor': 130.36686659254028}

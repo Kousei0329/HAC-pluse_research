@@ -1,0 +1,17 @@
+/tmp/claude-0/s/114759515521/scratchpad/hac_pre_f0610df/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/tmp/claude-0/s/114759515521/scratchpad/hac_pre_f0610df/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+Traceback (most recent call last):
+  File "/workspace/HAC-plus/paper/results/measure_entropy_calibration.py", line 88, in <module>
+    g.load_ply_sparse_gaussian(os.path.join(pc_dir, "point_cloud.ply"))
+  File "/tmp/claude-0/s/114759515521/scratchpad/hac_pre_f0610df/scene/gaussian_model.py", line 1709, in load_ply_sparse_gaussian
+    plydata = PlyData.read(path)
+  File "/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/plyfile.py", line 157, in read
+    (must_close, stream) = _open_stream(stream, 'read')
+  File "/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/plyfile.py", line 1347, in _open_stream
+    return (True, open(stream, read_or_write[0] + 'b'))
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/HAC-plus/outputs/experiments/shrunk_causalknn_bungee_mip360_midlambda/bungeenerf/amsterdam/lambda_0.003/point_cloud/iteration_30000/point_cloud.ply'
