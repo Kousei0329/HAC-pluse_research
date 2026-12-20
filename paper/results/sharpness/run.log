@@ -1,0 +1,77 @@
+=== official_tt_truck
+median sd=0.523 median |err|=0.440 median(|err|/sd)=0.843 bits/el=1.690
+=== carl_tt_truck
+median sd=0.396 median |err|=0.383 median(|err|/sd)=0.970 bits/el=1.422
+=== official_tt_train
+median sd=0.926 median |err|=0.560 median(|err|/sd)=0.740 bits/el=1.972
+=== carl_tt_train
+median sd=0.763 median |err|=0.480 median(|err|/sd)=0.782 bits/el=1.731
+=== official_mip_bicycle
+median sd=0.770 median |err|=0.570 median(|err|/sd)=0.763 bits/el=2.164
+=== carl_mip_bicycle
+median sd=0.682 median |err|=0.503 median(|err|/sd)=0.830 bits/el=1.925
+=== official_mip_bonsai
+median sd=0.597 median |err|=0.453 median(|err|/sd)=0.798 bits/el=1.710
+=== carl_mip_bonsai
+median sd=0.306 median |err|=0.352 median(|err|/sd)=1.019 bits/el=1.212
+=== official_mip_counter
+median sd=1.031 median |err|=0.622 median(|err|/sd)=0.731 bits/el=2.147
+=== carl_mip_counter
+median sd=0.652 median |err|=0.472 median(|err|/sd)=0.826 bits/el=1.728
+=== official_mip_garden
+median sd=1.166 median |err|=0.687 median(|err|/sd)=0.723 bits/el=2.364
+=== carl_mip_garden
+median sd=1.028 median |err|=0.608 median(|err|/sd)=0.782 bits/el=2.142
+=== official_mip_kitchen
+median sd=0.824 median |err|=0.558 median(|err|/sd)=0.743 bits/el=1.938
+=== carl_mip_kitchen
+median sd=0.499 median |err|=0.416 median(|err|/sd)=0.846 bits/el=1.476
+=== official_mip_room
+median sd=0.620 median |err|=0.454 median(|err|/sd)=0.783 bits/el=1.614
+=== carl_mip_room
+median sd=0.342 median |err|=0.342 median(|err|/sd)=0.969 bits/el=1.103
+=== official_mip_stump
+median sd=1.476 median |err|=0.810 median(|err|/sd)=0.744 bits/el=2.706
+=== carl_mip_stump
+median sd=1.114 median |err|=0.622 median(|err|/sd)=0.820 bits/el=2.265
+=== official_bg_bilbao
+median sd=1.635 median |err|=0.915 median(|err|/sd)=0.692 bits/el=2.656
+=== carl_bg_bilbao
+median sd=1.224 median |err|=0.683 median(|err|/sd)=0.751 bits/el=2.274
+=== official_bg_hollywood
+median sd=2.118 median |err|=1.149 median(|err|/sd)=0.689 bits/el=2.986
+=== carl_bg_hollywood
+median sd=1.848 median |err|=0.972 median(|err|/sd)=0.727 bits/el=2.750
+=== official_bg_pompidou
+median sd=1.521 median |err|=0.851 median(|err|/sd)=0.700 bits/el=2.622
+=== carl_bg_pompidou
+median sd=1.206 median |err|=0.694 median(|err|/sd)=0.755 bits/el=2.338
+=== official_bg_quebec
+median sd=1.475 median |err|=0.800 median(|err|/sd)=0.696 bits/el=2.511
+=== carl_bg_quebec
+median sd=1.093 median |err|=0.633 median(|err|/sd)=0.762 bits/el=2.199
+=== official_bg_rome
+median sd=1.527 median |err|=0.849 median(|err|/sd)=0.684 bits/el=2.618
+=== carl_bg_rome
+median sd=1.106 median |err|=0.656 median(|err|/sd)=0.761 bits/el=2.258
+=== official_db_drjohnson
+median sd=0.586 median |err|=0.435 median(|err|/sd)=0.786 bits/el=1.514
+=== official_db_playroom
+median sd=0.487 median |err|=0.402 median(|err|/sd)=0.815 bits/el=1.397
+=== official_nf_chair
+median sd=0.460 median |err|=0.380 median(|err|/sd)=0.836 bits/el=1.298
+=== official_nf_drums
+median sd=0.817 median |err|=0.537 median(|err|/sd)=0.720 bits/el=1.910
+=== official_nf_ficus
+median sd=0.580 median |err|=0.427 median(|err|/sd)=0.786 bits/el=1.479
+=== official_nf_hotdog
+median sd=0.419 median |err|=0.375 median(|err|/sd)=0.860 bits/el=1.291
+=== official_nf_lego
+median sd=0.482 median |err|=0.392 median(|err|/sd)=0.820 bits/el=1.389
+=== official_nf_materials
+median sd=0.894 median |err|=0.570 median(|err|/sd)=0.717 bits/el=1.970
+=== official_nf_mic
+median sd=0.423 median |err|=0.368 median(|err|/sd)=0.856 bits/el=1.242
+=== official_nf_ship
+median sd=0.956 median |err|=0.604 median(|err|/sd)=0.700 bits/el=2.102
+ALLDONE

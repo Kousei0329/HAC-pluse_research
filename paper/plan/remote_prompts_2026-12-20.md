@@ -197,13 +197,13 @@ HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で�
 # 依頼6：Deep Blending・NeRF Synthetic（と再学習後の BungeeNeRF・Mip-NeRF360）の局所情報の分析
 
 ```
-HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で、学習済みの CARL-GS チェックポイントに対して、局所情報の獲得を調べる2つの分析スクリプトを実行してください。学習は不要です。論文(.tex)の編集と、既存の出力ディレクトリの上書き・削除はしないでください。結果は日本語で報告し、結果のファイルをコミットして push してください。
+HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で、学習済みの CARL-GS チェックポイントに対して、局所情報の獲得と予測の鋭さを調べる3つの分析スクリプトを実行してください。学習は不要です。論文(.tex)の編集と、既存の出力ディレクトリの上書き・削除はしないでください。結果は日本語で報告し、結果のファイルをコミットして push してください。
 
 ## 背景
 論文の付録に、HAC++ と CARL-GS について「隣接するアンカーで共有される情報のうち、予測残差に残る割合（残存率）」と「CARL-GS の近傍の文脈を別のアンカーのものに入れ替えたときの符号長の増加」を載せました。この PC には Deep Blending・NeRF Synthetic の CARL-GS の正式なチェックポイントがないため、そちらで実行してほしいです。HAC++ 側はこちらで測ります。
 
 ## 準備
-1. `git pull` して、次のスクリプトがあることを確認する：paper/results/measure_local_info_residual.py、paper/results/measure_causal_ctx_intervention.py
+1. `git pull` して、次のスクリプトがあることを確認する：paper/results/measure_local_info_residual.py、paper/results/measure_causal_ctx_intervention.py、paper/results/measure_sharpness.py
 2. 使う環境は HAC_env_pytorch2（measure_entropy_calibration.py と同じ）。
 3. RENO の事前学習モデルの場所が <リポジトリ>/submodules/reno/model/Ford/ckpt.pt と違う場合は、両スクリプトに `--reno_ckpt <パス>` を付ける。
 
@@ -215,13 +215,14 @@ HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で�
 ## 実行（各シーン）
 - `python paper/results/measure_local_info_residual.py --repo carl --repo_dir <リポジトリ> --causal_knn_hidden_mult 2 --mlp_grid_hidden_mult 4 --model_path <チェックポイント> --out_json paper/results/local_info_residual/remote/carl_<db|nf>_<scene>.json`
 - `python paper/results/measure_causal_ctx_intervention.py --repo_dir <リポジトリ> --causal_knn_hidden_mult 2 --mlp_grid_hidden_mult 4 --model_path <チェックポイント> --out_json paper/results/causal_ctx_intervention/remote/carl_<db|nf>_<scene>.json`
+- `python paper/results/measure_sharpness.py --repo carl --repo_dir <リポジトリ> --causal_knn_hidden_mult 2 --mlp_grid_hidden_mult 4 --model_path <チェックポイント> --out_json paper/results/sharpness/remote/carl_<db|nf>_<scene>.json`
 - GPU のメモリが足りない場合は、環境変数 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True を付けて、他の GPU プロセスがない状態で実行してください。
 
 ## 依頼2が終わったら（追加）
-依頼2で学習し直した BungeeNeRF 6シーン・Mip-NeRF360 7シーンの λ=0.003 についても、同じ2つのスクリプトを実行してください。出力名は carl_<bg|mip>_<scene>.json（同じ remote/ ディレクトリ）。
+依頼2で学習し直した BungeeNeRF 6シーン・Mip-NeRF360 7シーンの λ=0.003 についても、同じ3つのスクリプトを実行してください。出力名は carl_<bg|mip>_<scene>.json（同じ remote/ ディレクトリ）。
 
 ## 報告してほしいこと
 1. 使ったコミットのハッシュと、各チェックポイントのパス
-2. シーンごとの表：all_knn の corr_raw・corr_resid・retained、by_rank の1位と8位の retained、入れ替え（shuffled）と0にした場合（zero_ctx）の fixed_symbols_MB.feat_vs_true_pct と attrs_vs_true_pct
+2. シーンごとの表：all_knn の corr_raw・corr_resid・retained、by_rank の1位と8位の retained、入れ替え（shuffled）と0にした場合（zero_ctx）の fixed_symbols_MB.feat_vs_true_pct と attrs_vs_true_pct、sharpness の median_sd・median_err・median_err_over_sd・bits_per_element
 3. 失敗した実行とその理由
 ```

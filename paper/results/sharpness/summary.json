@@ -1,0 +1,64 @@
+{
+ "tt": {
+  "scenes": [
+   "train",
+   "truck"
+  ],
+  "official": {
+   "median_sd": 0.7247100734378232,
+   "median_err": 0.49975816694596453,
+   "median_err_over_sd": 0.7917353090440433,
+   "bits_per_element": 1.831462312644419
+  },
+  "carl": {
+   "median_sd": 0.5797439538029978,
+   "median_err": 0.4313615051597255,
+   "median_err_over_sd": 0.875890653337445,
+   "bits_per_element": 1.5768377389056045
+  }
+ },
+ "bg": {
+  "scenes": [
+   "bilbao",
+   "hollywood",
+   "pompidou",
+   "quebec",
+   "rome"
+  ],
+  "official": {
+   "median_sd": 1.6550264246160613,
+   "median_err": 0.9126652285324554,
+   "median_err_over_sd": 0.6922255530135106,
+   "bits_per_element": 2.6784674942219167
+  },
+  "carl": {
+   "median_sd": 1.2952263901415528,
+   "median_err": 0.7277184314905262,
+   "median_err_over_sd": 0.7511744714923603,
+   "bits_per_element": 2.363711487455614
+  }
+ },
+ "mip": {
+  "scenes": [
+   "bicycle",
+   "bonsai",
+   "counter",
+   "garden",
+   "kitchen",
+   "room",
+   "stump"
+  ],
+  "official": {
+   "median_sd": 0.9262626395188437,
+   "median_err": 0.5933946410928542,
+   "median_err_over_sd": 0.7549863065717977,
+   "bits_per_element": 2.091836068072057
+  },
+  "carl": {
+   "median_sd": 0.660274601749544,
+   "median_err": 0.47361645999284213,
+   "median_err_over_sd": 0.8704614639211498,
+   "bits_per_element": 1.6932593996371528
+  }
+ }
+}
