@@ -920,19 +920,33 @@ class GaussianModel(nn.Module):
             # 'mlp' so it was previously skipped by this loop entirely -- silently free in every
             # size report). Count it alongside mlp_grid/mlp_deform as an entropy-side-info module.
             is_causal_knn = n.startswith('causal_knn.')
-            # NOTE: anchor_cond_norm (~367K params) is deliberately NOT counted here, by request --
-            # keeping get_mlp_size()'s target set at mlp_grid/mlp_deform/causal_knn only, matching
-            # every number already reported in the paper draft. (It was briefly added and then
-            # reverted; see git history/conversation log if this needs revisiting.)
-            if not ('mlp' in n or is_causal_knn):
+            # anchor_cond_norm (~367K params) is real side info a decoder needs (its FiLM
+            # projections condition mlp_grid's entropy predictions), so it must be counted here --
+            # it was previously skipped by this loop entirely (silently free in every size report).
+            # It's only ever fake-quantized when _quantize_anchor_cond_norm_too is set (see
+            # _entropy_side_info_modules()); otherwise it stays at full `digit` width below, same
+            # as mlp_opacity/cov/color.
+            is_anchor_cond_norm = n.startswith('anchor_cond_norm.')
+            # By explicit instruction, anchor_cond_norm's size can be excluded from the report
+            # again (_exclude_anchor_cond_norm_size, set via eval_quant_variant.py's
+            # --exclude_anchor_cond_norm_size). This is a known undercount of the true decode
+            # cost (confirmed: its weights differ per training run, i.e. it is genuinely
+            # per-scene learned side info, not a shared/frozen module) -- kept as an explicit,
+            # named toggle rather than silently reverting the counting logic above, so the true
+            # size is still one flag away if needed later.
+            if is_anchor_cond_norm and getattr(self, '_exclude_anchor_cond_norm_size', False):
                 continue
-            # Only mlp_grid/mlp_deform/causal_knn (the entropy-prediction side info) are ever
+            if not ('mlp' in n or is_causal_knn or is_anchor_cond_norm):
+                continue
+            # mlp_grid/mlp_deform/causal_knn (the entropy-prediction side info) are always
             # fake-quantized by quantize_mlps_()/quantize_mlps_fp16_()/quantize_mlps_fp8_()/
-            # quantize_mlps_fp4_(); everything else (mlp_opacity/cov/color/featurebank/hyp) stays
-            # at the full `digit` (fp32) width. All four quantization paths now share the same
-            # target set (_entropy_side_info_modules) so int vs float comparisons are apples to
-            # apples (same modules quantized either way).
-            is_quant_target = is_causal_knn or 'mlp_grid' in n or 'mlp_deform' in n
+            # quantize_mlps_fp4_(); anchor_cond_norm joins them only when
+            # _quantize_anchor_cond_norm_too is set. Everything else (mlp_opacity/cov/color/
+            # featurebank/hyp) stays at the full `digit` (fp32) width. All four quantization paths
+            # share the same target set (_entropy_side_info_modules) so int vs float comparisons
+            # are apples to apples (same modules quantized either way).
+            acn_quantized = getattr(self, '_quantize_anchor_cond_norm_too', False)
+            is_quant_target = is_causal_knn or 'mlp_grid' in n or 'mlp_deform' in n or (is_anchor_cond_norm and acn_quantized)
             if is_fp8 and is_quant_target:
                 # True 8-bit float (e4m3/e5m2): no extra scale metadata needed, flat 8 bits/param.
                 mlp_size += p.numel()*8

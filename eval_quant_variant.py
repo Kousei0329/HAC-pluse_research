@@ -58,6 +58,11 @@ def main():
     parser.add_argument("--quantize_anchor_cond_norm", action='store_true', default=False,
                          help="Also fold anchor_cond_norm (~367K params) into the quantization "
                               "target set for this variant, instead of leaving it at fp32.")
+    parser.add_argument("--exclude_anchor_cond_norm_size", action='store_true', default=False,
+                         help="Exclude anchor_cond_norm's size from the reported total entirely "
+                              "(known undercount of the true decode cost -- its weights are "
+                              "confirmed per-run-trained, not shared/frozen -- kept only because "
+                              "it was explicitly requested).")
     parser.add_argument("--out_json", type=str, required=True)
     parser.add_argument("--save_image_idx", type=int, default=-1,
                          help="If >=0, save the rendered test-camera image at this index (plus "
@@ -133,6 +138,7 @@ def main():
 
     with torch.no_grad():
         gaussians._quantize_anchor_cond_norm_too = args.quantize_anchor_cond_norm
+        gaussians._exclude_anchor_cond_norm_size = args.exclude_anchor_cond_norm_size
         if args.variant == 'fp8':
             gaussians.quantize_mlps_fp8_(fp8_variant=args.fp8_variant)
         elif args.variant == 'fp4':
