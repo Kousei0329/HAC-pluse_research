@@ -1,0 +1,134 @@
+[
+  {
+    "scene": "amsterdam",
+    "lam": "0.002",
+    "psnr": 27.3178643872661,
+    "old_int8": 16.6201,
+    "new_int8": 17.8853,
+    "old_fp32": 19.244,
+    "new_fp32": 20.5092,
+    "est_anchor": 0.0001,
+    "actual_anchor": 1.2653
+  },
+  {
+    "scene": "amsterdam",
+    "lam": "0.003",
+    "psnr": 27.097241493963427,
+    "old_int8": 13.0235,
+    "new_int8": 14.1912,
+    "old_fp32": 15.6524,
+    "new_fp32": 16.8201,
+    "est_anchor": 0.0001,
+    "actual_anchor": 1.1678
+  },
+  {
+    "scene": "bilbao",
+    "lam": "0.002",
+    "psnr": 28.163251569194177,
+    "old_int8": 13.0043,
+    "new_int8": 13.7306,
+    "old_fp32": 15.6507,
+    "new_fp32": 16.377,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.7264
+  },
+  {
+    "scene": "bilbao",
+    "lam": "0.003",
+    "psnr": 28.175556982717207,
+    "old_int8": 10.2395,
+    "new_int8": 10.9151,
+    "old_fp32": 12.8873,
+    "new_fp32": 13.5629,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.6757
+  },
+  {
+    "scene": "hollywood",
+    "lam": "0.002",
+    "psnr": 24.856063104444935,
+    "old_int8": 13.9473,
+    "new_int8": 14.6318,
+    "old_fp32": 16.5991,
+    "new_fp32": 17.2836,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.6846
+  },
+  {
+    "scene": "hollywood",
+    "lam": "0.003",
+    "psnr": 24.640507298131144,
+    "old_int8": 11.4815,
+    "new_int8": 12.1861,
+    "old_fp32": 14.0318,
+    "new_fp32": 14.7364,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.7047
+  },
+  {
+    "scene": "pompidou",
+    "lam": "0.002",
+    "psnr": 25.85438955983808,
+    "old_int8": 14.5094,
+    "new_int8": 15.513,
+    "old_fp32": 17.1011,
+    "new_fp32": 18.1047,
+    "est_anchor": 0.0001,
+    "actual_anchor": 1.0037
+  },
+  {
+    "scene": "pompidou",
+    "lam": "0.003",
+    "psnr": 25.609793324624338,
+    "old_int8": 11.7901,
+    "new_int8": 12.6144,
+    "old_fp32": 14.4344,
+    "new_fp32": 15.2587,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.8244
+  },
+  {
+    "scene": "quebec",
+    "lam": "0.002",
+    "psnr": 30.286097741896107,
+    "old_int8": 11.5992,
+    "new_int8": 12.4168,
+    "old_fp32": 14.2396,
+    "new_fp32": 15.0572,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.8177
+  },
+  {
+    "scene": "quebec",
+    "lam": "0.003",
+    "psnr": 30.001055009903446,
+    "old_int8": 9.3493,
+    "new_int8": 10.1151,
+    "old_fp32": 12.0016,
+    "new_fp32": 12.7674,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.7659
+  },
+  {
+    "scene": "rome",
+    "lam": "0.002",
+    "psnr": 26.73660026058074,
+    "old_int8": 14.6133,
+    "new_int8": 15.6819,
+    "old_fp32": 17.1323,
+    "new_fp32": 18.2009,
+    "est_anchor": 0.0001,
+    "actual_anchor": 1.0687
+  },
+  {
+    "scene": "rome",
+    "lam": "0.003",
+    "psnr": 26.455659497168757,
+    "old_int8": 11.7745,
+    "new_int8": 12.7487,
+    "old_fp32": 14.3318,
+    "new_fp32": 15.306,
+    "est_anchor": 0.0001,
+    "actual_anchor": 0.9743
+  }
+]

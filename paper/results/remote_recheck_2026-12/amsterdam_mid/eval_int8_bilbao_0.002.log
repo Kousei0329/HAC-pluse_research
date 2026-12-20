@@ -1,0 +1,41 @@
+/tmp/hacplus_oldcode_f0610df_parent/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/tmp/hacplus_oldcode_f0610df_parent/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+Loading trained model at iteration 30000
+Reading camera 1/129Reading camera 2/129Reading camera 3/129Reading camera 4/129Reading camera 5/129Reading camera 6/129Reading camera 7/129Reading camera 8/129Reading camera 9/129Reading camera 10/129Reading camera 11/129Reading camera 12/129Reading camera 13/129Reading camera 14/129Reading camera 15/129Reading camera 16/129Reading camera 17/129Reading camera 18/129Reading camera 19/129Reading camera 20/129Reading camera 21/129Reading camera 22/129Reading camera 23/129Reading camera 24/129Reading camera 25/129Reading camera 26/129Reading camera 27/129Reading camera 28/129Reading camera 29/129Reading camera 30/129Reading camera 31/129Reading camera 32/129Reading camera 33/129Reading camera 34/129Reading camera 35/129Reading camera 36/129Reading camera 37/129Reading camera 38/129Reading camera 39/129Reading camera 40/129Reading camera 41/129Reading camera 42/129Reading camera 43/129Reading camera 44/129Reading camera 45/129Reading camera 46/129Reading camera 47/129Reading camera 48/129Reading camera 49/129Reading camera 50/129Reading camera 51/129Reading camera 52/129Reading camera 53/129Reading camera 54/129Reading camera 55/129Reading camera 56/129Reading camera 57/129Reading camera 58/129Reading camera 59/129Reading camera 60/129Reading camera 61/129Reading camera 62/129Reading camera 63/129Reading camera 64/129Reading camera 65/129Reading camera 66/129Reading camera 67/129Reading camera 68/129Reading camera 69/129Reading camera 70/129Reading camera 71/129Reading camera 72/129Reading camera 73/129Reading camera 74/129Reading camera 75/129Reading camera 76/129Reading camera 77/129Reading camera 78/129Reading camera 79/129Reading camera 80/129Reading camera 81/129Reading camera 82/129Reading camera 83/129Reading camera 84/129Reading camera 85/129Reading camera 86/129Reading camera 87/129Reading camera 88/129Reading camera 89/129Reading camera 90/129Reading camera 91/129Reading camera 92/129Reading camera 93/129Reading camera 94/129Reading camera 95/129Reading camera 96/129Reading camera 97/129Reading camera 98/129Reading camera 99/129Reading camera 100/129Reading camera 101/129Reading camera 102/129Reading camera 103/129Reading camera 104/129Reading camera 105/129Reading camera 106/129Reading camera 107/129Reading camera 108/129Reading camera 109/129Reading camera 110/129Reading camera 111/129Reading camera 112/129Reading camera 113/129Reading camera 114/129Reading camera 115/129Reading camera 116/129Reading camera 117/129Reading camera 118/129Reading camera 119/129Reading camera 120/129Reading camera 121/129Reading camera 122/129Reading camera 123/129Reading camera 124/129Reading camera 125/129Reading camera 126/129Reading camera 127/129Reading camera 128/129Reading camera 129/129
+using lod, using eval
+test_cam_infos: 31
+start fetching data from ply file
+Loading Training Cameras
+[ INFO ] Encountered quite large input images (>1.6K pixels width), rescaling to 1.6K.
+ If this is not desired, please explicitly specify '--resolution/-r' as 1
+Loading Test Cameras
+[quantize_mlps_] fake-quantized 22 weight matrices in Sequential, Channel_CTX_fea, CausalKNNContext to 8 bits (per-output-channel scale)
+[DEBUG2 estimate_final_bits] hash_feats: -0.2407/0.5942 causal_ctx: -0.2408/0.4987 grid_scaling: 0.0053/0.0092 offsets_full: 0.0315/1.1596 hash_feats_cond: -0.0286/1.0456 feat_ctx_wso: -0.1845/1.1556 N_anchor=416469
+[DEBUG estimate_final_bits] mean: 0.2271/3930.6262 scale: 2.0273/2724.1511 prob: -0.1858/2383.5813 Q_feat: 0.599924/0.319356 min=0.047836 max=1.982185 feat: -0.0123/1.5708 N=416469
+ninja: no work to do.
+/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+880 57666384.0 16030042.0 22084472.0 1292880.75 3493629.0
+
+Estimated sizes in MB: anchor 0.0001, feat 6.8744, scaling 1.9109, offsets 2.6327, hash 0.1541, masks 0.4165, MLPs 1.0156, Total 13.0043
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+{
+  "variant": "int8",
+  "iteration": 30000,
+  "mlp_size_MB": 1.0156383514404297,
+  "total_size_MB": 13.0043,
+  "psnr": 28.163251569194177,
+  "ssim": 0.890682779973553,
+  "lpips": 0.18129742193606593,
+  "l1": 0.02140229033125985,
+  "n_test_cameras": 31,
+  "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0001, feat 6.8744, scaling 1.9109, offsets 2.6327, hash 0.1541, masks 0.4165, MLPs 1.0156, Total 13.0043"
+}

@@ -1,0 +1,12 @@
+{
+  "variant": "fp32",
+  "iteration": 30000,
+  "mlp_size_MB": 3.6804733276367188,
+  "total_size_MB": 14.4344,
+  "psnr": 25.609793324624338,
+  "ssim": 0.8532013470126737,
+  "lpips": 0.23431948836772673,
+  "l1": 0.031193444925931194,
+  "n_test_cameras": 31,
+  "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0001, feat 5.9435, scaling 2.0486, offsets 2.2549, hash 0.1198, masks 0.387, MLPs 3.6805, Total 14.4344"
+}

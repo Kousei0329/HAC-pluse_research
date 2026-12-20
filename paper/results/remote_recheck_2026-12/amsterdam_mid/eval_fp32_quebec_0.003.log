@@ -1,0 +1,40 @@
+/tmp/hacplus_oldcode_f0610df_parent/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/tmp/hacplus_oldcode_f0610df_parent/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+Loading trained model at iteration 30000
+Reading camera 1/160Reading camera 2/160Reading camera 3/160Reading camera 4/160Reading camera 5/160Reading camera 6/160Reading camera 7/160Reading camera 8/160Reading camera 9/160Reading camera 10/160Reading camera 11/160Reading camera 12/160Reading camera 13/160Reading camera 14/160Reading camera 15/160Reading camera 16/160Reading camera 17/160Reading camera 18/160Reading camera 19/160Reading camera 20/160Reading camera 21/160Reading camera 22/160Reading camera 23/160Reading camera 24/160Reading camera 25/160Reading camera 26/160Reading camera 27/160Reading camera 28/160Reading camera 29/160Reading camera 30/160Reading camera 31/160Reading camera 32/160Reading camera 33/160Reading camera 34/160Reading camera 35/160Reading camera 36/160Reading camera 37/160Reading camera 38/160Reading camera 39/160Reading camera 40/160Reading camera 41/160Reading camera 42/160Reading camera 43/160Reading camera 44/160Reading camera 45/160Reading camera 46/160Reading camera 47/160Reading camera 48/160Reading camera 49/160Reading camera 50/160Reading camera 51/160Reading camera 52/160Reading camera 53/160Reading camera 54/160Reading camera 55/160Reading camera 56/160Reading camera 57/160Reading camera 58/160Reading camera 59/160Reading camera 60/160Reading camera 61/160Reading camera 62/160Reading camera 63/160Reading camera 64/160Reading camera 65/160Reading camera 66/160Reading camera 67/160Reading camera 68/160Reading camera 69/160Reading camera 70/160Reading camera 71/160Reading camera 72/160Reading camera 73/160Reading camera 74/160Reading camera 75/160Reading camera 76/160Reading camera 77/160Reading camera 78/160Reading camera 79/160Reading camera 80/160Reading camera 81/160Reading camera 82/160Reading camera 83/160Reading camera 84/160Reading camera 85/160Reading camera 86/160Reading camera 87/160Reading camera 88/160Reading camera 89/160Reading camera 90/160Reading camera 91/160Reading camera 92/160Reading camera 93/160Reading camera 94/160Reading camera 95/160Reading camera 96/160Reading camera 97/160Reading camera 98/160Reading camera 99/160Reading camera 100/160Reading camera 101/160Reading camera 102/160Reading camera 103/160Reading camera 104/160Reading camera 105/160Reading camera 106/160Reading camera 107/160Reading camera 108/160Reading camera 109/160Reading camera 110/160Reading camera 111/160Reading camera 112/160Reading camera 113/160Reading camera 114/160Reading camera 115/160Reading camera 116/160Reading camera 117/160Reading camera 118/160Reading camera 119/160Reading camera 120/160Reading camera 121/160Reading camera 122/160Reading camera 123/160Reading camera 124/160Reading camera 125/160Reading camera 126/160Reading camera 127/160Reading camera 128/160Reading camera 129/160Reading camera 130/160Reading camera 131/160Reading camera 132/160Reading camera 133/160Reading camera 134/160Reading camera 135/160Reading camera 136/160Reading camera 137/160Reading camera 138/160Reading camera 139/160Reading camera 140/160Reading camera 141/160Reading camera 142/160Reading camera 143/160Reading camera 144/160Reading camera 145/160Reading camera 146/160Reading camera 147/160Reading camera 148/160Reading camera 149/160Reading camera 150/160Reading camera 151/160Reading camera 152/160Reading camera 153/160Reading camera 154/160Reading camera 155/160Reading camera 156/160Reading camera 157/160Reading camera 158/160Reading camera 159/160Reading camera 160/160
+using lod, using eval
+test_cam_infos: 31
+start fetching data from ply file
+Loading Training Cameras
+[ INFO ] Encountered quite large input images (>1.6K pixels width), rescaling to 1.6K.
+ If this is not desired, please explicitly specify '--resolution/-r' as 1
+Loading Test Cameras
+[DEBUG2 estimate_final_bits] hash_feats: -0.2415/0.5875 causal_ctx: -0.2414/0.4770 grid_scaling: 0.0069/0.0124 offsets_full: -0.0028/0.9840 hash_feats_cond: 0.0129/1.0557 feat_ctx_wso: -0.1114/1.2748 N_anchor=349080
+[DEBUG estimate_final_bits] mean: 0.0474/0.2809 scale: 0.1538/0.2851 prob: -0.0072/0.1901 Q_feat: 0.670180/0.316996 min=0.056123 max=1.930449 feat: -0.0427/1.4950 N=349080
+ninja: no work to do.
+/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+776 38183464.0 13213096.0 14627276.0 1177838.375 2600429.0
+
+Estimated sizes in MB: anchor 0.0001, feat 4.5518, scaling 1.5751, offsets 1.7437, hash 0.1404, masks 0.31, MLPs 3.6805, Total 12.0016
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+{
+  "variant": "fp32",
+  "iteration": 30000,
+  "mlp_size_MB": 3.6804733276367188,
+  "total_size_MB": 12.0016,
+  "psnr": 30.001055009903446,
+  "ssim": 0.9313194040329226,
+  "lpips": 0.173598678361985,
+  "l1": 0.016456764461773056,
+  "n_test_cameras": 31,
+  "estimate_final_bits_log": "\nEstimated sizes in MB: anchor 0.0001, feat 4.5518, scaling 1.5751, offsets 1.7437, hash 0.1404, masks 0.31, MLPs 3.6805, Total 12.0016"
+}
