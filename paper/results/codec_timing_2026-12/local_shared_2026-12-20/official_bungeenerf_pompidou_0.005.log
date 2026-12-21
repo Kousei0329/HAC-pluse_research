@@ -1,0 +1,199 @@
+/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/HAC-plus/paper/scripts/measure_codec_timing.py --repo official --model_path /workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/bungeenerf/pompidou/lambda_0.005 --out_json results/codec_timing_2026-12/local/official_bungeenerf_pompidou_0.005.json --repeats 4
+
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=1766272, size=0.2105560302734375MB.
+Loading trained model at iteration 30000
+
+Reading camera 1/161
+Reading camera 2/161
+Reading camera 3/161
+Reading camera 4/161
+Reading camera 5/161
+Reading camera 6/161
+Reading camera 7/161
+Reading camera 8/161
+Reading camera 9/161
+Reading camera 10/161
+Reading camera 11/161
+Reading camera 12/161
+Reading camera 13/161
+Reading camera 14/161
+Reading camera 15/161
+Reading camera 16/161
+Reading camera 17/161
+Reading camera 18/161
+Reading camera 19/161
+Reading camera 20/161
+Reading camera 21/161
+Reading camera 22/161
+Reading camera 23/161
+Reading camera 24/161
+Reading camera 25/161
+Reading camera 26/161
+Reading camera 27/161
+Reading camera 28/161
+Reading camera 29/161
+Reading camera 30/161
+Reading camera 31/161
+Reading camera 32/161
+Reading camera 33/161
+Reading camera 34/161
+Reading camera 35/161
+Reading camera 36/161
+Reading camera 37/161
+Reading camera 38/161
+Reading camera 39/161
+Reading camera 40/161
+Reading camera 41/161
+Reading camera 42/161
+Reading camera 43/161
+Reading camera 44/161
+Reading camera 45/161
+Reading camera 46/161
+Reading camera 47/161
+Reading camera 48/161
+Reading camera 49/161
+Reading camera 50/161
+Reading camera 51/161
+Reading camera 52/161
+Reading camera 53/161
+Reading camera 54/161
+Reading camera 55/161
+Reading camera 56/161
+Reading camera 57/161
+Reading camera 58/161
+Reading camera 59/161
+Reading camera 60/161
+Reading camera 61/161
+Reading camera 62/161
+Reading camera 63/161
+Reading camera 64/161
+Reading camera 65/161
+Reading camera 66/161
+Reading camera 67/161
+Reading camera 68/161
+Reading camera 69/161
+Reading camera 70/161
+Reading camera 71/161
+Reading camera 72/161
+Reading camera 73/161
+Reading camera 74/161
+Reading camera 75/161
+Reading camera 76/161
+Reading camera 77/161
+Reading camera 78/161
+Reading camera 79/161
+Reading camera 80/161
+Reading camera 81/161
+Reading camera 82/161
+Reading camera 83/161
+Reading camera 84/161
+Reading camera 85/161
+Reading camera 86/161
+Reading camera 87/161
+Reading camera 88/161
+Reading camera 89/161
+Reading camera 90/161
+Reading camera 91/161
+Reading camera 92/161
+Reading camera 93/161
+Reading camera 94/161
+Reading camera 95/161
+Reading camera 96/161
+Reading camera 97/161
+Reading camera 98/161
+Reading camera 99/161
+Reading camera 100/161
+Reading camera 101/161
+Reading camera 102/161
+Reading camera 103/161
+Reading camera 104/161
+Reading camera 105/161
+Reading camera 106/161
+Reading camera 107/161
+Reading camera 108/161
+Reading camera 109/161
+Reading camera 110/161
+Reading camera 111/161
+Reading camera 112/161
+Reading camera 113/161
+Reading camera 114/161
+Reading camera 115/161
+Reading camera 116/161
+Reading camera 117/161
+Reading camera 118/161
+Reading camera 119/161
+Reading camera 120/161
+Reading camera 121/161
+Reading camera 122/161
+Reading camera 123/161
+Reading camera 124/161
+Reading camera 125/161
+Reading camera 126/161
+Reading camera 127/161
+Reading camera 128/161
+Reading camera 129/161
+Reading camera 130/161
+Reading camera 131/161
+Reading camera 132/161
+Reading camera 133/161
+Reading camera 134/161
+Reading camera 135/161
+Reading camera 136/161
+Reading camera 137/161
+Reading camera 138/161
+Reading camera 139/161
+Reading camera 140/161
+Reading camera 141/161
+Reading camera 142/161
+Reading camera 143/161
+Reading camera 144/161
+Reading camera 145/161
+Reading camera 146/161
+Reading camera 147/161
+Reading camera 148/161
+Reading camera 149/161
+Reading camera 150/161
+Reading camera 151/161
+Reading camera 152/161
+Reading camera 153/161
+Reading camera 154/161
+Reading camera 155/161
+Reading camera 156/161
+Reading camera 157/161
+Reading camera 158/161
+Reading camera 159/161
+Reading camera 160/161
+Reading camera 161/161
+using lod, using eval
+test_cam_infos: 31
+start fetching data from ply file
+Loading Training Cameras
+[ INFO ] Encountered quite large input images (>1.6K pixels width), rescaling to 1.6K.
+ If this is not desired, please explicitly specify '--resolution/-r' as 1
+Loading Test Cameras
+Start encoding ...
+
+/workspace/HAC-plus-origin/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/HAC-plus-origin/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+/workspace/HAC-plus-origin/utils/gpcc_utils.py:280: RuntimeWarning: invalid value encountered in cast
+  x = x.cpu().numpy().astype(np.int64)
+/workspace/HAC-plus-origin/utils/gpcc_utils.py:53: RuntimeWarning: invalid value encountered in cast
+  geo_data = geo_data.astype(int)
+Traceback (most recent call last):
+  File "/workspace/HAC-plus/paper/scripts/measure_codec_timing.py", line 103, in <module>
+    enc_log = g.conduct_encoding(pre_path_name=tmp)
+  File "/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/workspace/HAC-plus-origin/scene/gaussian_model.py", line 1296, in conduct_encoding
+    bit_feat += encoder_gaussian_mixed_chunk(
+  File "/workspace/HAC-plus-origin/utils/encodings_cuda.py", line 191, in encoder_gaussian_mixed_chunk
+    bit_len = encoder_gaussian_mixed(
+  File "/workspace/HAC-plus-origin/utils/encodings_cuda.py", line 215, in encoder_gaussian_mixed
+    lower = arithmetic.calculate_cdf(
+TypeError: calculate_cdf(): incompatible function arguments. The following argument types are supported:
+    1. (arg0: torch.Tensor, arg1: torch.Tensor, arg2: torch.Tensor, arg3: typing.SupportsInt, arg4: typing.SupportsInt) -> torch.Tensor
+
+Invoked with: tensor([nan, nan, nan,  ..., nan, nan, nan], device='cuda:0'), tensor([nan, nan, nan,  ..., nan, nan, nan], device='cuda:0'), tensor([nan, nan, nan,  ..., nan, nan, nan], device='cuda:0'), tensor(nan, device='cuda:0'), tensor(nan, device='cuda:0')

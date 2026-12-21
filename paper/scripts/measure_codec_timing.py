@@ -130,7 +130,9 @@ med = {k: statistics.median([x[k] for x in meas if x[k] is not None])
        if any(x[k] is not None for x in meas)}
 res = dict(repo=args.repo, model_path=MP, variant=args.variant if args.repo == "carl" else "fp32",
            n_test_views=len(cams), median=med, runs=runs, gpu_before=before, gpu_after=after,
-           gpu_shared=bool(before["other_compute_procs"] or after["other_compute_procs"]
+           # nvidia-smi may report this process under a host PID (containers), so one
+           # extra process after the run is this job itself; only more than one counts.
+           gpu_shared=bool(before["other_compute_procs"] or len(after["other_compute_procs"]) > 1
                            or before["util_pct"] > 5))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(res, open(OUT, "w"), indent=1)

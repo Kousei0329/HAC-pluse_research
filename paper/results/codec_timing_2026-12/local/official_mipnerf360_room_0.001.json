@@ -1,0 +1,73 @@
+{
+ "repo": "official",
+ "model_path": "/workspace/HAC-plus-origin/outputs/db_bungee_mip360_official_lowhigh/mipnerf360/room/lambda_0.001",
+ "variant": "fp32",
+ "n_test_views": 39,
+ "median": {
+  "enc_wall_s": 5.438522815704346,
+  "dec_wall_s": 9.615692853927612,
+  "enc_log_s": 5.4383,
+  "dec_log_s": 9.6122,
+  "fps": 181.809801739228,
+  "psnr": 32.09529319176307,
+  "enc_log_total_MB": 5.9571
+ },
+ "runs": [
+  {
+   "enc_wall_s": 5.5188868045806885,
+   "dec_wall_s": 9.660382986068726,
+   "enc_log_s": 5.5187,
+   "dec_log_s": 9.6558,
+   "fps": 178.12210189730328,
+   "psnr": 32.09529319176307,
+   "enc_log_total_MB": 5.9571,
+   "bitstream_bytes": 5903166
+  },
+  {
+   "enc_wall_s": 5.501977920532227,
+   "dec_wall_s": 9.726069450378418,
+   "enc_log_s": 5.5017,
+   "dec_log_s": 9.7235,
+   "fps": 180.5573174375674,
+   "psnr": 32.09529319176307,
+   "enc_log_total_MB": 5.9571,
+   "bitstream_bytes": 5903166
+  },
+  {
+   "enc_wall_s": 5.438522815704346,
+   "dec_wall_s": 9.615692853927612,
+   "enc_log_s": 5.4383,
+   "dec_log_s": 9.6122,
+   "fps": 181.809801739228,
+   "psnr": 32.09529319176307,
+   "enc_log_total_MB": 5.9571,
+   "bitstream_bytes": 5903166
+  },
+  {
+   "enc_wall_s": 5.386030912399292,
+   "dec_wall_s": 9.6145658493042,
+   "enc_log_s": 5.3858,
+   "dec_log_s": 9.6121,
+   "fps": 182.85254738440156,
+   "psnr": 32.09529319176307,
+   "enc_log_total_MB": 5.9571,
+   "bitstream_bytes": 5903166
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "util_pct": 0,
+  "mem_used_MiB": 77,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "util_pct": 97,
+  "mem_used_MiB": 7629,
+  "other_compute_procs": [
+   "167001, 7544"
+  ]
+ },
+ "gpu_shared": false,
+ "gpu_shared_note": "re-evaluated: the single process seen after the run is this job itself (host PID differs from container PID)"
+}
