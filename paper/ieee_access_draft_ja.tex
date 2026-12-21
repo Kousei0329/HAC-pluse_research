@@ -446,7 +446,7 @@ ON（フルモデル） & -- & -- & 11.21 & 26.40 \\
 
 \textbf{\texttt{LevelSEGate}：} 無効化した場合の悪化が最も大きく、BD-Rateは$+46.1\%$であった。5点の$\lambda$全てでONのレート歪み曲線を下回り、$\lambda=0.003$ではサイズが$3.0\%$大きく、PSNRが$0.54$dB低い。\texttt{rome}のONは、PSNRを$0.5$dB上げるのに伝送サイズが約$1.5$倍必要であるため、このPSNRの低下が大きなBD-Rateとして現れている。\texttt{LevelSEGate}自体のパラメータは無視できるほど小さく、その寄与は格子特徴等の符号化効率と画質を通じてのみ現れる。
 
-\textbf{\texttt{causal\_knn}・\texttt{AnchorCondNorm}：} 単独で無効化した場合のBD-Rateは、それぞれ$+4.3\%$・$+8.6\%$であった。2機構を同時に無効化すると$+13.1\%$となり、単独の値の和（$12.9\%$）とほぼ等しい。2機構の寄与は互いに重複せず、ほぼ加法的である。一方、\texttt{causal\_knn}は学習時間への影響が大きく、無効化すると学習時間は約半分（ONの$165$〜$188$分に対し約$80$分）となる。\texttt{AnchorCondNorm}・\texttt{LevelSEGate}の有無は学習時間にほとんど影響しない。
+\textbf{\texttt{causal\_knn}・\texttt{AnchorCondNorm}：} 単独で無効化した場合のBD-Rateは、それぞれ$+4.3\%$・$+8.6\%$であった。2機構を同時に無効化すると$+13.1\%$となり、単独の値の和（$12.9\%$）とほぼ等しい。2機構の寄与は互いに重複せず、ほぼ加法的である。一方、\texttt{causal\_knn}は学習時間への影響が大きく、無効化すると学習時間は約半分になる（付録\ref{sec:training-time-rome}）。
 
 \textbf{RENO：} \texttt{truck}シーンの$\lambda=0.003$で、アンカー位置の符号化をRENOからG-PCCに置き換えると（他の設定は同一）、伝送サイズはINT8で$+2.2\%$増えた。位置情報だけを見ると、アンカー1個あたりの符号長はG-PCCで$11.56$bit、RENO（シーンごとに微調整した重み）で$10.56$bitであり、RENOは位置符号長を$8.6\%$短縮した。なお、微調整前の事前学習済みの重みのままでは$12.90$bitとなり、G-PCCより長くなる。RENOの効果は、シーンごとの微調整によって得られている。
 
@@ -459,7 +459,7 @@ ON（フルモデル） & -- & -- & 11.21 & 26.40 \\
 \subsection{コンテキストの改善は予測の鋭さに効いている}
 \ref{sec:calibration}節の比較では、格子特徴の予測分布はHAC++の時点で既にほぼ完全に較正されていた。したがって、HAC++の予測は「偏っている」わけではなく、「十分に鋭くない」ことが符号長の余地となっていた。CARL-GSは較正を保ったまま要素あたりの符号長を$12$〜$25\%$短縮しており、各アンカーの値をより狭い範囲に予測できるようになっている。
 
-予測が鋭くなった理由が局所的な情報の獲得にあるかを確かめるため、隣接するアンカーどうしの予測残差の相関を両手法で比較した（付録\ref{sec:appendix-local-info}）。隣接するアンカーの格子特徴は互いに相関しており（相関係数$0.26$〜$0.34$）、この近傍で共有される情報を予測に取り込めていれば、残差の相関は小さくなる。HAC++では、近傍で共有される相関の平均$18.8\%$が残差に残り、最も近い近傍ほど残る割合が高かった。すなわち、HAC++は局所的な情報の一部を予測できていない。CARL-GSでは、この割合が14シーン中13シーンで小さくなった（平均$14.0\%$）。さらに、学習済みのCARL-GSで、各アンカーが集約する近傍の文脈を別のアンカーのものに入れ替えると、同じ量子化値を符号化するのに要する格子特徴の符号長が全14シーンで増えた（$+1.3$〜$+12.3\%$）。CARL-GSは、各アンカーの位置に対応する近傍の情報を実際に用いて、HAC++が取りこぼしていた局所的な情報を予測に取り込んでいる。ただし、この比較にはCARL-GSの他の構成要素の効果も含まれており、\texttt{causal\_knn}単独の寄与は分離していない。
+予測が鋭くなった理由が局所的な情報の獲得にあるかを確かめるため、隣接するアンカーどうしの予測残差の相関を両手法で比較した（付録\ref{sec:appendix-local-info}）。隣接するアンカーの格子特徴は互いに相関しており（相関係数$0.26$〜$0.34$）、この近傍で共有される情報を予測に取り込めていれば、残差の相関は小さくなる。HAC++では、近傍で共有される相関の平均$18.8\%$が残差に残り、最も近い近傍ほど残る割合が高かった。すなわち、HAC++は局所的な情報の一部を予測できていない。CARL-GSでは、この割合が14シーン中13シーンで小さくなった（平均$14.0\%$）。さらに、学習済みのCARL-GSで、各アンカーが集約する近傍の文脈を別のアンカーのものに入れ替えると、同じ量子化値を符号化するのに要する格子特徴の符号長が全14シーンで増えた（$+1.3$〜$+12.3\%$）。CARL-GSは、各アンカーの位置に対応する近傍の情報を実際に用いて、HAC++が取りこぼしていた局所的な情報を予測に取り込んでいる。ただし、残差相関の比較にはCARL-GSの他の構成要素の効果も含まれる。\texttt{causal\_knn}単独の寄与は\texttt{rome}のアブレーションで分離しており、無効化するとBD-Rateが$+4.3\%$悪化した（\ref{sec:ablation-summary}節）。
 
 \subsection{改善幅がデータセットによって異なる理由}
 エントロピーの改善（表\ref{tab:calibration}）とBD-Rate（表\ref{tab:bdrate-vs-hacpp}）の大きさは、データセットによって異なる。特にNeRF Syntheticでは、格子特徴の符号長の短縮（$-24.7\%$）とアンカー1個あたりの符号長の短縮（$-23.2\%$）がいずれも5データセット中で最大であるにもかかわらず、BD-Rateの改善（$-10.60\%$）は最小であった。この逆転は、伝送サイズに占める固定的なコストの割合で説明できる。CARL-GSの伝送サイズのうち格子特徴・スケール・オフセットが占める割合は、Tanks and Temples・Mip-NeRF360・BungeeNeRFでは$77$〜$86\%$であるのに対し、アンカー数の少ないNeRF Syntheticでは約$51\%$にとどまる（$\lambda=0.003$）。残りの大部分はシーンの規模によらないエントロピー予測ネットワークやハッシュグリッドの大きさであり、属性の符号長を短縮しても、その効果は全体の伝送サイズでは薄められる。
@@ -523,32 +523,6 @@ INT2 & $+197.3\%$ & $+266.8\%$ & $+250.8\%$ & $+349.0\%$ & $+249.6\%$ \\
 
 \Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=0.98\columnwidth]{figures/fig_quant_width_ratio.pdf}{量子化幅ごとの伝送サイズの変化（FP32比、\texttt{truck}、5点の$\lambda$）\label{fig:quant-bdrate}}
 
-\subsection{サイズ内訳の$\lambda$依存性（truck）}
-\label{sec:size-breakdown}
-ON構成（INT8）の伝送サイズの内訳を、5点の$\lambda$について表\ref{tab:size-breakdown}に示す。
-
-\begin{table*}[!t]
-\renewcommand{\arraystretch}{1.1}
-\setlength{\tabcolsep}{4pt}
-\footnotesize
-\caption{truckシーン、CARL-GS（INT8）のサイズ内訳の$\lambda$依存性（単位：MB。anchorは微調整後のRENOで実際に符号化した大きさ）}
-\label{tab:size-breakdown}
-\centering
-\begin{tabular}{crrrrrrrrr}
-\toprule
-$\lambda$ & anchor & feat & scaling & offsets & hash & masks & MLPs & Total & PSNR(dB) \\
-\midrule
-0.001 & 0.420 & 4.240 & 1.813 & 2.338 & 0.053 & 0.355 & 0.448 & 9.667 & 26.10 \\
-0.002 & 0.379 & 2.966 & 1.541 & 1.567 & 0.065 & 0.287 & 0.448 & 7.253 & 26.01 \\
-0.003 & 0.354 & 2.388 & 1.392 & 1.236 & 0.056 & 0.249 & 0.448 & 6.123 & 25.93 \\
-0.004 & 0.324 & 1.901 & 1.271 & 1.103 & 0.055 & 0.222 & 0.448 & 5.322 & 25.96 \\
-0.005 & 0.279 & 1.549 & 1.106 & 1.015 & 0.044 & 0.185 & 0.448 & 4.626 & 25.80 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-エントロピー予測ネットワーク（MLPs）は$\lambda$によらず$0.448$MBで一定である。格子特徴（feat）は全ての$\lambda$で最大の要素であり、$\lambda=0.001$の$4.240$MBから$\lambda=0.005$の$1.549$MBまで縮小して、総サイズの減少の過半を占める。\texttt{LevelSEGate}のパラメータは無視できるほど小さいため、その寄与はfeatなどの符号長を通じてのみ現れる。
-
 \subsection{非単調な関係の要因}
 \label{sec:nonmonotonic}
 伝送サイズは、量子化したネットワークの重みと、その予測に基づくfeat・スケール・オフセットの符号長の和である。前者は量子化ビット数とともに単調に減るが、後者は予測精度が落ちると急に増える。予測分布の幅を過小評価すると、外れた値の符号長が大きくなるためである。4bit以下での悪化の大部分はfeatの符号長によるもので、$\lambda=0.001$ではFP32の$4.27$MBがFP4では$18.69$MBになった。INT4とFP4、FP8とFP4の差の要因は付録\ref{sec:appendix-quant-detail}で分析する。
@@ -556,52 +530,34 @@ $\lambda$ & anchor & feat & scaling & offsets & hash & masks & MLPs & Total & PS
 \subsection{INT8量子化の汎化性}\label{sec:int8-gen}
 BungeeNeRF・Mip-NeRF360の13シーンについて、同じチェックポイントのFP32評価を基準としたINT8のBD-Rateを5点の$\lambda$から求めた。Mip-NeRF360は7シーン全てで$-6.94\%$（\texttt{garden}）から$-23.30\%$（\texttt{room}）（平均$-13.95\%$）、BungeeNeRFは6シーン全てで$-6.54\%$（\texttt{amsterdam}）から$-9.94\%$（\texttt{quebec}）（平均$-7.96\%$）であり、いずれのシーンでもINT8量子化がFP32より有利であった。
 
-\subsection{causal\_knnの近傍数Kのアブレーション}
-\label{sec:causalknn-k-ablation}
-\ref{sec:causal-knn}節の\texttt{causal\_knn}が参照する近傍数$K$は、本研究では$K=8$を既定値としている。この既定値の妥当性を確認するため、\texttt{truck}シーンにおいて$K\in\{4,16,32\}$でも同一の5点$\lambda$スイープを行い、$K=8$（本文の\texttt{truck}の結果）を基準としたBD-Rateを表\ref{tab:causalknn-k-ablation}に示す。サイズは全て本文と同じ数え方（\ref{sec:experimental-setup}節）である。ただし、$K\neq8$の構成は\texttt{causal\_knn}の距離ゲートと\texttt{anchor\_rate\_weight}を導入する前のコードで学習しており、$K=8$とは$K$以外の条件も完全には一致しない。
-
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.15}
-\caption{causal\_knnの近傍数$K$のアブレーション（\texttt{truck}）：$K=8$を基準としたBD-Rate}
-\label{tab:causalknn-k-ablation}
-\centering
-\begin{tabular}{crr}
-\toprule
-$K$ & BD-Rate & PSNR共通区間(dB) \\
-\midrule
-4  & $-1.32\%$ & 0.24 \\
-8  & （基準） & -- \\
-16 & $+14.65\%$ & 0.20 \\
-32 & $-1.56\%$ & 0.31 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-$K=4$・$K=32$は$K=8$とほぼ同等で、$K=16$のみ$+14.65\%$と悪化した。$K$に対して単調な傾向はなく、\texttt{truck}ではPSNRの共通区間が$0.2$〜$0.3$dBと狭いため、BD-Rateは学習のばらつきの影響を強く受ける。したがって、この測定からは$K$の最適値を決めることはできず、$K$を増やしても明確な改善は得られない、という以上のことはいえない。$K=8$は、近傍探索とMLPの計算量との兼ね合いで選んだ既定値である。
-
-\subsection{学習時間の比較（truck）}
-\label{sec:training-time}
-\texttt{truck}について、HAC++公式実装とCARL-GSの学習時間（30{,}000イテレーション）を5点の$\lambda$で比較した（表\ref{tab:training-time}）。\authortodo{HAC++とCARL-GSの学習時間を同一のGPUで計測したかの確認}
+\subsection{機構ごとの学習時間（rome）}
+\label{sec:training-time-rome}
+\ref{sec:ablation-summary}節のアブレーションの各構成について、学習時間（30{,}000イテレーション）を表\ref{tab:training-time-rome}に示す。
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.1}
-\caption{truckシーン、HAC++公式実装とCARL-GSの学習時間比較}
-\label{tab:training-time}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\caption{\texttt{rome}（BungeeNeRF）における構成ごとの学習時間（分）}
+\label{tab:training-time-rome}
 \centering
-\begin{tabular}{crrr}
+\begin{tabular}{lrrrrr}
 \toprule
-$\lambda$ & HAC++(分) & CARL-GS(分) & 比率 \\
+構成 & $\lambda$=0.001 & 0.002 & 0.003 & 0.004 & 0.005 \\
 \midrule
-0.001 & 24.7 & 98.5 & $3.98\times$ \\
-0.002 & 25.0 & 94.1 & $3.77\times$ \\
-0.003 & 25.3 & 92.6 & $3.67\times$ \\
-0.004 & 24.8 & 89.6 & $3.62\times$ \\
-0.005 & 24.9 & 85.5 & $3.43\times$ \\
+ON（フルモデル） & 187.5 & 182.5 & 174.9 & 170.2 & 165.2 \\
+\texttt{causal\_knn} OFF & 85.2 & 84.0 & 83.1 & 82.5 & 82.0 \\
+\texttt{AnchorCondNorm} OFF & 185.4 & 179.3 & 173.9 & 168.8 & 165.3 \\
+\texttt{causal\_knn}＋\texttt{AnchorCondNorm} OFF & 80.8 & 80.7 & 79.0 & 79.5 & 79.2 \\
+\texttt{LevelSEGate} OFF & 183.0 & 177.5 & 170.1 & 167.6 & 161.1 \\
 \bottomrule
 \end{tabular}
+
+\vspace{2pt}
+{\scriptsize 学習をやり直した点は、成功した回の時間を示す。}
 \end{table}
 
-CARL-GSの学習時間はHAC++公式実装の3.4〜4.0倍（平均3.7倍）である。\texttt{causal\_knn}・\texttt{AnchorCondNorm}・\texttt{LevelSEGate}の計算と、RENOの微調整（\ref{sec:reno}節）が加わるためである。符号化・復号時間とレンダリングFPSは量子化幅に依存せず（\ref{sec:enc-dec-time}節）、増えるのは主に一度限りの学習時間である。
+\texttt{causal\_knn}を無効化すると、学習時間はONの約半分（$165$〜$188$分に対し$82$〜$85$分）になった。\texttt{AnchorCondNorm}・\texttt{LevelSEGate}の有無は、学習時間にほとんど影響しない。CARL-GSの学習時間の増加の大部分は、\texttt{causal\_knn}による。
 \end{CJK}
 
 \begin{CJK}{UTF8}{min}
