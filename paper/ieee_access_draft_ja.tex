@@ -418,34 +418,35 @@ CARL-GSの改善がコンテキストの改善によるものかを確かめる�
 
 \subsection{アブレーション研究の要約}
 \label{sec:ablation-summary}
-CARL-GSを構成する各設計軸（RENO統合・\texttt{causal\_knn}と\texttt{AnchorCondNorm}・\texttt{LevelSEGate}）の寄与を、\texttt{truck}シーンの代表点$\lambda=0.003$で分離した。表\ref{tab:ablation-summary}に、各軸を無効化した構成のPSNR・伝送サイズを示す。伝送サイズは全ての行で\ref{sec:experimental-setup}節の数え方にそろえており、アンカー位置は各構成で実際に符号化したビットストリームの大きさである（RENO$\to$G-PCCの行はG-PCCで符号化した大きさ）。
+CARL-GSのエントロピーモデルに加えた3つの機構（\texttt{causal\_knn}・\texttt{AnchorCondNorm}・\texttt{LevelSEGate}）の寄与を、BungeeNeRFの\texttt{rome}で分離した。\texttt{rome}は$\lambda$に応じてPSNRが単調に変化し、レート歪み曲線を安定に描けるシーンである。各機構を無効化した構成を、ON（フルモデル）と同じコード・同じ学習設定で5点の$\lambda$について学習し、ONを基準としたBD-Rate（\ref{sec:quant-target-scheme}節と同じ方法）を求めた（表\ref{tab:ablation-summary}）。正の値は、その機構を外すと同じPSNRを得るのにより大きな伝送サイズを要することを示す。
 
 \begin{table*}[!t]
 \renewcommand{\arraystretch}{1.15}
 \footnotesize
-\caption{\texttt{truck}シーン、$\lambda=0.003$における固定点アブレーション比較（伝送サイズの数え方は\ref{sec:experimental-setup}節参照）}
+\caption{\texttt{rome}（BungeeNeRF）における機構ごとのアブレーション（ONを基準としたBD-Rate、5点の$\lambda$、INT8）}
 \label{tab:ablation-summary}
 \centering
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrr}
 \toprule
-構成 & PSNR(dB) & FP32(MB) & INT8(MB) & vs ON（FP32） & vs ON（INT8） \\
+構成 & BD-Rate vs ON & PSNRの共通区間(dB) & サイズ(MB)$^{a}$ & PSNR(dB)$^{a}$ \\
 \midrule
-ON（フルモデル） & 25.93 & 7.13 & 6.12 & -- & -- \\
-\texttt{causal\_knn}＋\texttt{AnchorCondNorm} OFF$^{a}$ & 25.99 & 7.02 & 6.20 & $-1.5\%$ & $+1.2\%$ \\
-\texttt{LevelSEGate} OFF$^{b}$ & 25.93 & 7.46 & 6.45 & $+4.7\%$ & $+5.4\%$ \\
-RENO$\to$G-PCC & 25.96 & 7.26 & 6.26 & $+1.9\%$ & $+2.2\%$ \\
+ON（フルモデル） & -- & -- & 11.21 & 26.40 \\
+\texttt{causal\_knn} OFF & $+4.34\%$ & 0.86 & 11.05 & 26.36 \\
+\texttt{AnchorCondNorm} OFF & $+8.60\%$ & 0.94 & 11.34 & 26.34 \\
+\texttt{causal\_knn}＋\texttt{AnchorCondNorm} OFF & $+13.09\%$ & 1.04 & 11.15 & 26.39 \\
+\texttt{LevelSEGate} OFF & $+46.10\%$ & 0.76 & 11.55 & 25.86 \\
 \bottomrule
 \end{tabular}
 
 \vspace{2pt}
-{\scriptsize ON・RENO$\to$G-PCCは同一の学習設定（\texttt{anchor\_rate\_weight}=0.5、seed=42）。$^{a}$\texttt{anchor\_rate\_weight}を導入する前のコードで学習した構成。$^{b}$\texttt{causal\_knn}に距離ゲートを追加する前のコードで学習した構成。$^{a,b}$の行はONと学習条件が完全には一致しないため、差には機構の有無以外の要因が含まれうる。}
+{\scriptsize 全ての構成を同一のコード・同一の学習設定（seed=42）で各1回学習した。$^{a}$$\lambda=0.003$の値。学習中に損失が非有限値となった場合は、同じ設定で学習をやり直した。やり直しが生じなかったのは\texttt{causal\_knn}＋\texttt{AnchorCondNorm} OFFのみであり、\texttt{LevelSEGate} OFFでは5点中3点で生じた。}
 \end{table*}
 
-\textbf{RENO：} アンカー位置の符号化をRENOからG-PCCに置き換えると、伝送サイズはINT8で$+2.2\%$増えた。位置情報だけを見ると、アンカー1個あたりの符号長はG-PCCで$11.56$bit、RENO（シーンごとに微調整した重み）で$10.56$bitであり、RENOは位置符号長を$8.6\%$短縮した。なお、微調整前の事前学習済みの重みのままでは$12.90$bitとなり、G-PCCより長くなる。RENOの効果は、シーンごとの微調整によって得られている。
+\textbf{\texttt{LevelSEGate}：} 無効化した場合の悪化が最も大きく、BD-Rateは$+46.1\%$であった。5点の$\lambda$全てでONのレート歪み曲線を下回り、$\lambda=0.003$ではサイズが$3.0\%$大きく、PSNRが$0.54$dB低い。\texttt{rome}のONは、PSNRを$0.5$dB上げるのに伝送サイズが約$1.5$倍必要であるため、このPSNRの低下が大きなBD-Rateとして現れている。\texttt{LevelSEGate}自体のパラメータは無視できるほど小さく、その寄与は格子特徴等の符号化効率と画質を通じてのみ現れる。
 
-\textbf{\texttt{LevelSEGate}：} 無効化すると伝送サイズがFP32で$+4.7\%$、INT8で$+5.4\%$増え、PSNRは同水準であった。\texttt{LevelSEGate}自体のパラメータは無視できるほど小さいため、この差は格子特徴等の符号化効率の違いによる（付録\ref{sec:size-breakdown}）。ただし、この構成は距離ゲート追加前のコードで学習しているため、差の一部はこのコードの違いに由来する可能性がある。
+\textbf{\texttt{causal\_knn}・\texttt{AnchorCondNorm}：} 単独で無効化した場合のBD-Rateは、それぞれ$+4.3\%$・$+8.6\%$であった。2機構を同時に無効化すると$+13.1\%$となり、単独の値の和（$12.9\%$）とほぼ等しい。2機構の寄与は互いに重複せず、ほぼ加法的である。一方、\texttt{causal\_knn}は学習時間への影響が大きく、無効化すると学習時間は約半分（ONの$165$〜$188$分に対し約$80$分）となる。\texttt{AnchorCondNorm}・\texttt{LevelSEGate}の有無は学習時間にほとんど影響しない。
 
-\textbf{\texttt{causal\_knn}・\texttt{AnchorCondNorm}：} この代表点では、無効化した構成との差はINT8で$+1.2\%$、FP32で$-1.5\%$であり、PSNRは無効化した構成の方が$0.06$dB高かった。すなわち、\texttt{truck}の1点の比較では、この2機構の効果は確認できなかった。\texttt{truck}は$\lambda$を変えてもPSNRがほとんど変化せず（表\ref{tab:size-breakdown}）、レート歪み曲線を安定に描きにくいシーンであり、単一点の比較は学習のばらつきの影響を受けやすい。2機構の寄与を複数のデータセット・レート点で分離することは今後の課題とする（\ref{sec:discussion}節）。
+\textbf{RENO：} \texttt{truck}シーンの$\lambda=0.003$で、アンカー位置の符号化をRENOからG-PCCに置き換えると（他の設定は同一）、伝送サイズはINT8で$+2.2\%$増えた。位置情報だけを見ると、アンカー1個あたりの符号長はG-PCCで$11.56$bit、RENO（シーンごとに微調整した重み）で$10.56$bitであり、RENOは位置符号長を$8.6\%$短縮した。なお、微調整前の事前学習済みの重みのままでは$12.90$bitとなり、G-PCCより長くなる。RENOの効果は、シーンごとの微調整によって得られている。
 
 量子化幅については、8bit前後（FP16・FP8・INT8・INT6）はレンダリング画質に一切影響を与えずに伝送サイズを削減する一方、4bit以下（INT4・FP4・INT2）では符号化コストの増大により総伝送サイズがむしろ悪化するという非単調な関係が確認された（付録\ref{sec:quant-sweep}、要因分析は付録\ref{sec:appendix-quant-detail}）。
 \end{CJK}
@@ -470,7 +471,7 @@ RENO$\to$G-PCC & 25.96 & 7.26 & 6.26 & $+1.9\%$ & $+2.2\%$ \\
 CAT-3DGSは、Tanks and Temples・Deep Blendingの高レート点において、CARL-GSよりも小さい伝送サイズを達成している（Tanks and Temples：$6.93$MB対$8.36$MB、Deep Blending：$3.56$MB対$5.09$MB）。一方、PSNRはDeep Blendingでは逆にCARL-GSの方が高く（$30.40$対$30.29$）、Tanks and Templesでもほぼ同水準（$24.38$対$24.41$）である。CARL-GSの\texttt{causal\_knn}が各アンカーにつき$K=8$個の近傍アンカーのみを疎に参照するのに対し、CAT-3DGSは2次元トライプレーン上で空間方向・チャネル方向の双方にわたる密な自己回帰文脈モデルを採用しており、この違いが圧縮率の差につながっていると考えられる。ただしこの優位性は、符号化・復号時間のトレードオフを伴う。CAT-3DGSの符号化・復号時間（Tanks and Temples平均で$36.14$秒・$36.87$秒）は、CARL-GSの同程度サイズの構成（$8.04$秒・$13.74$秒）と比較して数倍長い（\ref{sec:enc-dec-time}節）。
 
 \subsection{限界}
-第一に、CAT-3DGSなど一部の手法に対しては、特定のデータセット（Tanks and Templesなど）で本研究の改善が効きにくく、伝送サイズで及ばない動作点がある。第二に、Tanks and Templesでは$\lambda$を変えてもPSNRがほとんど変化せず、HAC++とのPSNRの共通区間が狭いため、BD-Rateは参考値にとどまる。第三に、各機構の寄与の分離は\texttt{truck}シーンの1点のみで行っており、学習条件も構成間で完全にはそろっていない（\ref{sec:ablation-summary}節）。特に\texttt{causal\_knn}・\texttt{AnchorCondNorm}の寄与は、この1点の比較では確認できなかった。また、局所情報の獲得の分析（付録\ref{sec:appendix-local-info}）では、\texttt{train}のみ、CARL-GSの方が近傍で共有される情報を多く残しており、その原因は特定できていない。PSNRの幅が広く単調なレート歪み曲線が得られるシーン（NeRF Syntheticの\texttt{lego}・\texttt{hotdog}、Mip-NeRF360の\texttt{room}など）で、同一の学習条件のもとで5点の$\lambda$にわたって各機構の寄与を分離することは今後の課題である。\authortodo{BungeeNeRF・Mip-NeRF360のCARL-GSは距離ゲート追加前のコードで学習している点の扱い（手法の章への追記、または再学習後の差し替え）}
+第一に、CAT-3DGSなど一部の手法に対しては、特定のデータセット（Tanks and Templesなど）で本研究の改善が効きにくく、伝送サイズで及ばない動作点がある。第二に、Tanks and Templesでは$\lambda$を変えてもPSNRがほとんど変化せず、HAC++とのPSNRの共通区間が狭いため、BD-Rateは参考値にとどまる。第三に、各機構の寄与の分離はBungeeNeRFの\texttt{rome}の1シーン・各構成1回の学習で行っており（\ref{sec:ablation-summary}節）、寄与の大小関係が他のシーンでも同じかは確認していない。また、局所情報の獲得の分析（付録\ref{sec:appendix-local-info}）では、\texttt{train}のみ、CARL-GSの方が近傍で共有される情報を多く残しており、その原因は特定できていない。複数のシーン・データセットで各機構の寄与を分離することは今後の課題である。\authortodo{BungeeNeRF・Mip-NeRF360のCARL-GSは距離ゲート追加前のコードで学習している点の扱い（手法の章への追記、または再学習後の差し替え）}
 \end{CJK}
 
 \section{Conclusion}
@@ -552,31 +553,6 @@ $\lambda$ & anchor & feat & scaling & offsets & hash & masks & MLPs & Total & PS
 
 \subsection{INT8量子化の汎化性}\label{sec:int8-gen}
 BungeeNeRF・Mip-NeRF360の13シーンについて、同じチェックポイントのFP32評価を基準としたINT8のBD-Rateを5点の$\lambda$から求めた。Mip-NeRF360は7シーン全てで$-6.94\%$（\texttt{garden}）から$-23.30\%$（\texttt{room}）（平均$-13.95\%$）、BungeeNeRFは6シーン全てで$-6.54\%$（\texttt{amsterdam}）から$-9.94\%$（\texttt{quebec}）（平均$-7.96\%$）であり、いずれのシーンでもINT8量子化がFP32より有利であった。
-
-\subsection{trainシーンにおける追加検証（単一$\lambda$点）}
-\label{sec:train-ablation-check}
-\ref{sec:ablation-summary}節のアブレーションは\texttt{truck}シーン1つのみで実施したものであった。そこで\texttt{train}シーンについても、$\lambda=0.003$の1点において、ON、\texttt{causal\_knn\_OFF}、\texttt{LevelSEGate\_OFF}、およびHAC++公式実装（独立2回学習の平均）のPSNR・サイズを比較した（表\ref{tab:train-single-lambda}）。CARL-GSのサイズは本文と同じ数え方（\ref{sec:experimental-setup}節）であり、ONの値は表\ref{tab:appendix-full}の\texttt{train}、$\lambda=0.003$と同一である。\texttt{AnchorCondNorm\_OFF}は、チェックポイントが残っていないため省略した。
-
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{4pt}
-\footnotesize
-\caption{trainシーン、$\lambda=0.003$における単一点比較}
-\label{tab:train-single-lambda}
-\centering
-\begin{tabular}{lrrrr}
-\toprule
-構成 & PSNR(dB) & size(MB) & vs HAC++ & vs ON \\
-\midrule
-HAC++（独立2回平均） & 22.56 & 6.19 & -- & -- \\
-ON & 22.82 & 4.60 & $-25.8\%$ & -- \\
-\texttt{causal\_knn\_OFF} & 22.63 & 4.64 & $-25.0\%$ & $+1.0\%$ \\
-\texttt{LevelSEGate\_OFF} & 22.65 & 4.91 & $-20.6\%$ & $+6.9\%$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-いずれの構成を外しても、ONよりサイズが大きくPSNRが低い。特に\texttt{LevelSEGate\_OFF}はサイズが$6.9\%$増え、\texttt{truck}で観測された\texttt{LevelSEGate}の寄与（\ref{sec:ablation-summary}節）と方向が一致する。\texttt{causal\_knn\_OFF}はサイズの差は$1.0\%$と小さいが、PSNRが$0.19$dB低い。ただし、これは単一の$\lambda$点・単一の学習による比較であり、BD-Rateによる評価は今後の課題である。
 
 \subsection{causal\_knnの近傍数Kのアブレーション}
 \label{sec:causalknn-k-ablation}
