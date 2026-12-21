@@ -226,3 +226,54 @@ HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で�
 2. シーンごとの表：all_knn の corr_raw・corr_resid・retained、by_rank の1位と8位の retained、入れ替え（shuffled）と0にした場合（zero_ctx）の fixed_symbols_MB.feat_vs_true_pct と attrs_vs_true_pct、sharpness の median_sd・median_err・median_err_over_sd・bits_per_element
 3. 失敗した実行とその理由
 ```
+
+---
+
+# 依頼7：BungeeNeRF rome での RENO と G-PCC の比較（依頼5のアブレーション表に追加する行）
+
+```
+HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で、BungeeNeRF の rome シーンについて、アンカー位置の符号化を RENO から G-PCC に置き換えた比較を行ってください。論文(.tex)の編集と、既存の出力ディレクトリの上書き・削除はしないでください。結果は日本語で報告し、結果のファイル（チェックポイント本体は除く）をコミットして push してください。
+
+## 背景
+依頼5の rome アブレーション（ON 基準の BD-Rate）を論文の表に載せました。RENO の効果は今のところ truck の λ=0.003 の1点でしか示せていないので、同じ rome・同じ5点のλで「RENO→G-PCC」の行を追加したいです。次の2つを行います。
+- A（学習なし）：ON の学習済みチェックポイントのアンカー位置を、そのまま G-PCC と RENO で符号化して、位置の符号長だけを比べる。
+- B（学習あり）：RENO を使わずに G-PCC で学習した構成を5点のλで学習し、ON 基準の BD-Rate を出す（依頼5の他の行と同じ形式）。
+
+## 前提
+- 先に `git pull` してください。
+- ON は依頼2の rome の5点（outputs/experiments/carl_retrain_bungee_mip360_2026-12/bungeenerf/rome/lambda_<λ>/）をそのまま使います。
+- コード・設定は依頼5とまったく同じにしてください（依頼5の報告にあるコミット 7a3fce6 と学習・評価コードの差分がないことを `git diff --stat 7a3fce6 -- train.py eval_quant_variant.py scene/ arguments/ utils/` で確認し、報告に書く）。違いは下の「外すフラグ」だけにします。
+
+## A：学習なしの位置符号長の比較（ON の5点のλ）
+各チェックポイントについて、gaussian_model.py の符号化と同じ手順（mask_anchor で残したアンカー → round(anchor / voxel_size) → モートン順に並べ替え）で得た整数座標を、次の3通りで符号化してください。
+1. G-PCC（utils/gpcc_utils.py の compress_gpcc）
+2. RENO・シーンごとに微調整した重み（そのチェックポイントの reno_adapted.pt）
+3. RENO・事前学習のままの重み（submodules/reno/model/Ford/ckpt.pt）
+それぞれ、gaussian_model.py と同じく np.savez_compressed で保存したファイルのバイト数、アンカー数 N、アンカー1個あたりのビット数（バイト×8÷N）を記録してください。2 のバイト数が、既存の bitstreams/xyz_gpcc.npz（RENO 使用時もこの名前で RENO のビットストリームが入っている）のサイズと一致するかも確認してください。
+復号して元の整数座標と完全に一致するか（G-PCC・RENO の両方）も確認してください。
+
+## B：G-PCC で学習した構成（5点のλ = 0.001, 0.002, 0.003, 0.004, 0.005）
+| 名前 | 外すフラグ |
+|---|---|
+| reno_OFF | --no_use_reno --no_train_reno |
+- train.py と eval_quant_variant.py の両方に付けてください（eval_quant_variant.py にこのフラグがなければ、その旨を報告し、use_reno を False にして評価する方法を報告ファイルに書いてください）。
+- 実行の順番：λ=0.003 → 0.001 → 0.005 → 0.002 → 0.004。
+- 出力先：outputs/experiments/ablation_rome_2026-12/reno_OFF/lambda_<λ>/
+- 評価と伝送サイズの数え方は依頼5と同じです：
+  伝送サイズ = INT8 の total_size_MB − estimate_final_bits_log の anchor の値 + bitstreams/xyz_gpcc.npz のサイズ（バイト ÷ 1048576）
+  （use_reno=False のとき estimate_final_bits の anchor の値は固定の仮の値なので、必ず実際の npz のサイズに置き換えてください。）
+- 損失が非有限値になった場合の再実行は依頼5と同じ扱いで、回数を記録してください。
+
+## BD-Rate の計算
+- reno_OFF について、ON を基準とした BD-Rate と PSNR の共通区間の幅（dB）を、依頼5と同じ関数（paper/results/compute_bd_rate_carlgs_vs_all.py の pareto・strict・bd_rate、PCHIP）で計算し、paper/results/ablation_rome_2026-12/bd_rate_vs_ON.json に reno_OFF の項目として追加してください（既存の項目は変えない）。
+- rome_ablation_raw_metrics.json にも reno_OFF の5点（lambda・size_MB・psnr・ssim・lpips）を追加してください（既存の項目は変えない）。
+
+## 報告してほしいこと（paper/results/ablation_rome_2026-12/reno_vs_gpcc/ に保存）
+1. 使ったコミットのハッシュと、依頼5と学習・評価コードが同じであることの確認
+2. A の表（λ × {G-PCC, RENO 微調整後, RENO 事前学習}）：バイト数・N・ビット/アンカー、npz との一致、復号の一致
+3. B の表（λ ごと）：psnr・ssim・lpips、INT8 の total_size_MB、推定の anchor の値、npz のサイズ、伝送サイズ、アンカー数 N
+4. B の ON 基準 BD-Rate と PSNR の共通区間、(MB, PSNR) の点
+5. 学習時間（λ ごと）と、ON との比較
+6. 失敗した実行・λ に対して単調にならなかった点と、その理由の推測
+7. 作成したファイルの一覧
+```

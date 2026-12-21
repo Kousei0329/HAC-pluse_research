@@ -418,7 +418,9 @@ CARL-GSの改善がコンテキストの改善によるものかを確かめる�
 
 \subsection{アブレーション研究の要約}
 \label{sec:ablation-summary}
-CARL-GSのエントロピーモデルに加えた3つの機構（\texttt{causal\_knn}・\texttt{AnchorCondNorm}・\texttt{LevelSEGate}）の寄与を、BungeeNeRFの\texttt{rome}で分離した。\texttt{rome}は$\lambda$に応じてPSNRが単調に変化し、レート歪み曲線を安定に描けるシーンである。各機構を無効化した構成を、ON（フルモデル）と同じコード・同じ学習設定で5点の$\lambda$について学習し、ONを基準としたBD-Rate（\ref{sec:quant-target-scheme}節と同じ方法）を求めた（表\ref{tab:ablation-summary}）。正の値は、その機構を外すと同じPSNRを得るのにより大きな伝送サイズを要することを示す。
+CARL-GSのエントロピーモデルに加えた3つの機構（\texttt{causal\_knn}・\texttt{AnchorCondNorm}・\texttt{LevelSEGate}）の寄与を、BungeeNeRFの\texttt{rome}で分離した。\texttt{rome}は$\lambda$に応じてPSNRが単調に変化し、レート歪み曲線を安定に描けるシーンである。各機構を無効化した構成を、ON（フルモデル）と同じコード・同じ学習設定で5点の$\lambda$について学習し、ONを基準としたBD-Rate（\ref{sec:quant-target-scheme}節と同じ方法）を求めた（表\ref{tab:ablation-summary}）。正の値は、その機構を外すと同じPSNRを得るのにより大きな伝送サイズを要することを示す。各構成のレート歪み曲線を図\ref{fig:ablation-rome}に示す。
+
+\Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=0.98\columnwidth]{figures/fig_ablation_rome.pdf}{\texttt{rome}（BungeeNeRF）における機構ごとのアブレーションのレート歪み曲線（INT8、5点の$\lambda$）。括弧内はONを基準としたBD-Rate\label{fig:ablation-rome}}
 
 \begin{table*}[!t]
 \renewcommand{\arraystretch}{1.15}
