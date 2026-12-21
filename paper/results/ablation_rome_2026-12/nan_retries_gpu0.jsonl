@@ -1,0 +1,6 @@
+{"config": "ON", "lam": 0.005, "attempt": 0, "note": "persistent nan from iter~17137 onward, caught manually -- GPU0 driver process (pid 883474) had been running since 17:34, before the bailout-threshold fix was made (fix only applied to a freshly-launched GPU1 driver at 18:32); GPU0 never got restarted so it ran with the old buggy bailout the whole time. Stopped task b4drlbozd, cleaned the stuck lambda_0.005 dir, relaunching GPU0 driver with the fixed script."}
+{"config": "levelgate_OFF", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/levelgate_OFF/lambda_0.003", "killed_early": true}
+{"config": "levelgate_OFF", "lam": 0.001, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/levelgate_OFF/lambda_0.001", "killed_early": true}
+{"config": "levelgate_OFF", "lam": 0.001, "attempt": 2, "out_dir": "outputs/experiments/ablation_rome_2026-12/levelgate_OFF/lambda_0.001", "killed_early": true}
+{"config": "levelgate_OFF", "lam": 0.001, "attempt": 3, "out_dir": "outputs/experiments/ablation_rome_2026-12/levelgate_OFF/lambda_0.001", "killed_early": true}
+{"config": "levelgate_OFF", "lam": 0.005, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/levelgate_OFF/lambda_0.005", "killed_early": true}

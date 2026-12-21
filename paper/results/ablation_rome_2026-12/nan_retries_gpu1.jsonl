@@ -1,0 +1,12 @@
+{"config": "causal_knn_OFF", "lam": 0.003, "attempt": 0, "note": "persistent nan from iter~10027 to 16700+, caught manually -- bailout threshold bug (counted Loss= print occurrences instead of iteration number) prevented auto-kill; fixed in run_ablation_rome.py, job restarted from scratch"}
+{"config": "causal_knn_OFF", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.003", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.001, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.001", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.001, "attempt": 2, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.001", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.001, "attempt": 3, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.001", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.001, "attempt": 4, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.001", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.005, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.005", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.005, "attempt": 2, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.005", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.002, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.002", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.004, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.004", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.004, "attempt": 2, "out_dir": "outputs/experiments/ablation_rome_2026-12/causal_knn_OFF/lambda_0.004", "killed_early": true}
+{"config": "anchor_cond_norm_OFF", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_rome_2026-12/anchor_cond_norm_OFF/lambda_0.003", "killed_early": true}

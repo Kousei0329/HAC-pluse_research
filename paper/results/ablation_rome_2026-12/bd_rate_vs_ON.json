@@ -1,0 +1,18 @@
+{
+  "context_OFF": {
+    "bd_rate_pct": 13.09,
+    "psnr_overlap_dB": 1.037
+  },
+  "causal_knn_OFF": {
+    "bd_rate_pct": 4.34,
+    "psnr_overlap_dB": 0.855
+  },
+  "levelgate_OFF": {
+    "bd_rate_pct": 46.1,
+    "psnr_overlap_dB": 0.76
+  },
+  "anchor_cond_norm_OFF": {
+    "bd_rate_pct": 8.6,
+    "psnr_overlap_dB": 0.936
+  }
+}
