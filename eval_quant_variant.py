@@ -135,6 +135,15 @@ def main():
             f"{x_bound_min_path} / {x_bound_max_path} not found -- these are only written when "
             f"training ran with run_codec=True (conduct_encoding/_decoding). Without them, "
             f"hash-grid coordinate normalization can't match what the model was trained with.")
+    # BungeeNeRF passes --voxel_size 0.0 at train time (CLI sentinel resolved inside
+    # create_from_pcd, which only runs on from-scratch training); loading via load_iteration here
+    # never recomputes it, so dataset.voxel_size stays 0.0 and conduct_encoding's anchor/voxel_size
+    # division produces NaN. Recover the real value from the already-encoded xyz_gpcc.npz instead
+    # (written by train.py's own run_codec pass at iteration 30000, so it already exists here).
+    xyz_npz_path = os.path.join(x_bound_path, "xyz_gpcc.npz")
+    if os.path.exists(xyz_npz_path):
+        import numpy as np
+        gaussians.voxel_size = float(np.load(xyz_npz_path, allow_pickle=True)["voxel_size"])
 
     with torch.no_grad():
         gaussians._quantize_anchor_cond_norm_too = args.quantize_anchor_cond_norm

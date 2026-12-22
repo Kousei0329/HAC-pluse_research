@@ -81,6 +81,10 @@ g.eval()
 bs = os.path.join(MODEL_PATH, "bitstreams")
 g.x_bound_min = torch.load(os.path.join(bs, "x_bound_min.pkl")).cuda()
 g.x_bound_max = torch.load(os.path.join(bs, "x_bound_max.pkl")).cuda()
+xyz_npz_path = os.path.join(bs, "xyz_gpcc.npz")
+if os.path.exists(xyz_npz_path):
+    import numpy as np
+    g.voxel_size = float(np.load(xyz_npz_path, allow_pickle=True)["voxel_size"])
 if args.repo == "carl" and not args.context_off:
     g._exclude_anchor_cond_norm_size = True
 
