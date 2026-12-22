@@ -1,0 +1,72 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/bicycle/lambda_0.001",
+ "variant": "int8",
+ "n_test_views": 25,
+ "median": {
+  "enc_wall_s": 28.93972086906433,
+  "dec_wall_s": 52.79037284851074,
+  "enc_log_s": 28.9372,
+  "dec_log_s": 52.7868,
+  "fps": 77.90637610227024,
+  "psnr": 25.12516532897949,
+  "enc_log_total_MB": 21.8208
+ },
+ "runs": [
+  {
+   "enc_wall_s": 29.45824933052063,
+   "dec_wall_s": 52.71551465988159,
+   "enc_log_s": 29.4557,
+   "dec_log_s": 52.7113,
+   "fps": 75.27243001598121,
+   "psnr": 25.12516532897949,
+   "enc_log_total_MB": 21.8208,
+   "bitstream_bytes": 22415126
+  },
+  {
+   "enc_wall_s": 28.86134433746338,
+   "dec_wall_s": 52.91736936569214,
+   "enc_log_s": 28.8586,
+   "dec_log_s": 52.9148,
+   "fps": 77.90637610227024,
+   "psnr": 25.12516532897949,
+   "enc_log_total_MB": 21.8208,
+   "bitstream_bytes": 22415126
+  },
+  {
+   "enc_wall_s": 28.96059560775757,
+   "dec_wall_s": 52.786983013153076,
+   "enc_log_s": 28.9577,
+   "dec_log_s": 52.7825,
+   "fps": 78.96022530459797,
+   "psnr": 25.12516532897949,
+   "enc_log_total_MB": 21.8208,
+   "bitstream_bytes": 22415126
+  },
+  {
+   "enc_wall_s": 28.93972086906433,
+   "dec_wall_s": 52.79037284851074,
+   "enc_log_s": 28.9372,
+   "dec_log_s": 52.7868,
+   "fps": 77.18048509405806,
+   "psnr": 25.12516532897949,
+   "enc_log_total_MB": 21.8208,
+   "bitstream_bytes": 22415126
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 97,
+  "mem_used_MiB": 6227,
+  "other_compute_procs": [
+   "4102800, 6124"
+  ]
+ },
+ "gpu_shared": false
+}

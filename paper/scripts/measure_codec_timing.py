@@ -88,6 +88,14 @@ with torch.no_grad():
     bs = os.path.join(MP, "bitstreams")
     g.x_bound_min = torch.load(os.path.join(bs, "x_bound_min.pkl")).cuda()
     g.x_bound_max = torch.load(os.path.join(bs, "x_bound_max.pkl")).cuda()
+    # BungeeNeRF/Mip-NeRF360 pass --voxel_size 0.0 at train time (CLI sentinel resolved inside
+    # create_from_pcd, which only runs on from-scratch training); loading via load_iteration here
+    # never recomputes it, so cfg.voxel_size stays 0.0 and conduct_encoding's anchor/voxel_size
+    # division produces NaN. Recover the real value from the already-encoded xyz_gpcc.npz instead.
+    xyz_npz = os.path.join(bs, "xyz_gpcc.npz")
+    if os.path.exists(xyz_npz):
+        import numpy as np
+        g.voxel_size = float(np.load(xyz_npz, allow_pickle=True)["voxel_size"])
     if args.repo == "carl":
         g._exclude_anchor_cond_norm_size = True
         if args.variant.startswith("int"):
