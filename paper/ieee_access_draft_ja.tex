@@ -490,6 +490,11 @@ CAT-3DGSは、Tanks and Temples・Deep Blendingの高レート点において、
 今後の展望として、衝突で失われる局所的な情報を近傍から補うという考え方は、HAC系に限らず、ハッシュグリッドを文脈や特徴に用いる手法全般に応用できると考えられる。また、本研究で評価した$\lambda$の範囲より低いレート域への拡張、HAC++・CARL-GSに共通して残るスケール属性の予測分布の較正のずれの改善、および各機構の寄与の複数データセットでの分離も、今後の課題である。
 \end{CJK}
 
+\section*{Data and Code Availability}
+\begin{CJK}{UTF8}{min}
+実験に用いたデータセット（Tanks and Temples・Deep Blending・NeRF Synthetic・BungeeNeRF・Mip-NeRF360）はいずれも公開されている。CARL-GSのコードと学習済みモデルは、論文の採択後に公開する予定である。
+\end{CJK}
+
 \appendices
 \begin{CJK}{UTF8}{min}
 \section{アブレーション研究の詳細}
@@ -768,53 +773,53 @@ FP4の劣化は偶然ではない。同じ設定で独立に5回学習し直し�
 \FloatBarrier
 \raggedbottom
 \begin{thebibliography}{00}
-\bibitem{kerbl20233d} B.~Kerbl, G.~Kopanas, T.~Leimk\"uhler, and G.~Drettakis, ``3D Gaussian Splatting for Real-Time Radiance Field Rendering,'' \emph{ACM Trans. Graph.}, vol.~42, no.~4, 2023.
-\bibitem{lu2024scaffold} T.~Lu \emph{et al.}, ``Scaffold-GS: Structured 3D Gaussians for View-Adaptive Rendering,'' in \emph{Proc. CVPR}, 2024.
-\bibitem{chen2024hac} Y.~Chen, Q.~Wu, W.~Lin, M.~Harandi, and J.~Cai, ``HAC: Hash-grid Assisted Context for 3D Gaussian Splatting Compression,'' in \emph{Proc. ECCV}, 2024.
-\bibitem{chen2025hacpp} Y.~Chen, Q.~Wu, W.~Lin, M.~Harandi, and J.~Cai, ``HAC++: Towards 100X Compression of 3D Gaussian Splatting,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~47, no.~11, pp.~10210--10226, 2025.
+\bibitem{kerbl20233d} B.~Kerbl, G.~Kopanas, T.~Leimk\"uhler, and G.~Drettakis, ``3D Gaussian Splatting for Real-Time Radiance Field Rendering,'' \emph{ACM Trans. Graph.}, vol.~42, no.~4, 2023, doi: 10.1145/3592433.
+\bibitem{lu2024scaffold} T.~Lu \emph{et al.}, ``Scaffold-GS: Structured 3D Gaussians for View-Adaptive Rendering,'' in \emph{Proc. CVPR}, 2024, doi: 10.1109/CVPR52733.2024.01952.
+\bibitem{chen2024hac} Y.~Chen, Q.~Wu, W.~Lin, M.~Harandi, and J.~Cai, ``HAC: Hash-grid Assisted Context for 3D Gaussian Splatting Compression,'' in \emph{Proc. ECCV}, 2024, doi: 10.1007/978-3-031-72667-5\_24.
+\bibitem{chen2025hacpp} Y.~Chen, Q.~Wu, W.~Lin, M.~Harandi, and J.~Cai, ``HAC++: Towards 100X Compression of 3D Gaussian Splatting,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~47, no.~11, pp.~10210--10226, 2025, doi: 10.1109/TPAMI.2025.3594066.
 \bibitem{balle2018variational} J.~Ballé, D.~Minnen, S.~Singh, S.~J.~Hwang, and N.~Johnston, ``Variational Image Compression with a Scale Hyperprior,'' in \emph{Proc. ICLR}, 2018.
 \bibitem{minnen2018joint} D.~Minnen, J.~Ballé, and G.~Toderici, ``Joint Autoregressive and Hierarchical Priors for Learned Image Compression,'' in \emph{Proc. NeurIPS}, 2018.
-\bibitem{muller2022instant} T.~M\"uller, A.~Evans, C.~Schied, and A.~Keller, ``Instant Neural Graphics Primitives with a Multiresolution Hash Encoding,'' \emph{ACM Trans. Graph.}, vol.~41, no.~4, 2022.
-\bibitem{reno} K.~You, T.~Chen, D.~Ding, M.~S.~Asif, and Z.~Ma, ``RENO: Real-Time Neural Compression for 3D LiDAR Point Clouds,'' in \emph{Proc. CVPR}, 2025, pp.~22172--22181.
-\bibitem{shannon1948} C.~E.~Shannon, ``A Mathematical Theory of Communication,'' \emph{Bell Syst. Tech. J.}, vol.~27, no.~3, pp.~379--423, 1948.
-\bibitem{witten1987arithmetic} I.~H.~Witten, R.~M.~Neal, and J.~G.~Cleary, ``Arithmetic Coding for Data Compression,'' \emph{Commun. ACM}, vol.~30, no.~6, pp.~520--540, 1987.
+\bibitem{muller2022instant} T.~M\"uller, A.~Evans, C.~Schied, and A.~Keller, ``Instant Neural Graphics Primitives with a Multiresolution Hash Encoding,'' \emph{ACM Trans. Graph.}, vol.~41, no.~4, 2022, doi: 10.1145/3528223.3530127.
+\bibitem{reno} K.~You, T.~Chen, D.~Ding, M.~S.~Asif, and Z.~Ma, ``RENO: Real-Time Neural Compression for 3D LiDAR Point Clouds,'' in \emph{Proc. CVPR}, 2025, pp.~22172--22181, doi: 10.1109/CVPR52734.2025.02065.
+\bibitem{shannon1948} C.~E.~Shannon, ``A Mathematical Theory of Communication,'' \emph{Bell Syst. Tech. J.}, vol.~27, no.~3, pp.~379--423, 1948, doi: 10.1002/j.1538-7305.1948.tb01338.x.
+\bibitem{witten1987arithmetic} I.~H.~Witten, R.~M.~Neal, and J.~G.~Cleary, ``Arithmetic Coding for Data Compression,'' \emph{Commun. ACM}, vol.~30, no.~6, pp.~520--540, 1987, doi: 10.1145/214762.214771.
 \bibitem{balle2017end} J.~Ballé, V.~Laparra, and E.~P.~Simoncelli, ``End-to-end Optimized Image Compression,'' in \emph{Proc. ICLR}, 2017.
 \bibitem{oord2016pixelcnn} A.~van~den~Oord, N.~Kalchbrenner, O.~Vinyals, L.~Espeholt, A.~Graves, and K.~Kavukcuoglu, ``Conditional Image Generation with PixelCNN Decoders,'' in \emph{Proc. NeurIPS}, 2016.
-\bibitem{cheng2020learned} Z.~Cheng, H.~Sun, M.~Takeuchi, and J.~Katto, ``Learned Image Compression with Discretized Gaussian Mixture Likelihoods and Attention Modules,'' in \emph{Proc. CVPR}, 2020.
-\bibitem{minnen2020channel} D.~Minnen and S.~Singh, ``Channel-Wise Autoregressive Entropy Models for Learned Image Compression,'' in \emph{Proc. ICIP}, 2020.
-\bibitem{lu2019dvc} G.~Lu, W.~Ouyang, D.~Xu, X.~Zhang, C.~Cai, and Z.~Gao, ``DVC: An End-to-End Deep Video Compression Framework,'' in \emph{Proc. CVPR}, 2019.
-\bibitem{yu2024mipsplatting} Z.~Yu, A.~Chen, B.~Huang, T.~Sattler, and A.~Geiger, ``Mip-Splatting: Alias-Free 3D Gaussian Splatting,'' in \emph{Proc. CVPR}, 2024.
-\bibitem{huang20242dgs} B.~Huang, Z.~Yu, A.~Chen, A.~Geiger, and S.~Gao, ``2D Gaussian Splatting for Geometrically Accurate Radiance Fields,'' in \emph{Proc. ACM SIGGRAPH}, 2024.
-\bibitem{chen2025pcgs} Y.~Chen, M.~Li, Q.~Wu, W.~Lin, M.~Harandi, and J.~Cai, ``PCGS: Progressive Compression of 3D Gaussian Splatting,'' in \emph{Proc. AAAI}, 2026, pp.~3111--3119.
-\bibitem{gupta2025symgs} K.~Gupta, A.~Sanghvi, S.~R.~Palley, A.~Srivastava, C.~Sharma, and A.~Sharma, ``SymGS: Leveraging Local Symmetries for 3D Gaussian Splatting Compression,'' in \emph{Proc. AAAI}, 2026.
-\bibitem{lee2024compact} J.~C.~Lee, D.~Rho, X.~Sun, J.~H.~Ko, and E.~Park, ``Compact 3D Gaussian Representation for Radiance Field,'' in \emph{Proc. CVPR}, 2024.
-\bibitem{niedermayr2024compressed} S.~Niedermayr, J.~Stumpfegger, and R.~Westermann, ``Compressed 3D Gaussian Splatting for Accelerated Novel View Synthesis,'' in \emph{Proc. CVPR}, 2024.
-\bibitem{navaneet2024compact3d} K.~L.~Navaneet, K.~Pourahmadi Meibodi, S.~Abbasi Koohpayegani, and H.~Pirsiavash, ``CompGS: Smaller and Faster Gaussian Splatting with Vector Quantization,'' in \emph{Proc. ECCV}, 2024.
-\bibitem{girish2024eagles} S.~Girish, K.~Gupta, and A.~Shrivastava, ``EAGLES: Efficient Accelerated 3D Gaussians with Lightweight EncodingS,'' in \emph{Proc. ECCV}, 2024.
-\bibitem{fan2024lightgaussian} Z.~Fan, K.~Wang, K.~Wen, Z.~Zhu, D.~Xu, and Z.~Wang, ``LightGaussian: Unbounded 3D Gaussian Compression with 15$\times$ Reduction and 200+ FPS,'' in \emph{Proc. NeurIPS}, 2024.
-\bibitem{papantonakis2024reduced3dgs} P.~Papantonakis, G.~Kopanas, B.~Kerbl, A.~Lanvin, and G.~Drettakis, ``Reducing the Memory Footprint of 3D Gaussian Splatting,'' \emph{Proc. ACM Comput. Graph. Interact. Tech.}, vol.~7, no.~1, 2024.
-\bibitem{wang2024rdogaussian} H.~Wang, H.~Zhu, T.~He, R.~Feng, J.~Deng, J.~Bian, and Z.~Chen, ``End-to-End Rate-Distortion Optimized 3D Gaussian Representation,'' in \emph{Proc. ECCV}, 2024.
-\bibitem{xie2024mesongs} S.~Xie, W.~Zhang, C.~Tang, Y.~Bai, R.~Lu, S.~Ge, and Z.~Wang, ``MesonGS: Post-training Compression of 3D Gaussians via Efficient Attribute Transformation,'' in \emph{Proc. ECCV}, 2024.
-\bibitem{morgenstern2024sog} W.~Morgenstern, F.~Barthel, A.~Hilsmann, and P.~Eisert, ``Compact 3D Scene Representation via Self-Organizing Gaussian Grids,'' in \emph{Proc. ECCV}, 2024.
-\bibitem{lee2025codecgs} S.~Lee, F.~Shu, Y.~Sanchez, T.~Schierl, and C.~Hellge, ``Compression of 3D Gaussian Splatting with Optimized Feature Planes and Standard Video Codecs,'' in \emph{Proc. ICCV}, 2025, pp.~25496--25505.
+\bibitem{cheng2020learned} Z.~Cheng, H.~Sun, M.~Takeuchi, and J.~Katto, ``Learned Image Compression with Discretized Gaussian Mixture Likelihoods and Attention Modules,'' in \emph{Proc. CVPR}, 2020, doi: 10.1109/CVPR42600.2020.00796.
+\bibitem{minnen2020channel} D.~Minnen and S.~Singh, ``Channel-Wise Autoregressive Entropy Models for Learned Image Compression,'' in \emph{Proc. ICIP}, 2020, doi: 10.1109/ICIP40778.2020.9190935.
+\bibitem{lu2019dvc} G.~Lu, W.~Ouyang, D.~Xu, X.~Zhang, C.~Cai, and Z.~Gao, ``DVC: An End-to-End Deep Video Compression Framework,'' in \emph{Proc. CVPR}, 2019, doi: 10.1109/CVPR.2019.01126.
+\bibitem{yu2024mipsplatting} Z.~Yu, A.~Chen, B.~Huang, T.~Sattler, and A.~Geiger, ``Mip-Splatting: Alias-Free 3D Gaussian Splatting,'' in \emph{Proc. CVPR}, 2024, doi: 10.1109/CVPR52733.2024.01839.
+\bibitem{huang20242dgs} B.~Huang, Z.~Yu, A.~Chen, A.~Geiger, and S.~Gao, ``2D Gaussian Splatting for Geometrically Accurate Radiance Fields,'' in \emph{Proc. ACM SIGGRAPH}, 2024, doi: 10.1145/3641519.3657428.
+\bibitem{chen2025pcgs} Y.~Chen, M.~Li, Q.~Wu, W.~Lin, M.~Harandi, and J.~Cai, ``PCGS: Progressive Compression of 3D Gaussian Splatting,'' in \emph{Proc. AAAI}, 2026, pp.~3111--3119, doi: 10.1609/aaai.v40i4.37304.
+\bibitem{gupta2025symgs} K.~Gupta, A.~Sanghvi, S.~R.~Palley, A.~Srivastava, C.~Sharma, and A.~Sharma, ``SymGS: Leveraging Reflective Symmetries for 3DGS Compression,'' in \emph{Proc. AAAI}, 2026, pp.~4503--4510, doi: 10.1609/aaai.v40i6.42449.
+\bibitem{lee2024compact} J.~C.~Lee, D.~Rho, X.~Sun, J.~H.~Ko, and E.~Park, ``Compact 3D Gaussian Representation for Radiance Field,'' in \emph{Proc. CVPR}, 2024, doi: 10.1109/CVPR52733.2024.02052.
+\bibitem{niedermayr2024compressed} S.~Niedermayr, J.~Stumpfegger, and R.~Westermann, ``Compressed 3D Gaussian Splatting for Accelerated Novel View Synthesis,'' in \emph{Proc. CVPR}, 2024, doi: 10.1109/CVPR52733.2024.00985.
+\bibitem{navaneet2024compact3d} K.~L.~Navaneet, K.~Pourahmadi Meibodi, S.~Abbasi Koohpayegani, and H.~Pirsiavash, ``CompGS: Smaller and Faster Gaussian Splatting with Vector Quantization,'' in \emph{Proc. ECCV}, 2024, doi: 10.1007/978-3-031-73411-3\_19.
+\bibitem{girish2024eagles} S.~Girish, K.~Gupta, and A.~Shrivastava, ``EAGLES: Efficient Accelerated 3D Gaussians with Lightweight EncodingS,'' in \emph{Proc. ECCV}, 2024, doi: 10.1007/978-3-031-73036-8\_4.
+\bibitem{fan2024lightgaussian} Z.~Fan, K.~Wang, K.~Wen, Z.~Zhu, D.~Xu, and Z.~Wang, ``LightGaussian: Unbounded 3D Gaussian Compression with 15$\times$ Reduction and 200+ FPS,'' in \emph{Proc. NeurIPS}, 2024, doi: 10.52202/079017-4447.
+\bibitem{papantonakis2024reduced3dgs} P.~Papantonakis, G.~Kopanas, B.~Kerbl, A.~Lanvin, and G.~Drettakis, ``Reducing the Memory Footprint of 3D Gaussian Splatting,'' \emph{Proc. ACM Comput. Graph. Interact. Tech.}, vol.~7, no.~1, 2024, doi: 10.1145/3651282.
+\bibitem{wang2024rdogaussian} H.~Wang, H.~Zhu, T.~He, R.~Feng, J.~Deng, J.~Bian, and Z.~Chen, ``End-to-End Rate-Distortion Optimized 3D Gaussian Representation,'' in \emph{Proc. ECCV}, 2024, doi: 10.1007/978-3-031-73636-0\_5.
+\bibitem{xie2024mesongs} S.~Xie, W.~Zhang, C.~Tang, Y.~Bai, R.~Lu, S.~Ge, and Z.~Wang, ``MesonGS: Post-training Compression of 3D Gaussians via Efficient Attribute Transformation,'' in \emph{Proc. ECCV}, 2024, doi: 10.1007/978-3-031-73414-4\_25.
+\bibitem{morgenstern2024sog} W.~Morgenstern, F.~Barthel, A.~Hilsmann, and P.~Eisert, ``Compact 3D Scene Representation via Self-Organizing Gaussian Grids,'' in \emph{Proc. ECCV}, 2024, doi: 10.1007/978-3-031-73013-9\_2.
+\bibitem{lee2025codecgs} S.~Lee, F.~Shu, Y.~Sanchez, T.~Schierl, and C.~Hellge, ``Compression of 3D Gaussian Splatting with Optimized Feature Planes and Standard Video Codecs,'' in \emph{Proc. ICCV}, 2025, pp.~25496--25505, doi: 10.1109/ICCV51701.2025.02365.
 \bibitem{martin2026structured} P.~Martin, A.~Rodrigues, J.~Ascenso, and M.~P.~Queluz, ``Structured Image-based Coding for Efficient Gaussian Splatting Compression,'' arXiv:2601.14510, 2026.
-\bibitem{wang2024contextgs} Y.~Wang \emph{et al.}, ``ContextGS: Compact 3D Gaussian Splatting with Anchor Level Context Model,'' in \emph{Proc. NeurIPS}, 2024.
-\bibitem{liu2024compgs} X.~Liu, X.~Wu, P.~Zhang, S.~Wang, Z.~Li, and S.~Kwong, ``CompGS: Efficient 3D Scene Representation via Compressed Gaussian Splatting,'' in \emph{Proc. ACM Int. Conf. Multimedia}, 2024.
+\bibitem{wang2024contextgs} Y.~Wang \emph{et al.}, ``ContextGS: Compact 3D Gaussian Splatting with Anchor Level Context Model,'' in \emph{Proc. NeurIPS}, 2024, doi: 10.52202/079017-1631.
+\bibitem{liu2024compgs} X.~Liu, X.~Wu, P.~Zhang, S.~Wang, Z.~Li, and S.~Kwong, ``CompGS: Efficient 3D Scene Representation via Compressed Gaussian Splatting,'' in \emph{Proc. ACM Int. Conf. Multimedia}, 2024, doi: 10.1145/3664647.3681468.
 \bibitem{zhan2025cat3dgs} Y.-T.~Zhan, C.-Y.~Ho, H.~Yang \emph{et al.}, ``CAT-3DGS: A Context-Adaptive Triplane Approach to Rate-Distortion-Optimized 3DGS Compression,'' in \emph{Proc. ICLR}, 2025.
 \bibitem{wang2026racergs} W.~Wang, H.~Zeng, and Y.~Fu, ``RacerGS: Residual-Autoregressive Context for 3D Gaussian Splatting Compression,'' in \emph{Proc. NeurIPS}, 2026, arXiv:2610.34263.
-\bibitem{gpcc} D.~Graziosi, O.~Nakagami, S.~Kuma, A.~Zaghetto, T.~Suzuki, and A.~Tabatabai, ``An Overview of Ongoing Point Cloud Compression Standardization Activities: Video-Based (V-PCC) and Geometry-Based (G-PCC),'' \emph{APSIPA Trans. Signal Inf. Process.}, vol.~9, e13, 2020.
-\bibitem{huang2020octsqueeze} L.~Huang, S.~Wang, K.~Wong, J.~Liu, and R.~Urtasun, ``OctSqueeze: Octree-Structured Entropy Model for LiDAR Compression,'' in \emph{Proc. CVPR}, 2020.
-\bibitem{wang2021pcgcv2} J.~Wang, D.~Ding, Z.~Li, and Z.~Ma, ``Multiscale Point Cloud Geometry Compression,'' in \emph{Proc. DCC}, 2021.
-\bibitem{jacob2018quantization} B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam, and D.~Kalenichenko, ``Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference,'' in \emph{Proc. CVPR}, 2018.
+\bibitem{gpcc} D.~Graziosi, O.~Nakagami, S.~Kuma, A.~Zaghetto, T.~Suzuki, and A.~Tabatabai, ``An Overview of Ongoing Point Cloud Compression Standardization Activities: Video-Based (V-PCC) and Geometry-Based (G-PCC),'' \emph{APSIPA Trans. Signal Inf. Process.}, vol.~9, e13, 2020, doi: 10.1017/ATSIP.2020.12.
+\bibitem{huang2020octsqueeze} L.~Huang, S.~Wang, K.~Wong, J.~Liu, and R.~Urtasun, ``OctSqueeze: Octree-Structured Entropy Model for LiDAR Compression,'' in \emph{Proc. CVPR}, 2020, doi: 10.1109/CVPR42600.2020.00139.
+\bibitem{wang2021pcgcv2} J.~Wang, D.~Ding, Z.~Li, and Z.~Ma, ``Multiscale Point Cloud Geometry Compression,'' in \emph{Proc. DCC}, 2021, doi: 10.1109/DCC50243.2021.00015.
+\bibitem{jacob2018quantization} B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam, and D.~Kalenichenko, ``Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference,'' in \emph{Proc. CVPR}, 2018, doi: 10.1109/CVPR.2018.00286.
 \bibitem{nagel2021white} M.~Nagel, M.~Fournarakis, R.~A.~Amjad, Y.~Bondarenko, M.~van~Baalen, and T.~Blankevoort, ``A White Paper on Neural Network Quantization,'' arXiv:2106.08295, 2021.
 \bibitem{ocp_mx} Open Compute Project, ``OCP Microscaling Formats (MX) Specification,'' 2023.
-\bibitem{perez2018film} E.~Perez, F.~Strub, H.~de~Vries, V.~Dumoulin, and A.~Courville, ``FiLM: Visual Reasoning with a General Conditioning Layer,'' in \emph{Proc. AAAI}, 2018.
+\bibitem{perez2018film} E.~Perez, F.~Strub, H.~de~Vries, V.~Dumoulin, and A.~Courville, ``FiLM: Visual Reasoning with a General Conditioning Layer,'' in \emph{Proc. AAAI}, 2018, doi: 10.1609/aaai.v32i1.11671.
 \bibitem{bjontegaard2001} G.~Bj{\o}ntegaard, ``Calculation of Average PSNR Differences between RD-Curves,'' ITU-T SG16 Doc. VCEG-M33, 2001.
-\bibitem{knapitsch2017tanks} A.~Knapitsch, J.~Park, Q.-Y.~Zhou, and V.~Koltun, ``Tanks and Temples: Benchmarking Large-Scale Scene Reconstruction,'' \emph{ACM Trans. Graph.}, vol.~36, no.~4, 2017.
-\bibitem{hedman2018deep} P.~Hedman \emph{et al.}, ``Deep Blending for Free-Viewpoint Image-Based Rendering,'' \emph{ACM Trans. Graph.}, vol.~37, no.~6, 2018.
-\bibitem{mildenhall2020nerf} B.~Mildenhall \emph{et al.}, ``NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis,'' in \emph{Proc. ECCV}, 2020.
-\bibitem{xiangli2022bungeenerf} Y.~Xiangli, L.~Xu, X.~Pan, N.~Zhao, A.~Rao, C.~Theobalt, B.~Dai, and D.~Lin, ``BungeeNeRF: Progressive Neural Radiance Field for Extreme Multi-Scale Scene Rendering,'' in \emph{Proc. ECCV}, 2022.
-\bibitem{barron2022mipnerf360} J.~T.~Barron, B.~Mildenhall, D.~Verbin, P.~P.~Srinivasan, and P.~Hedman, ``Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields,'' in \emph{Proc. CVPR}, 2022.
+\bibitem{knapitsch2017tanks} A.~Knapitsch, J.~Park, Q.-Y.~Zhou, and V.~Koltun, ``Tanks and Temples: Benchmarking Large-Scale Scene Reconstruction,'' \emph{ACM Trans. Graph.}, vol.~36, no.~4, 2017, doi: 10.1145/3072959.3073599.
+\bibitem{hedman2018deep} P.~Hedman \emph{et al.}, ``Deep Blending for Free-Viewpoint Image-Based Rendering,'' \emph{ACM Trans. Graph.}, vol.~37, no.~6, 2018, doi: 10.1145/3272127.3275084.
+\bibitem{mildenhall2020nerf} B.~Mildenhall \emph{et al.}, ``NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis,'' in \emph{Proc. ECCV}, 2020, doi: 10.1007/978-3-030-58452-8\_24.
+\bibitem{xiangli2022bungeenerf} Y.~Xiangli, L.~Xu, X.~Pan, N.~Zhao, A.~Rao, C.~Theobalt, B.~Dai, and D.~Lin, ``BungeeNeRF: Progressive Neural Radiance Field for Extreme Multi-Scale Scene Rendering,'' in \emph{Proc. ECCV}, 2022, doi: 10.1007/978-3-031-19824-3\_7.
+\bibitem{barron2022mipnerf360} J.~T.~Barron, B.~Mildenhall, D.~Verbin, P.~P.~Srinivasan, and P.~Hedman, ``Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields,'' in \emph{Proc. CVPR}, 2022, doi: 10.1109/CVPR52688.2022.00539.
 \end{thebibliography}
 
 \EOD
