@@ -99,4 +99,17 @@ tarball内には、各チェックポイントごとに以下が含まれる（`
 - 結合後のsha256は上記 `36ea78a389f3435033fe679af9380c66952f99c01d9bfcc0f720eba704e885b9` と一致するはずなので、依頼者PC側で結合後に必ず検証すること。
 - 元ファイル・分割ファイルとも `/workspace/` 直下に残置（リポジトリには含めていない）。
 
-GitHubリリースでの配布は未達のままだが、ユーザーへの直接送信で配布自体は完了した。
+GitHubリリースでの配布は未達のままだったが、ユーザーから「gitで共有できないか」との追加指示を受け、**git上の専用ブランチ経由での配布**に切り替えた：
+
+- `gh` CLIの代わりに、既存の分割パート（`carl_dbnf_ckpt_2026-12.tar.gz.part00`〜`part08`、各25MiB以下）をそのまま通常のgitオブジェクトとしてコミット（GitHubの単一ファイル100MB上限を各パートとも下回るため、Git LFSなしで通常pushが可能）。
+- mainブランチの履歴をバイナリで汚さないよう、専用ブランチ `ckpt/dbnf-2026-12` を作成し、`ckpt_share/carl_dbnf_ckpt_2026-12/` 以下に9パート＋`README.md`（結合コマンドとsha256を記載）を配置してコミット・push済み。
+- 依頼者PC側での受け取り手順:
+  ```
+  git fetch origin ckpt/dbnf-2026-12
+  git checkout ckpt/dbnf-2026-12 -- ckpt_share/carl_dbnf_ckpt_2026-12/
+  cd ckpt_share/carl_dbnf_ckpt_2026-12
+  cat carl_dbnf_ckpt_2026-12.tar.gz.part* > carl_dbnf_ckpt_2026-12.tar.gz
+  sha256sum carl_dbnf_ckpt_2026-12.tar.gz   # 36ea78a389f3435033fe679af9380c66952f99c01d9bfcc0f720eba704e885b9 と一致確認
+  tar -xzf carl_dbnf_ckpt_2026-12.tar.gz
+  ```
+- これにより、ユーザーへの直接送信（SendUserFile）とgit専用ブランチ経由の両方で配布が完了している。
