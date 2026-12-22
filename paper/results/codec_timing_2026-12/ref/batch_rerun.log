@@ -1,0 +1,11 @@
+=== 22:19:06 compgs_tandt_truck_0.001
+{"enc_wall_s": 4.720747947692871, "dec_wall_s": 3.6494925022125244, "fps": 34.734669765747064, "psnr": 25.2775258004114, "bitstream_MB": 10.771580696105957} {"enc_wall_s": 4.716705322265625, "dec_wall_s": 3.6426496505737305, "fps": 34.828494445245774, "psnr": 25.2775258004114, "bitstream_MB": 10.771580696105957} {  "enc_wall_s": 4.720747947692871,  "dec_wall_s": 3.6493618488311768,  "fps": 34.734669765747064,  "psnr": 25.2775258004114,  "bitstream_MB": 10.771580696105957 } gpu_shared: False 
+=== 22:19:49 cat3dgs_tandt_truck_0.002
+  start_y = (index_coding - w_grid) // x_delta + 1 {  "enc_wall_s": 44.56279444694519,  "dec_wall_s": 47.99885272979736,  "fps": 181.5998447730367,  "psnr": 25.93938034772873,  "enc_log_total_MB": 6.9443,  "bitstream_MB": 7.97498893737793 } gpu_shared: False 
+=== 22:26:29 cat3dgs_tandt_train_0.002
+  start_y = (index_coding - w_grid) // x_delta + 1 {  "enc_wall_s": 38.913862466812134,  "dec_wall_s": 38.818116903305054,  "fps": 200.8364051086947,  "psnr": 22.716253933153656,  "enc_log_total_MB": 6.1483,  "bitstream_MB": 6.833107948303223 } gpu_shared: False 
+=== 22:32:04 cat3dgs_db_drjohnson_0.002
+  start_y = (index_coding - w_grid) // x_delta + 1 {  "enc_wall_s": 19.725201845169067,  "dec_wall_s": 21.058260917663574,  "fps": 273.46534312253027,  "psnr": 29.677755529230293,  "enc_log_total_MB": 4.2894,  "bitstream_MB": 4.660300254821777 } gpu_shared: False 
+=== 22:35:24 cat3dgs_db_playroom_0.002
+  start_y = (index_coding - w_grid) // x_delta + 1 {  "enc_wall_s": 13.463387966156006,  "dec_wall_s": 14.69871735572815,  "fps": 350.2160371844471,  "psnr": 30.54594000454607,  "enc_log_total_MB": 2.8464,  "bitstream_MB": 2.9706573486328125 } gpu_shared: False 
+=== done 22:37:44

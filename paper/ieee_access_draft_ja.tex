@@ -355,7 +355,7 @@ BungeeNeRF・Mip-NeRF360でも、INT8量子化はFP32と比べてPSNR・SSIM・L
 
 \subsection{符号化・復号時間の比較}
 \label{sec:enc-dec-time}
-表\ref{tab:enc-dec-time}に、CARL-GSの高レート点（$\lambda=0.001$）・低レート点（$\lambda=0.005$）における符号化・復号時間とレンダリングFPSを示す。量子化対象のネットワークは演算量を変えないため、これらは量子化幅に依存しない。Tanks and Temples・Deep Blendingの符号化・復号時間を報告した既存研究は見当たらなかったため、ContextGS\cite{wang2024contextgs}・CompGS\cite{liu2024compgs}・CAT-3DGS\cite{zhan2025cat3dgs}を同じGPUで実測した値を参考値として併記する。CARL-GS・HAC++の値は、NVIDIA GeForce RTX 4070 Ti SUPER 1枚で計測した。HAC++とTanks and TemplesのCARL-GSは、GPUを他の処理と共有しない状態で計測した。Deep Blending・NeRF SyntheticのCARL-GSは、GPUを他の処理と共有していた可能性のある時期の計測であり、時間・FPSは参考値である。符号化・復号時間は、ビットストリームのディスクへの書き出し・読み込みを含む全体の経過時間である。FPSは、テスト視点の描画（可視アンカーの選別を含む）1枚あたりの時間の逆数であり、最初の5視点を除いて平均した。各チェックポイントで符号化・復号・描画を4回繰り返し、1回目を除いた3回の中央値をとった。CARL-GSはINT8量子化・シーンごとに微調整したRENOを用いた、伝送サイズと同じ構成である。\authortodo{参考値（ContextGS・CompGS・CAT-3DGS）の計測条件を確認}
+表\ref{tab:enc-dec-time}に、CARL-GSの高レート点（$\lambda=0.001$）・低レート点（$\lambda=0.005$）における符号化・復号時間とレンダリングFPSを示す。量子化対象のネットワークは演算量を変えないため、これらは量子化幅に依存しない。Tanks and Temples・Deep Blendingの符号化・復号時間を報告した既存研究は見当たらなかったため、ContextGS\cite{wang2024contextgs}・CompGS\cite{liu2024compgs}・CAT-3DGS\cite{zhan2025cat3dgs}の公式実装で学習したチェックポイントを、同じGPU・同じ手順で計測した値を参考値として併記する。参考値のFPSには、各手法がアンカーから描画用のガウシアンを生成する計算（可視判定と属性の予測）を含めた。CARL-GS・HAC++の値は、NVIDIA GeForce RTX 4070 Ti SUPER 1枚で計測した。HAC++とTanks and TemplesのCARL-GSは、GPUを他の処理と共有しない状態で計測した。Deep Blending・NeRF SyntheticのCARL-GSは、GPUを他の処理と共有していた可能性のある時期の計測であり、時間・FPSは参考値である。符号化・復号時間は、ビットストリームのディスクへの書き出し・読み込みを含む全体の経過時間である。FPSは、テスト視点の描画（可視アンカーの選別を含む）1枚あたりの時間の逆数であり、最初の5視点を除いて平均した。各チェックポイントで符号化・復号・描画を4回繰り返し、1回目を除いた3回の中央値をとった。CARL-GSはINT8量子化・シーンごとに微調整したRENOを用いた、伝送サイズと同じ構成である。
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.1}
@@ -375,9 +375,9 @@ CARL-GS & high & 8.36 & 7.90 & 13.96 & 166.1 \\
 HAC++$^{e}$ & low & 4.81 & 4.90 & 8.41 & 209.5 \\
 HAC++$^{e}$ & high & 8.51 & 7.67 & 13.21 & 174.5 \\
 \cmidrule(lr){1-6}
-ContextGS$^{c}$\cite{wang2024contextgs} & -- & 10.10 & 45.21 & 42.54 & 157.4 \\
-CompGS$^{c}$\cite{liu2024compgs} & -- & 9.46 & 3.61 & 3.75 & 0.40$^{*}$ \\
-CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & -- & 6.55 & 36.14 & 36.87 & 181.2 \\
+ContextGS$^{c}$\cite{wang2024contextgs} & -- & 10.10 & 38.16 & 36.93 & 174.9 \\
+CompGS$^{c}$\cite{liu2024compgs} & -- & 9.46 & 3.67 & 2.88 & 37.3 \\
+CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & -- & 6.55 & 41.74 & 43.41 & 191.2 \\
 \midrule
 \multicolumn{6}{l}{\textit{Deep Blending}} \\
 \midrule
@@ -386,9 +386,9 @@ CARL-GS & high & 5.09 & 4.49 & 7.63 & 231.5 \\
 HAC++$^{e}$ & low & 2.59 & 2.47 & 4.31 & 298.5 \\
 HAC++$^{e}$ & high & 5.34 & 4.45 & 7.36 & 250.5 \\
 \cmidrule(lr){1-6}
-ContextGS$^{c}$\cite{wang2024contextgs} & -- & 5.47 & 19.60 & 18.56 & 242.7 \\
-CompGS$^{c}$\cite{liu2024compgs} & -- & 8.46 & 3.18 & 2.78 & 0.54$^{*}$ \\
-CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & -- & 3.57 & 17.49 & 17.74 & 273.4 \\
+ContextGS$^{c}$\cite{wang2024contextgs} & -- & 5.47 & 16.91 & 17.40 & 260.2 \\
+CompGS$^{c}$\cite{liu2024compgs} & -- & 8.46 & 3.24 & 2.52 & 110.2 \\
+CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & -- & 3.57 & 16.59 & 17.88 & 311.8 \\
 \midrule
 \multicolumn{6}{l}{\textit{NeRF Synthetic}} \\
 \midrule
@@ -398,10 +398,10 @@ CARL-GS$^{b}$（8シーン平均） & high & 1.70 & 0.92 & 1.57 & 345.1 \\
 \end{tabular}
 
 \vspace{2pt}
-{\scriptsize $^{b}$FP8量子化。$^{c}$本研究の環境で実測した参考値（Tanks and Temples: \texttt{truck}・\texttt{train}平均、$\lambda$=0.001；Deep Blending: \texttt{drjohnson}・\texttt{playroom}平均、$\lambda$=0.001）。$^{d}$CAT-3DGSは$\lambda$=0.002。$^{e}$公式実装（FP32）。MBは実際に符号化したビットストリームの大きさ。$^{*}$1ビューあたりのレンダリング時間の逆数の平均（本文参照）。}
+{\scriptsize $^{b}$FP8量子化。$^{c}$本研究の環境で実測した参考値（Tanks and Temples: \texttt{truck}・\texttt{train}平均、$\lambda$=0.001；Deep Blending: \texttt{drjohnson}・\texttt{playroom}平均、$\lambda$=0.001）。$^{d}$CAT-3DGSは$\lambda$=0.002。$^{e}$公式実装（FP32）。MBは実際に符号化したビットストリームの大きさ（参考値は各手法の実装が報告する大きさ）。}
 \end{table}
 
-符号化・復号時間はアンカー数に強く依存し、Tanks and Templesで最も長く、NeRF Syntheticで最も短い。Tanks and Templesでは、CARL-GSの符号化・復号時間は同じ条件で計測したHAC++と同程度であり（高レート点で符号化$7.90$秒対$7.67$秒、復号$13.96$秒対$13.21$秒）、差はいずれの点でも$\pm10\%$以内であった。\texttt{causal\_knn}などの追加による符号化・復号時間の増加は小さい。ContextGSの符号化・復号時間は、Tanks and Templesで$45.21$秒・$42.54$秒、Deep Blendingで$19.60$秒・$18.56$秒であり、CARL-GSより3〜10倍程度長い。CAT-3DGSもDeep Blendingで$17.49$秒・$17.74$秒と長い。ContextGSの階層的な自己回帰モデルは、\texttt{causal\_knn}より多くの逐次的な依存を含むためと考えられるが、実装の最適化の差も影響しうる。CompGSの圧縮・復元時間はCARL-GSと同程度だが、1ビューあたりのレンダリング時間が約2秒と2桁以上遅い。CompGSはアンカーから結合プリミティブをMLPで予測しており、この時間にはその計算も含まれる。
+符号化・復号時間はアンカー数に強く依存し、Tanks and Templesで最も長く、NeRF Syntheticで最も短い。Tanks and Templesでは、CARL-GSの符号化・復号時間は同じ条件で計測したHAC++と同程度であり（高レート点で符号化$7.90$秒対$7.67$秒、復号$13.96$秒対$13.21$秒）、差はいずれの点でも$\pm10\%$以内であった。\texttt{causal\_knn}などの追加による符号化・復号時間の増加は小さい。ContextGSの符号化・復号時間は、Tanks and Templesで$38.16$秒・$36.93$秒、Deep Blendingで$16.91$秒・$17.40$秒であり、CARL-GSの高レート点より2〜5倍程度長い。CAT-3DGSもTanks and Templesで$41.74$秒・$43.41$秒、Deep Blendingで$16.59$秒・$17.88$秒と長い。ContextGSの階層的な自己回帰モデルは、\texttt{causal\_knn}より多くの逐次的な依存を含むためと考えられるが、実装の最適化の差も影響しうる。CompGSの符号化・復号時間はCARL-GSより短いが、レンダリングはTanks and Templesで$37.3$FPS、Deep Blendingで$110.2$FPSと、CARL-GSの2〜6倍程度遅い。CompGSは各視点で可視なアンカーからガウシアンの属性をMLPで予測しており、この計算が描画時間の大半を占める。
 
 \subsection{定性的比較}
 \label{sec:qual-comparison}
@@ -475,7 +475,7 @@ RENO OFF（G-PCC）$^{b}$ & $+18.02\%$ & 0.86 & 13.15 & 26.39 \\
 スケール属性の予測分布は、HAC++・CARL-GSのいずれでも較正がずれており、予測分布の幅が実際のばらつきより狭かった（\ref{sec:calibration}節）。較正のずれは、符号長がその分だけ理論的な下限より長くなっていることを意味する。このずれは両手法に共通しており、本研究が改善した格子特徴とは別に、スケール属性の予測モデルにも改善の余地が残されている。
 
 \subsection{CAT-3DGSとの設計思想の対比}
-CAT-3DGSは、Tanks and Temples・Deep Blendingの高レート点において、CARL-GSよりも小さい伝送サイズを達成している（Tanks and Temples：$6.93$MB対$8.36$MB、Deep Blending：$3.56$MB対$5.09$MB）。一方、PSNRはDeep Blendingでは逆にCARL-GSの方が高く（$30.40$対$30.29$）、Tanks and Templesでもほぼ同水準（$24.38$対$24.41$）である。CARL-GSの\texttt{causal\_knn}が各アンカーにつき$K=8$個の近傍アンカーのみを疎に参照するのに対し、CAT-3DGSは2次元トライプレーン上で空間方向・チャネル方向の双方にわたる密な自己回帰文脈モデルを採用しており、この違いが圧縮率の差につながっていると考えられる。ただしこの優位性は、符号化・復号時間のトレードオフを伴う。CAT-3DGSの符号化・復号時間（Tanks and Temples平均で$36.14$秒・$36.87$秒）は、CARL-GSの同程度サイズの構成（$7.90$秒・$13.96$秒）と比較して数倍長い（\ref{sec:enc-dec-time}節）。
+CAT-3DGSは、Tanks and Temples・Deep Blendingの高レート点において、CARL-GSよりも小さい伝送サイズを達成している（Tanks and Temples：$6.93$MB対$8.36$MB、Deep Blending：$3.56$MB対$5.09$MB）。一方、PSNRはDeep Blendingでは逆にCARL-GSの方が高く（$30.40$対$30.29$）、Tanks and Templesでもほぼ同水準（$24.38$対$24.41$）である。CARL-GSの\texttt{causal\_knn}が各アンカーにつき$K=8$個の近傍アンカーのみを疎に参照するのに対し、CAT-3DGSは2次元トライプレーン上で空間方向・チャネル方向の双方にわたる密な自己回帰文脈モデルを採用しており、この違いが圧縮率の差につながっていると考えられる。ただしこの優位性は、符号化・復号時間のトレードオフを伴う。CAT-3DGSの符号化・復号時間（Tanks and Temples平均で$41.74$秒・$43.41$秒）は、CARL-GSの同程度サイズの構成（$7.90$秒・$13.96$秒）と比較して数倍長い（\ref{sec:enc-dec-time}節）。
 
 \subsection{限界}
 第一に、CAT-3DGSなど一部の手法に対しては、特定のデータセット（Tanks and Templesなど）で本研究の改善が効きにくく、伝送サイズで及ばない動作点がある。第二に、Tanks and Templesでは$\lambda$を変えてもPSNRがほとんど変化せず、HAC++とのPSNRの共通区間が狭いため、BD-Rateは参考値にとどまる。第三に、各機構の寄与の分離はBungeeNeRFの\texttt{rome}の1シーン・各構成1回の学習で行っており（\ref{sec:ablation-summary}節）、寄与の大小関係が他のシーンでも同じかは確認していない。複数のシーン・データセットで各機構の寄与を分離することは今後の課題である。\authortodo{BungeeNeRF・Mip-NeRF360のCARL-GSは距離ゲート追加前のコードで学習している点の扱い（手法の章への追記、または再学習後の差し替え）}

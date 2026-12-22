@@ -1,0 +1,191 @@
+Using /root/.cache/torch_extensions/py37_cu116 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py37_cu116/torchac_backend/build.ninja...
+Building extension module torchac_backend...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Loading extension module torchac_backend...
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/225Reading camera 2/225Reading camera 3/225Reading camera 4/225Reading camera 5/225Reading camera 6/225Reading camera 7/225Reading camera 8/225Reading camera 9/225Reading camera 10/225Reading camera 11/225Reading camera 12/225Reading camera 13/225Reading camera 14/225Reading camera 15/225Reading camera 16/225Reading camera 17/225Reading camera 18/225Reading camera 19/225Reading camera 20/225Reading camera 21/225Reading camera 22/225Reading camera 23/225Reading camera 24/225Reading camera 25/225Reading camera 26/225Reading camera 27/225Reading camera 28/225Reading camera 29/225Reading camera 30/225Reading camera 31/225Reading camera 32/225Reading camera 33/225Reading camera 34/225Reading camera 35/225Reading camera 36/225Reading camera 37/225Reading camera 38/225Reading camera 39/225Reading camera 40/225Reading camera 41/225Reading camera 42/225Reading camera 43/225Reading camera 44/225Reading camera 45/225Reading camera 46/225Reading camera 47/225Reading camera 48/225Reading camera 49/225Reading camera 50/225Reading camera 51/225Reading camera 52/225Reading camera 53/225Reading camera 54/225Reading camera 55/225Reading camera 56/225Reading camera 57/225Reading camera 58/225Reading camera 59/225Reading camera 60/225Reading camera 61/225Reading camera 62/225Reading camera 63/225Reading camera 64/225Reading camera 65/225Reading camera 66/225Reading camera 67/225Reading camera 68/225Reading camera 69/225Reading camera 70/225Reading camera 71/225Reading camera 72/225Reading camera 73/225Reading camera 74/225Reading camera 75/225Reading camera 76/225Reading camera 77/225Reading camera 78/225Reading camera 79/225Reading camera 80/225Reading camera 81/225Reading camera 82/225Reading camera 83/225Reading camera 84/225Reading camera 85/225Reading camera 86/225Reading camera 87/225Reading camera 88/225Reading camera 89/225Reading camera 90/225Reading camera 91/225Reading camera 92/225Reading camera 93/225Reading camera 94/225Reading camera 95/225Reading camera 96/225Reading camera 97/225Reading camera 98/225Reading camera 99/225Reading camera 100/225Reading camera 101/225Reading camera 102/225Reading camera 103/225Reading camera 104/225Reading camera 105/225Reading camera 106/225Reading camera 107/225Reading camera 108/225Reading camera 109/225Reading camera 110/225Reading camera 111/225Reading camera 112/225Reading camera 113/225Reading camera 114/225Reading camera 115/225Reading camera 116/225Reading camera 117/225Reading camera 118/225Reading camera 119/225Reading camera 120/225Reading camera 121/225Reading camera 122/225Reading camera 123/225Reading camera 124/225Reading camera 125/225Reading camera 126/225Reading camera 127/225Reading camera 128/225Reading camera 129/225Reading camera 130/225Reading camera 131/225Reading camera 132/225Reading camera 133/225Reading camera 134/225Reading camera 135/225Reading camera 136/225Reading camera 137/225Reading camera 138/225Reading camera 139/225Reading camera 140/225Reading camera 141/225Reading camera 142/225Reading camera 143/225Reading camera 144/225Reading camera 145/225Reading camera 146/225Reading camera 147/225Reading camera 148/225Reading camera 149/225Reading camera 150/225Reading camera 151/225Reading camera 152/225Reading camera 153/225Reading camera 154/225Reading camera 155/225Reading camera 156/225Reading camera 157/225Reading camera 158/225Reading camera 159/225Reading camera 160/225Reading camera 161/225Reading camera 162/225Reading camera 163/225Reading camera 164/225Reading camera 165/225Reading camera 166/225Reading camera 167/225Reading camera 168/225Reading camera 169/225Reading camera 170/225Reading camera 171/225Reading camera 172/225Reading camera 173/225Reading camera 174/225Reading camera 175/225Reading camera 176/225Reading camera 177/225Reading camera 178/225Reading camera 179/225Reading camera 180/225Reading camera 181/225Reading camera 182/225Reading camera 183/225Reading camera 184/225Reading camera 185/225Reading camera 186/225Reading camera 187/225Reading camera 188/225Reading camera 189/225Reading camera 190/225Reading camera 191/225Reading camera 192/225Reading camera 193/225Reading camera 194/225Reading camera 195/225Reading camera 196/225Reading camera 197/225Reading camera 198/225Reading camera 199/225Reading camera 200/225Reading camera 201/225Reading camera 202/225Reading camera 203/225Reading camera 204/225Reading camera 205/225Reading camera 206/225Reading camera 207/225Reading camera 208/225Reading camera 209/225Reading camera 210/225Reading camera 211/225Reading camera 212/225Reading camera 213/225Reading camera 214/225Reading camera 215/225Reading camera 216/225Reading camera 217/225Reading camera 218/225Reading camera 219/225Reading camera 220/225Reading camera 221/225Reading camera 222/225Reading camera 223/225Reading camera 224/225Reading camera 225/225
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/db/playroom/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([62, 62, 62], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+Encoding time: 1.864819049835205
+encoding time: 15.228168249130249
+codec time: 4.918434143066406
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+Start decoding ...
+Triplane decoding time: 2.7227702140808105
+decoding time: 15.222188234329224
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 15.232134819030762, "dec_wall_s": 15.238582372665405, "fps": 350.7138636490328, "psnr": 30.54594000454607, "psnr_after_roundtrip": 30.54594000454607, "enc_log_total_MB": 2.8464, "bitstream_MB": 2.9706573486328125}
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/225Reading camera 2/225Reading camera 3/225Reading camera 4/225Reading camera 5/225Reading camera 6/225Reading camera 7/225Reading camera 8/225Reading camera 9/225Reading camera 10/225Reading camera 11/225Reading camera 12/225Reading camera 13/225Reading camera 14/225Reading camera 15/225Reading camera 16/225Reading camera 17/225Reading camera 18/225Reading camera 19/225Reading camera 20/225Reading camera 21/225Reading camera 22/225Reading camera 23/225Reading camera 24/225Reading camera 25/225Reading camera 26/225Reading camera 27/225Reading camera 28/225Reading camera 29/225Reading camera 30/225Reading camera 31/225Reading camera 32/225Reading camera 33/225Reading camera 34/225Reading camera 35/225Reading camera 36/225Reading camera 37/225Reading camera 38/225Reading camera 39/225Reading camera 40/225Reading camera 41/225Reading camera 42/225Reading camera 43/225Reading camera 44/225Reading camera 45/225Reading camera 46/225Reading camera 47/225Reading camera 48/225Reading camera 49/225Reading camera 50/225Reading camera 51/225Reading camera 52/225Reading camera 53/225Reading camera 54/225Reading camera 55/225Reading camera 56/225Reading camera 57/225Reading camera 58/225Reading camera 59/225Reading camera 60/225Reading camera 61/225Reading camera 62/225Reading camera 63/225Reading camera 64/225Reading camera 65/225Reading camera 66/225Reading camera 67/225Reading camera 68/225Reading camera 69/225Reading camera 70/225Reading camera 71/225Reading camera 72/225Reading camera 73/225Reading camera 74/225Reading camera 75/225Reading camera 76/225Reading camera 77/225Reading camera 78/225Reading camera 79/225Reading camera 80/225Reading camera 81/225Reading camera 82/225Reading camera 83/225Reading camera 84/225Reading camera 85/225Reading camera 86/225Reading camera 87/225Reading camera 88/225Reading camera 89/225Reading camera 90/225Reading camera 91/225Reading camera 92/225Reading camera 93/225Reading camera 94/225Reading camera 95/225Reading camera 96/225Reading camera 97/225Reading camera 98/225Reading camera 99/225Reading camera 100/225Reading camera 101/225Reading camera 102/225Reading camera 103/225Reading camera 104/225Reading camera 105/225Reading camera 106/225Reading camera 107/225Reading camera 108/225Reading camera 109/225Reading camera 110/225Reading camera 111/225Reading camera 112/225Reading camera 113/225Reading camera 114/225Reading camera 115/225Reading camera 116/225Reading camera 117/225Reading camera 118/225Reading camera 119/225Reading camera 120/225Reading camera 121/225Reading camera 122/225Reading camera 123/225Reading camera 124/225Reading camera 125/225Reading camera 126/225Reading camera 127/225Reading camera 128/225Reading camera 129/225Reading camera 130/225Reading camera 131/225Reading camera 132/225Reading camera 133/225Reading camera 134/225Reading camera 135/225Reading camera 136/225Reading camera 137/225Reading camera 138/225Reading camera 139/225Reading camera 140/225Reading camera 141/225Reading camera 142/225Reading camera 143/225Reading camera 144/225Reading camera 145/225Reading camera 146/225Reading camera 147/225Reading camera 148/225Reading camera 149/225Reading camera 150/225Reading camera 151/225Reading camera 152/225Reading camera 153/225Reading camera 154/225Reading camera 155/225Reading camera 156/225Reading camera 157/225Reading camera 158/225Reading camera 159/225Reading camera 160/225Reading camera 161/225Reading camera 162/225Reading camera 163/225Reading camera 164/225Reading camera 165/225Reading camera 166/225Reading camera 167/225Reading camera 168/225Reading camera 169/225Reading camera 170/225Reading camera 171/225Reading camera 172/225Reading camera 173/225Reading camera 174/225Reading camera 175/225Reading camera 176/225Reading camera 177/225Reading camera 178/225Reading camera 179/225Reading camera 180/225Reading camera 181/225Reading camera 182/225Reading camera 183/225Reading camera 184/225Reading camera 185/225Reading camera 186/225Reading camera 187/225Reading camera 188/225Reading camera 189/225Reading camera 190/225Reading camera 191/225Reading camera 192/225Reading camera 193/225Reading camera 194/225Reading camera 195/225Reading camera 196/225Reading camera 197/225Reading camera 198/225Reading camera 199/225Reading camera 200/225Reading camera 201/225Reading camera 202/225Reading camera 203/225Reading camera 204/225Reading camera 205/225Reading camera 206/225Reading camera 207/225Reading camera 208/225Reading camera 209/225Reading camera 210/225Reading camera 211/225Reading camera 212/225Reading camera 213/225Reading camera 214/225Reading camera 215/225Reading camera 216/225Reading camera 217/225Reading camera 218/225Reading camera 219/225Reading camera 220/225Reading camera 221/225Reading camera 222/225Reading camera 223/225Reading camera 224/225Reading camera 225/225
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/db/playroom/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([62, 62, 62], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+Encoding time: 1.3530802726745605
+encoding time: 12.96714973449707
+codec time: 3.7944180965423584
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+Start decoding ...
+Triplane decoding time: 2.463823080062866
+decoding time: 14.212275266647339
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 12.971749067306519, "dec_wall_s": 14.218817710876465, "fps": 349.883721172729, "psnr": 30.54594000454607, "psnr_after_roundtrip": 30.54594000454607, "enc_log_total_MB": 2.8464, "bitstream_MB": 2.9706573486328125}
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/225Reading camera 2/225Reading camera 3/225Reading camera 4/225Reading camera 5/225Reading camera 6/225Reading camera 7/225Reading camera 8/225Reading camera 9/225Reading camera 10/225Reading camera 11/225Reading camera 12/225Reading camera 13/225Reading camera 14/225Reading camera 15/225Reading camera 16/225Reading camera 17/225Reading camera 18/225Reading camera 19/225Reading camera 20/225Reading camera 21/225Reading camera 22/225Reading camera 23/225Reading camera 24/225Reading camera 25/225Reading camera 26/225Reading camera 27/225Reading camera 28/225Reading camera 29/225Reading camera 30/225Reading camera 31/225Reading camera 32/225Reading camera 33/225Reading camera 34/225Reading camera 35/225Reading camera 36/225Reading camera 37/225Reading camera 38/225Reading camera 39/225Reading camera 40/225Reading camera 41/225Reading camera 42/225Reading camera 43/225Reading camera 44/225Reading camera 45/225Reading camera 46/225Reading camera 47/225Reading camera 48/225Reading camera 49/225Reading camera 50/225Reading camera 51/225Reading camera 52/225Reading camera 53/225Reading camera 54/225Reading camera 55/225Reading camera 56/225Reading camera 57/225Reading camera 58/225Reading camera 59/225Reading camera 60/225Reading camera 61/225Reading camera 62/225Reading camera 63/225Reading camera 64/225Reading camera 65/225Reading camera 66/225Reading camera 67/225Reading camera 68/225Reading camera 69/225Reading camera 70/225Reading camera 71/225Reading camera 72/225Reading camera 73/225Reading camera 74/225Reading camera 75/225Reading camera 76/225Reading camera 77/225Reading camera 78/225Reading camera 79/225Reading camera 80/225Reading camera 81/225Reading camera 82/225Reading camera 83/225Reading camera 84/225Reading camera 85/225Reading camera 86/225Reading camera 87/225Reading camera 88/225Reading camera 89/225Reading camera 90/225Reading camera 91/225Reading camera 92/225Reading camera 93/225Reading camera 94/225Reading camera 95/225Reading camera 96/225Reading camera 97/225Reading camera 98/225Reading camera 99/225Reading camera 100/225Reading camera 101/225Reading camera 102/225Reading camera 103/225Reading camera 104/225Reading camera 105/225Reading camera 106/225Reading camera 107/225Reading camera 108/225Reading camera 109/225Reading camera 110/225Reading camera 111/225Reading camera 112/225Reading camera 113/225Reading camera 114/225Reading camera 115/225Reading camera 116/225Reading camera 117/225Reading camera 118/225Reading camera 119/225Reading camera 120/225Reading camera 121/225Reading camera 122/225Reading camera 123/225Reading camera 124/225Reading camera 125/225Reading camera 126/225Reading camera 127/225Reading camera 128/225Reading camera 129/225Reading camera 130/225Reading camera 131/225Reading camera 132/225Reading camera 133/225Reading camera 134/225Reading camera 135/225Reading camera 136/225Reading camera 137/225Reading camera 138/225Reading camera 139/225Reading camera 140/225Reading camera 141/225Reading camera 142/225Reading camera 143/225Reading camera 144/225Reading camera 145/225Reading camera 146/225Reading camera 147/225Reading camera 148/225Reading camera 149/225Reading camera 150/225Reading camera 151/225Reading camera 152/225Reading camera 153/225Reading camera 154/225Reading camera 155/225Reading camera 156/225Reading camera 157/225Reading camera 158/225Reading camera 159/225Reading camera 160/225Reading camera 161/225Reading camera 162/225Reading camera 163/225Reading camera 164/225Reading camera 165/225Reading camera 166/225Reading camera 167/225Reading camera 168/225Reading camera 169/225Reading camera 170/225Reading camera 171/225Reading camera 172/225Reading camera 173/225Reading camera 174/225Reading camera 175/225Reading camera 176/225Reading camera 177/225Reading camera 178/225Reading camera 179/225Reading camera 180/225Reading camera 181/225Reading camera 182/225Reading camera 183/225Reading camera 184/225Reading camera 185/225Reading camera 186/225Reading camera 187/225Reading camera 188/225Reading camera 189/225Reading camera 190/225Reading camera 191/225Reading camera 192/225Reading camera 193/225Reading camera 194/225Reading camera 195/225Reading camera 196/225Reading camera 197/225Reading camera 198/225Reading camera 199/225Reading camera 200/225Reading camera 201/225Reading camera 202/225Reading camera 203/225Reading camera 204/225Reading camera 205/225Reading camera 206/225Reading camera 207/225Reading camera 208/225Reading camera 209/225Reading camera 210/225Reading camera 211/225Reading camera 212/225Reading camera 213/225Reading camera 214/225Reading camera 215/225Reading camera 216/225Reading camera 217/225Reading camera 218/225Reading camera 219/225Reading camera 220/225Reading camera 221/225Reading camera 222/225Reading camera 223/225Reading camera 224/225Reading camera 225/225
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/db/playroom/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([62, 62, 62], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+Encoding time: 1.5613720417022705
+encoding time: 13.459008932113647
+codec time: 4.424042701721191
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+Start decoding ...
+Triplane decoding time: 2.4182097911834717
+decoding time: 14.691879987716675
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 13.463387966156006, "dec_wall_s": 14.69871735572815, "fps": 350.4037761332229, "psnr": 30.54594000454607, "psnr_after_roundtrip": 30.54594000454607, "enc_log_total_MB": 2.8464, "bitstream_MB": 2.9706573486328125}
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/225Reading camera 2/225Reading camera 3/225Reading camera 4/225Reading camera 5/225Reading camera 6/225Reading camera 7/225Reading camera 8/225Reading camera 9/225Reading camera 10/225Reading camera 11/225Reading camera 12/225Reading camera 13/225Reading camera 14/225Reading camera 15/225Reading camera 16/225Reading camera 17/225Reading camera 18/225Reading camera 19/225Reading camera 20/225Reading camera 21/225Reading camera 22/225Reading camera 23/225Reading camera 24/225Reading camera 25/225Reading camera 26/225Reading camera 27/225Reading camera 28/225Reading camera 29/225Reading camera 30/225Reading camera 31/225Reading camera 32/225Reading camera 33/225Reading camera 34/225Reading camera 35/225Reading camera 36/225Reading camera 37/225Reading camera 38/225Reading camera 39/225Reading camera 40/225Reading camera 41/225Reading camera 42/225Reading camera 43/225Reading camera 44/225Reading camera 45/225Reading camera 46/225Reading camera 47/225Reading camera 48/225Reading camera 49/225Reading camera 50/225Reading camera 51/225Reading camera 52/225Reading camera 53/225Reading camera 54/225Reading camera 55/225Reading camera 56/225Reading camera 57/225Reading camera 58/225Reading camera 59/225Reading camera 60/225Reading camera 61/225Reading camera 62/225Reading camera 63/225Reading camera 64/225Reading camera 65/225Reading camera 66/225Reading camera 67/225Reading camera 68/225Reading camera 69/225Reading camera 70/225Reading camera 71/225Reading camera 72/225Reading camera 73/225Reading camera 74/225Reading camera 75/225Reading camera 76/225Reading camera 77/225Reading camera 78/225Reading camera 79/225Reading camera 80/225Reading camera 81/225Reading camera 82/225Reading camera 83/225Reading camera 84/225Reading camera 85/225Reading camera 86/225Reading camera 87/225Reading camera 88/225Reading camera 89/225Reading camera 90/225Reading camera 91/225Reading camera 92/225Reading camera 93/225Reading camera 94/225Reading camera 95/225Reading camera 96/225Reading camera 97/225Reading camera 98/225Reading camera 99/225Reading camera 100/225Reading camera 101/225Reading camera 102/225Reading camera 103/225Reading camera 104/225Reading camera 105/225Reading camera 106/225Reading camera 107/225Reading camera 108/225Reading camera 109/225Reading camera 110/225Reading camera 111/225Reading camera 112/225Reading camera 113/225Reading camera 114/225Reading camera 115/225Reading camera 116/225Reading camera 117/225Reading camera 118/225Reading camera 119/225Reading camera 120/225Reading camera 121/225Reading camera 122/225Reading camera 123/225Reading camera 124/225Reading camera 125/225Reading camera 126/225Reading camera 127/225Reading camera 128/225Reading camera 129/225Reading camera 130/225Reading camera 131/225Reading camera 132/225Reading camera 133/225Reading camera 134/225Reading camera 135/225Reading camera 136/225Reading camera 137/225Reading camera 138/225Reading camera 139/225Reading camera 140/225Reading camera 141/225Reading camera 142/225Reading camera 143/225Reading camera 144/225Reading camera 145/225Reading camera 146/225Reading camera 147/225Reading camera 148/225Reading camera 149/225Reading camera 150/225Reading camera 151/225Reading camera 152/225Reading camera 153/225Reading camera 154/225Reading camera 155/225Reading camera 156/225Reading camera 157/225Reading camera 158/225Reading camera 159/225Reading camera 160/225Reading camera 161/225Reading camera 162/225Reading camera 163/225Reading camera 164/225Reading camera 165/225Reading camera 166/225Reading camera 167/225Reading camera 168/225Reading camera 169/225Reading camera 170/225Reading camera 171/225Reading camera 172/225Reading camera 173/225Reading camera 174/225Reading camera 175/225Reading camera 176/225Reading camera 177/225Reading camera 178/225Reading camera 179/225Reading camera 180/225Reading camera 181/225Reading camera 182/225Reading camera 183/225Reading camera 184/225Reading camera 185/225Reading camera 186/225Reading camera 187/225Reading camera 188/225Reading camera 189/225Reading camera 190/225Reading camera 191/225Reading camera 192/225Reading camera 193/225Reading camera 194/225Reading camera 195/225Reading camera 196/225Reading camera 197/225Reading camera 198/225Reading camera 199/225Reading camera 200/225Reading camera 201/225Reading camera 202/225Reading camera 203/225Reading camera 204/225Reading camera 205/225Reading camera 206/225Reading camera 207/225Reading camera 208/225Reading camera 209/225Reading camera 210/225Reading camera 211/225Reading camera 212/225Reading camera 213/225Reading camera 214/225Reading camera 215/225Reading camera 216/225Reading camera 217/225Reading camera 218/225Reading camera 219/225Reading camera 220/225Reading camera 221/225Reading camera 222/225Reading camera 223/225Reading camera 224/225Reading camera 225/225
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/db/playroom/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([62, 62, 62], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+0 torch.Size([72, 62, 62]) torch.Size([72, 62, 62]) torch.Size([72, 62, 62])
+1 torch.Size([72, 124, 124]) torch.Size([72, 124, 124]) torch.Size([72, 124, 124])
+Encoding time: 1.631223201751709
+encoding time: 13.64371633529663
+codec time: 4.447428464889526
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+# param of all MLP: 0.11076M
+Size of all MLP(32bit): 0.44304MB
+Start decoding ...
+Triplane decoding time: 2.4175825119018555
+decoding time: 15.106475353240967
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 13.64911937713623, "dec_wall_s": 15.112820625305176, "fps": 350.2160371844471, "psnr": 30.54594000454607, "psnr_after_roundtrip": 30.54594000454607, "enc_log_total_MB": 2.8464, "bitstream_MB": 2.9706573486328125}
+/workspace/CAT-3DGS/scene/attribute.py:24: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  self.resolution = nn.Parameter(torch.tensor(args['kplanes_config']['resolution']), requires_grad=False)
+/opt/conda/envs/cat3dgs_env/lib/python3.7/site-packages/torch/nn/modules/module.py:1130: UserWarning: concrete shape for linear input & weight are required to decompose into matmul + bias (Triggered internally at  /opt/conda/conda-bld/pytorch_1659484801627/work/torch/csrc/jit/codegen/cuda/graph_fuser.cpp:2076.)
+  return forward_call(*input, **kwargs)
+/workspace/CAT-3DGS/scene/triplane.py:294: UserWarning: FALLBACK path has been taken inside: runCudaFusionGroup. This is an indication that codegen Failed for some reason.
+To debug try disable codegen fallback path via setting the env variable `export PYTORCH_NVFUSER_DISABLE=fallback`
+ (Triggered internally at  /opt/conda/conda-bld/pytorch_1659484801627/work/torch/csrc/jit/codegen/cuda/manager.cpp:329.)
+  rate_y2, _, _ = compute_rate(flat_latent2, raw_proba_param2)
+/workspace/CAT-3DGS/scene/gaussian_model.py:1758: UserWarning: floor_divide is deprecated, and will be removed in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values.
+To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor'). (Triggered internally at  /opt/conda/conda-bld/pytorch_1659484801627/work/aten/src/ATen/native/BinaryOps.cpp:594.)
+  w_grid, self.feature_net.attribute_net.grid.output_dim
+/workspace/CAT-3DGS/scene/gaussian_model.py:1775: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
+  start_y = (index_coding - w_grid) // x_delta + 1
+/workspace/CAT-3DGS/scene/gaussian_model.py:1887: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
+  start_y = (index_coding - w_grid) // x_delta + 1
+/workspace/CAT-3DGS/scene/gaussian_model.py:1987: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
+  start_y = (index_coding - w_grid) // x_delta + 1
+{
+ "enc_wall_s": 13.463387966156006,
+ "dec_wall_s": 14.69871735572815,
+ "fps": 350.2160371844471,
+ "psnr": 30.54594000454607,
+ "enc_log_total_MB": 2.8464,
+ "bitstream_MB": 2.9706573486328125
+} gpu_shared: False

@@ -1,0 +1,191 @@
+Using /root/.cache/torch_extensions/py37_cu116 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py37_cu116/torchac_backend/build.ninja...
+Building extension module torchac_backend...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Loading extension module torchac_backend...
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/251Reading camera 2/251Reading camera 3/251Reading camera 4/251Reading camera 5/251Reading camera 6/251Reading camera 7/251Reading camera 8/251Reading camera 9/251Reading camera 10/251Reading camera 11/251Reading camera 12/251Reading camera 13/251Reading camera 14/251Reading camera 15/251Reading camera 16/251Reading camera 17/251Reading camera 18/251Reading camera 19/251Reading camera 20/251Reading camera 21/251Reading camera 22/251Reading camera 23/251Reading camera 24/251Reading camera 25/251Reading camera 26/251Reading camera 27/251Reading camera 28/251Reading camera 29/251Reading camera 30/251Reading camera 31/251Reading camera 32/251Reading camera 33/251Reading camera 34/251Reading camera 35/251Reading camera 36/251Reading camera 37/251Reading camera 38/251Reading camera 39/251Reading camera 40/251Reading camera 41/251Reading camera 42/251Reading camera 43/251Reading camera 44/251Reading camera 45/251Reading camera 46/251Reading camera 47/251Reading camera 48/251Reading camera 49/251Reading camera 50/251Reading camera 51/251Reading camera 52/251Reading camera 53/251Reading camera 54/251Reading camera 55/251Reading camera 56/251Reading camera 57/251Reading camera 58/251Reading camera 59/251Reading camera 60/251Reading camera 61/251Reading camera 62/251Reading camera 63/251Reading camera 64/251Reading camera 65/251Reading camera 66/251Reading camera 67/251Reading camera 68/251Reading camera 69/251Reading camera 70/251Reading camera 71/251Reading camera 72/251Reading camera 73/251Reading camera 74/251Reading camera 75/251Reading camera 76/251Reading camera 77/251Reading camera 78/251Reading camera 79/251Reading camera 80/251Reading camera 81/251Reading camera 82/251Reading camera 83/251Reading camera 84/251Reading camera 85/251Reading camera 86/251Reading camera 87/251Reading camera 88/251Reading camera 89/251Reading camera 90/251Reading camera 91/251Reading camera 92/251Reading camera 93/251Reading camera 94/251Reading camera 95/251Reading camera 96/251Reading camera 97/251Reading camera 98/251Reading camera 99/251Reading camera 100/251Reading camera 101/251Reading camera 102/251Reading camera 103/251Reading camera 104/251Reading camera 105/251Reading camera 106/251Reading camera 107/251Reading camera 108/251Reading camera 109/251Reading camera 110/251Reading camera 111/251Reading camera 112/251Reading camera 113/251Reading camera 114/251Reading camera 115/251Reading camera 116/251Reading camera 117/251Reading camera 118/251Reading camera 119/251Reading camera 120/251Reading camera 121/251Reading camera 122/251Reading camera 123/251Reading camera 124/251Reading camera 125/251Reading camera 126/251Reading camera 127/251Reading camera 128/251Reading camera 129/251Reading camera 130/251Reading camera 131/251Reading camera 132/251Reading camera 133/251Reading camera 134/251Reading camera 135/251Reading camera 136/251Reading camera 137/251Reading camera 138/251Reading camera 139/251Reading camera 140/251Reading camera 141/251Reading camera 142/251Reading camera 143/251Reading camera 144/251Reading camera 145/251Reading camera 146/251Reading camera 147/251Reading camera 148/251Reading camera 149/251Reading camera 150/251Reading camera 151/251Reading camera 152/251Reading camera 153/251Reading camera 154/251Reading camera 155/251Reading camera 156/251Reading camera 157/251Reading camera 158/251Reading camera 159/251Reading camera 160/251Reading camera 161/251Reading camera 162/251Reading camera 163/251Reading camera 164/251Reading camera 165/251Reading camera 166/251Reading camera 167/251Reading camera 168/251Reading camera 169/251Reading camera 170/251Reading camera 171/251Reading camera 172/251Reading camera 173/251Reading camera 174/251Reading camera 175/251Reading camera 176/251Reading camera 177/251Reading camera 178/251Reading camera 179/251Reading camera 180/251Reading camera 181/251Reading camera 182/251Reading camera 183/251Reading camera 184/251Reading camera 185/251Reading camera 186/251Reading camera 187/251Reading camera 188/251Reading camera 189/251Reading camera 190/251Reading camera 191/251Reading camera 192/251Reading camera 193/251Reading camera 194/251Reading camera 195/251Reading camera 196/251Reading camera 197/251Reading camera 198/251Reading camera 199/251Reading camera 200/251Reading camera 201/251Reading camera 202/251Reading camera 203/251Reading camera 204/251Reading camera 205/251Reading camera 206/251Reading camera 207/251Reading camera 208/251Reading camera 209/251Reading camera 210/251Reading camera 211/251Reading camera 212/251Reading camera 213/251Reading camera 214/251Reading camera 215/251Reading camera 216/251Reading camera 217/251Reading camera 218/251Reading camera 219/251Reading camera 220/251Reading camera 221/251Reading camera 222/251Reading camera 223/251Reading camera 224/251Reading camera 225/251Reading camera 226/251Reading camera 227/251Reading camera 228/251Reading camera 229/251Reading camera 230/251Reading camera 231/251Reading camera 232/251Reading camera 233/251Reading camera 234/251Reading camera 235/251Reading camera 236/251Reading camera 237/251Reading camera 238/251Reading camera 239/251Reading camera 240/251Reading camera 241/251Reading camera 242/251Reading camera 243/251Reading camera 244/251Reading camera 245/251Reading camera 246/251Reading camera 247/251Reading camera 248/251Reading camera 249/251Reading camera 250/251Reading camera 251/251
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/tnt/truck/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([89, 89, 89], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+Encoding time: 3.791832447052002
+encoding time: 50.62506556510925
+codec time: 10.20847773551941
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+Start decoding ...
+Triplane decoding time: 5.184986591339111
+decoding time: 50.503305435180664
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 50.632118225097656, "dec_wall_s": 50.51826000213623, "fps": 182.0529313512879, "psnr": 25.93938034772873, "psnr_after_roundtrip": 25.93938034772873, "enc_log_total_MB": 6.9443, "bitstream_MB": 7.97498893737793}
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/251Reading camera 2/251Reading camera 3/251Reading camera 4/251Reading camera 5/251Reading camera 6/251Reading camera 7/251Reading camera 8/251Reading camera 9/251Reading camera 10/251Reading camera 11/251Reading camera 12/251Reading camera 13/251Reading camera 14/251Reading camera 15/251Reading camera 16/251Reading camera 17/251Reading camera 18/251Reading camera 19/251Reading camera 20/251Reading camera 21/251Reading camera 22/251Reading camera 23/251Reading camera 24/251Reading camera 25/251Reading camera 26/251Reading camera 27/251Reading camera 28/251Reading camera 29/251Reading camera 30/251Reading camera 31/251Reading camera 32/251Reading camera 33/251Reading camera 34/251Reading camera 35/251Reading camera 36/251Reading camera 37/251Reading camera 38/251Reading camera 39/251Reading camera 40/251Reading camera 41/251Reading camera 42/251Reading camera 43/251Reading camera 44/251Reading camera 45/251Reading camera 46/251Reading camera 47/251Reading camera 48/251Reading camera 49/251Reading camera 50/251Reading camera 51/251Reading camera 52/251Reading camera 53/251Reading camera 54/251Reading camera 55/251Reading camera 56/251Reading camera 57/251Reading camera 58/251Reading camera 59/251Reading camera 60/251Reading camera 61/251Reading camera 62/251Reading camera 63/251Reading camera 64/251Reading camera 65/251Reading camera 66/251Reading camera 67/251Reading camera 68/251Reading camera 69/251Reading camera 70/251Reading camera 71/251Reading camera 72/251Reading camera 73/251Reading camera 74/251Reading camera 75/251Reading camera 76/251Reading camera 77/251Reading camera 78/251Reading camera 79/251Reading camera 80/251Reading camera 81/251Reading camera 82/251Reading camera 83/251Reading camera 84/251Reading camera 85/251Reading camera 86/251Reading camera 87/251Reading camera 88/251Reading camera 89/251Reading camera 90/251Reading camera 91/251Reading camera 92/251Reading camera 93/251Reading camera 94/251Reading camera 95/251Reading camera 96/251Reading camera 97/251Reading camera 98/251Reading camera 99/251Reading camera 100/251Reading camera 101/251Reading camera 102/251Reading camera 103/251Reading camera 104/251Reading camera 105/251Reading camera 106/251Reading camera 107/251Reading camera 108/251Reading camera 109/251Reading camera 110/251Reading camera 111/251Reading camera 112/251Reading camera 113/251Reading camera 114/251Reading camera 115/251Reading camera 116/251Reading camera 117/251Reading camera 118/251Reading camera 119/251Reading camera 120/251Reading camera 121/251Reading camera 122/251Reading camera 123/251Reading camera 124/251Reading camera 125/251Reading camera 126/251Reading camera 127/251Reading camera 128/251Reading camera 129/251Reading camera 130/251Reading camera 131/251Reading camera 132/251Reading camera 133/251Reading camera 134/251Reading camera 135/251Reading camera 136/251Reading camera 137/251Reading camera 138/251Reading camera 139/251Reading camera 140/251Reading camera 141/251Reading camera 142/251Reading camera 143/251Reading camera 144/251Reading camera 145/251Reading camera 146/251Reading camera 147/251Reading camera 148/251Reading camera 149/251Reading camera 150/251Reading camera 151/251Reading camera 152/251Reading camera 153/251Reading camera 154/251Reading camera 155/251Reading camera 156/251Reading camera 157/251Reading camera 158/251Reading camera 159/251Reading camera 160/251Reading camera 161/251Reading camera 162/251Reading camera 163/251Reading camera 164/251Reading camera 165/251Reading camera 166/251Reading camera 167/251Reading camera 168/251Reading camera 169/251Reading camera 170/251Reading camera 171/251Reading camera 172/251Reading camera 173/251Reading camera 174/251Reading camera 175/251Reading camera 176/251Reading camera 177/251Reading camera 178/251Reading camera 179/251Reading camera 180/251Reading camera 181/251Reading camera 182/251Reading camera 183/251Reading camera 184/251Reading camera 185/251Reading camera 186/251Reading camera 187/251Reading camera 188/251Reading camera 189/251Reading camera 190/251Reading camera 191/251Reading camera 192/251Reading camera 193/251Reading camera 194/251Reading camera 195/251Reading camera 196/251Reading camera 197/251Reading camera 198/251Reading camera 199/251Reading camera 200/251Reading camera 201/251Reading camera 202/251Reading camera 203/251Reading camera 204/251Reading camera 205/251Reading camera 206/251Reading camera 207/251Reading camera 208/251Reading camera 209/251Reading camera 210/251Reading camera 211/251Reading camera 212/251Reading camera 213/251Reading camera 214/251Reading camera 215/251Reading camera 216/251Reading camera 217/251Reading camera 218/251Reading camera 219/251Reading camera 220/251Reading camera 221/251Reading camera 222/251Reading camera 223/251Reading camera 224/251Reading camera 225/251Reading camera 226/251Reading camera 227/251Reading camera 228/251Reading camera 229/251Reading camera 230/251Reading camera 231/251Reading camera 232/251Reading camera 233/251Reading camera 234/251Reading camera 235/251Reading camera 236/251Reading camera 237/251Reading camera 238/251Reading camera 239/251Reading camera 240/251Reading camera 241/251Reading camera 242/251Reading camera 243/251Reading camera 244/251Reading camera 245/251Reading camera 246/251Reading camera 247/251Reading camera 248/251Reading camera 249/251Reading camera 250/251Reading camera 251/251
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/tnt/truck/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([89, 89, 89], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+Encoding time: 3.1658904552459717
+encoding time: 45.85395288467407
+codec time: 8.444661378860474
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+Start decoding ...
+Triplane decoding time: 4.987562656402588
+decoding time: 48.45232534408569
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 45.86216139793396, "dec_wall_s": 48.46767711639404, "fps": 181.97774735340056, "psnr": 25.93938034772873, "psnr_after_roundtrip": 25.93938034772873, "enc_log_total_MB": 6.9443, "bitstream_MB": 7.97498893737793}
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/251Reading camera 2/251Reading camera 3/251Reading camera 4/251Reading camera 5/251Reading camera 6/251Reading camera 7/251Reading camera 8/251Reading camera 9/251Reading camera 10/251Reading camera 11/251Reading camera 12/251Reading camera 13/251Reading camera 14/251Reading camera 15/251Reading camera 16/251Reading camera 17/251Reading camera 18/251Reading camera 19/251Reading camera 20/251Reading camera 21/251Reading camera 22/251Reading camera 23/251Reading camera 24/251Reading camera 25/251Reading camera 26/251Reading camera 27/251Reading camera 28/251Reading camera 29/251Reading camera 30/251Reading camera 31/251Reading camera 32/251Reading camera 33/251Reading camera 34/251Reading camera 35/251Reading camera 36/251Reading camera 37/251Reading camera 38/251Reading camera 39/251Reading camera 40/251Reading camera 41/251Reading camera 42/251Reading camera 43/251Reading camera 44/251Reading camera 45/251Reading camera 46/251Reading camera 47/251Reading camera 48/251Reading camera 49/251Reading camera 50/251Reading camera 51/251Reading camera 52/251Reading camera 53/251Reading camera 54/251Reading camera 55/251Reading camera 56/251Reading camera 57/251Reading camera 58/251Reading camera 59/251Reading camera 60/251Reading camera 61/251Reading camera 62/251Reading camera 63/251Reading camera 64/251Reading camera 65/251Reading camera 66/251Reading camera 67/251Reading camera 68/251Reading camera 69/251Reading camera 70/251Reading camera 71/251Reading camera 72/251Reading camera 73/251Reading camera 74/251Reading camera 75/251Reading camera 76/251Reading camera 77/251Reading camera 78/251Reading camera 79/251Reading camera 80/251Reading camera 81/251Reading camera 82/251Reading camera 83/251Reading camera 84/251Reading camera 85/251Reading camera 86/251Reading camera 87/251Reading camera 88/251Reading camera 89/251Reading camera 90/251Reading camera 91/251Reading camera 92/251Reading camera 93/251Reading camera 94/251Reading camera 95/251Reading camera 96/251Reading camera 97/251Reading camera 98/251Reading camera 99/251Reading camera 100/251Reading camera 101/251Reading camera 102/251Reading camera 103/251Reading camera 104/251Reading camera 105/251Reading camera 106/251Reading camera 107/251Reading camera 108/251Reading camera 109/251Reading camera 110/251Reading camera 111/251Reading camera 112/251Reading camera 113/251Reading camera 114/251Reading camera 115/251Reading camera 116/251Reading camera 117/251Reading camera 118/251Reading camera 119/251Reading camera 120/251Reading camera 121/251Reading camera 122/251Reading camera 123/251Reading camera 124/251Reading camera 125/251Reading camera 126/251Reading camera 127/251Reading camera 128/251Reading camera 129/251Reading camera 130/251Reading camera 131/251Reading camera 132/251Reading camera 133/251Reading camera 134/251Reading camera 135/251Reading camera 136/251Reading camera 137/251Reading camera 138/251Reading camera 139/251Reading camera 140/251Reading camera 141/251Reading camera 142/251Reading camera 143/251Reading camera 144/251Reading camera 145/251Reading camera 146/251Reading camera 147/251Reading camera 148/251Reading camera 149/251Reading camera 150/251Reading camera 151/251Reading camera 152/251Reading camera 153/251Reading camera 154/251Reading camera 155/251Reading camera 156/251Reading camera 157/251Reading camera 158/251Reading camera 159/251Reading camera 160/251Reading camera 161/251Reading camera 162/251Reading camera 163/251Reading camera 164/251Reading camera 165/251Reading camera 166/251Reading camera 167/251Reading camera 168/251Reading camera 169/251Reading camera 170/251Reading camera 171/251Reading camera 172/251Reading camera 173/251Reading camera 174/251Reading camera 175/251Reading camera 176/251Reading camera 177/251Reading camera 178/251Reading camera 179/251Reading camera 180/251Reading camera 181/251Reading camera 182/251Reading camera 183/251Reading camera 184/251Reading camera 185/251Reading camera 186/251Reading camera 187/251Reading camera 188/251Reading camera 189/251Reading camera 190/251Reading camera 191/251Reading camera 192/251Reading camera 193/251Reading camera 194/251Reading camera 195/251Reading camera 196/251Reading camera 197/251Reading camera 198/251Reading camera 199/251Reading camera 200/251Reading camera 201/251Reading camera 202/251Reading camera 203/251Reading camera 204/251Reading camera 205/251Reading camera 206/251Reading camera 207/251Reading camera 208/251Reading camera 209/251Reading camera 210/251Reading camera 211/251Reading camera 212/251Reading camera 213/251Reading camera 214/251Reading camera 215/251Reading camera 216/251Reading camera 217/251Reading camera 218/251Reading camera 219/251Reading camera 220/251Reading camera 221/251Reading camera 222/251Reading camera 223/251Reading camera 224/251Reading camera 225/251Reading camera 226/251Reading camera 227/251Reading camera 228/251Reading camera 229/251Reading camera 230/251Reading camera 231/251Reading camera 232/251Reading camera 233/251Reading camera 234/251Reading camera 235/251Reading camera 236/251Reading camera 237/251Reading camera 238/251Reading camera 239/251Reading camera 240/251Reading camera 241/251Reading camera 242/251Reading camera 243/251Reading camera 244/251Reading camera 245/251Reading camera 246/251Reading camera 247/251Reading camera 248/251Reading camera 249/251Reading camera 250/251Reading camera 251/251
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/tnt/truck/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([89, 89, 89], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+Encoding time: 3.1726675033569336
+encoding time: 44.55450773239136
+codec time: 7.6451735496521
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+Start decoding ...
+Triplane decoding time: 5.418354272842407
+decoding time: 47.983322858810425
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 44.56279444694519, "dec_wall_s": 47.99885272979736, "fps": 181.31606730293527, "psnr": 25.93938034772873, "psnr_after_roundtrip": 25.93938034772873, "enc_log_total_MB": 6.9443, "bitstream_MB": 7.97498893737793}
+self.update_init_factor 16
+Loading trained model at iteration 40000
+Reading camera 1/251Reading camera 2/251Reading camera 3/251Reading camera 4/251Reading camera 5/251Reading camera 6/251Reading camera 7/251Reading camera 8/251Reading camera 9/251Reading camera 10/251Reading camera 11/251Reading camera 12/251Reading camera 13/251Reading camera 14/251Reading camera 15/251Reading camera 16/251Reading camera 17/251Reading camera 18/251Reading camera 19/251Reading camera 20/251Reading camera 21/251Reading camera 22/251Reading camera 23/251Reading camera 24/251Reading camera 25/251Reading camera 26/251Reading camera 27/251Reading camera 28/251Reading camera 29/251Reading camera 30/251Reading camera 31/251Reading camera 32/251Reading camera 33/251Reading camera 34/251Reading camera 35/251Reading camera 36/251Reading camera 37/251Reading camera 38/251Reading camera 39/251Reading camera 40/251Reading camera 41/251Reading camera 42/251Reading camera 43/251Reading camera 44/251Reading camera 45/251Reading camera 46/251Reading camera 47/251Reading camera 48/251Reading camera 49/251Reading camera 50/251Reading camera 51/251Reading camera 52/251Reading camera 53/251Reading camera 54/251Reading camera 55/251Reading camera 56/251Reading camera 57/251Reading camera 58/251Reading camera 59/251Reading camera 60/251Reading camera 61/251Reading camera 62/251Reading camera 63/251Reading camera 64/251Reading camera 65/251Reading camera 66/251Reading camera 67/251Reading camera 68/251Reading camera 69/251Reading camera 70/251Reading camera 71/251Reading camera 72/251Reading camera 73/251Reading camera 74/251Reading camera 75/251Reading camera 76/251Reading camera 77/251Reading camera 78/251Reading camera 79/251Reading camera 80/251Reading camera 81/251Reading camera 82/251Reading camera 83/251Reading camera 84/251Reading camera 85/251Reading camera 86/251Reading camera 87/251Reading camera 88/251Reading camera 89/251Reading camera 90/251Reading camera 91/251Reading camera 92/251Reading camera 93/251Reading camera 94/251Reading camera 95/251Reading camera 96/251Reading camera 97/251Reading camera 98/251Reading camera 99/251Reading camera 100/251Reading camera 101/251Reading camera 102/251Reading camera 103/251Reading camera 104/251Reading camera 105/251Reading camera 106/251Reading camera 107/251Reading camera 108/251Reading camera 109/251Reading camera 110/251Reading camera 111/251Reading camera 112/251Reading camera 113/251Reading camera 114/251Reading camera 115/251Reading camera 116/251Reading camera 117/251Reading camera 118/251Reading camera 119/251Reading camera 120/251Reading camera 121/251Reading camera 122/251Reading camera 123/251Reading camera 124/251Reading camera 125/251Reading camera 126/251Reading camera 127/251Reading camera 128/251Reading camera 129/251Reading camera 130/251Reading camera 131/251Reading camera 132/251Reading camera 133/251Reading camera 134/251Reading camera 135/251Reading camera 136/251Reading camera 137/251Reading camera 138/251Reading camera 139/251Reading camera 140/251Reading camera 141/251Reading camera 142/251Reading camera 143/251Reading camera 144/251Reading camera 145/251Reading camera 146/251Reading camera 147/251Reading camera 148/251Reading camera 149/251Reading camera 150/251Reading camera 151/251Reading camera 152/251Reading camera 153/251Reading camera 154/251Reading camera 155/251Reading camera 156/251Reading camera 157/251Reading camera 158/251Reading camera 159/251Reading camera 160/251Reading camera 161/251Reading camera 162/251Reading camera 163/251Reading camera 164/251Reading camera 165/251Reading camera 166/251Reading camera 167/251Reading camera 168/251Reading camera 169/251Reading camera 170/251Reading camera 171/251Reading camera 172/251Reading camera 173/251Reading camera 174/251Reading camera 175/251Reading camera 176/251Reading camera 177/251Reading camera 178/251Reading camera 179/251Reading camera 180/251Reading camera 181/251Reading camera 182/251Reading camera 183/251Reading camera 184/251Reading camera 185/251Reading camera 186/251Reading camera 187/251Reading camera 188/251Reading camera 189/251Reading camera 190/251Reading camera 191/251Reading camera 192/251Reading camera 193/251Reading camera 194/251Reading camera 195/251Reading camera 196/251Reading camera 197/251Reading camera 198/251Reading camera 199/251Reading camera 200/251Reading camera 201/251Reading camera 202/251Reading camera 203/251Reading camera 204/251Reading camera 205/251Reading camera 206/251Reading camera 207/251Reading camera 208/251Reading camera 209/251Reading camera 210/251Reading camera 211/251Reading camera 212/251Reading camera 213/251Reading camera 214/251Reading camera 215/251Reading camera 216/251Reading camera 217/251Reading camera 218/251Reading camera 219/251Reading camera 220/251Reading camera 221/251Reading camera 222/251Reading camera 223/251Reading camera 224/251Reading camera 225/251Reading camera 226/251Reading camera 227/251Reading camera 228/251Reading camera 229/251Reading camera 230/251Reading camera 231/251Reading camera 232/251Reading camera 233/251Reading camera 234/251Reading camera 235/251Reading camera 236/251Reading camera 237/251Reading camera 238/251Reading camera 239/251Reading camera 240/251Reading camera 241/251Reading camera 242/251Reading camera 243/251Reading camera 244/251Reading camera 245/251Reading camera 246/251Reading camera 247/251Reading camera 248/251Reading camera 249/251Reading camera 250/251Reading camera 251/251
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+Loading MLP Checkpoints
+/workspace/CAT-3DGS/output_log/tnt/truck/0.002/point_cloud/iteration_40000/checkpoint.pth
+triplance resolution: tensor([89, 89, 89], device='cuda:0')
+feature_dim: 432
+saving mlp checkpoints
+anchor_bound_updated
+Start encoding ...
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+0 torch.Size([72, 89, 89]) torch.Size([72, 89, 89]) torch.Size([72, 89, 89])
+1 torch.Size([72, 178, 178]) torch.Size([72, 178, 178]) torch.Size([72, 178, 178])
+Encoding time: 3.2978761196136475
+encoding time: 44.43207359313965
+codec time: 7.606590986251831
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+# param of all MLP: 0.092402M
+Size of all MLP(32bit): 0.369608MB
+Start decoding ...
+Triplane decoding time: 5.068129062652588
+decoding time: 45.72024917602539
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 44.44137907028198, "dec_wall_s": 45.737205266952515, "fps": 181.5998447730367, "psnr": 25.93938034772873, "psnr_after_roundtrip": 25.93938034772873, "enc_log_total_MB": 6.9443, "bitstream_MB": 7.97498893737793}
+/workspace/CAT-3DGS/scene/attribute.py:24: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  self.resolution = nn.Parameter(torch.tensor(args['kplanes_config']['resolution']), requires_grad=False)
+/opt/conda/envs/cat3dgs_env/lib/python3.7/site-packages/torch/nn/modules/module.py:1130: UserWarning: concrete shape for linear input & weight are required to decompose into matmul + bias (Triggered internally at  /opt/conda/conda-bld/pytorch_1659484801627/work/torch/csrc/jit/codegen/cuda/graph_fuser.cpp:2076.)
+  return forward_call(*input, **kwargs)
+/workspace/CAT-3DGS/scene/triplane.py:294: UserWarning: FALLBACK path has been taken inside: runCudaFusionGroup. This is an indication that codegen Failed for some reason.
+To debug try disable codegen fallback path via setting the env variable `export PYTORCH_NVFUSER_DISABLE=fallback`
+ (Triggered internally at  /opt/conda/conda-bld/pytorch_1659484801627/work/torch/csrc/jit/codegen/cuda/manager.cpp:329.)
+  rate_y2, _, _ = compute_rate(flat_latent2, raw_proba_param2)
+/workspace/CAT-3DGS/scene/gaussian_model.py:1758: UserWarning: floor_divide is deprecated, and will be removed in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values.
+To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor'). (Triggered internally at  /opt/conda/conda-bld/pytorch_1659484801627/work/aten/src/ATen/native/BinaryOps.cpp:594.)
+  w_grid, self.feature_net.attribute_net.grid.output_dim
+/workspace/CAT-3DGS/scene/gaussian_model.py:1775: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
+  start_y = (index_coding - w_grid) // x_delta + 1
+/workspace/CAT-3DGS/scene/gaussian_model.py:1887: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
+  start_y = (index_coding - w_grid) // x_delta + 1
+/workspace/CAT-3DGS/scene/gaussian_model.py:1987: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
+  start_y = (index_coding - w_grid) // x_delta + 1
+{
+ "enc_wall_s": 44.56279444694519,
+ "dec_wall_s": 47.99885272979736,
+ "fps": 181.5998447730367,
+ "psnr": 25.93938034772873,
+ "enc_log_total_MB": 6.9443,
+ "bitstream_MB": 7.97498893737793
+} gpu_shared: False

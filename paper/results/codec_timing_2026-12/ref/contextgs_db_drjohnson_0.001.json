@@ -1,0 +1,67 @@
+{
+ "repo": "contextgs",
+ "model_path": "/workspace/ContextGS/outputs/db/drjohnson_lambda0.001",
+ "n_test_views": 33,
+ "median": {
+  "enc_wall_s": 18.978365421295166,
+  "dec_wall_s": 19.50444269180298,
+  "fps": 210.05466333986172,
+  "psnr": 29.887751550385445,
+  "enc_log_total_MB": 6.2885,
+  "bitstream_MB": 6.304781913757324
+ },
+ "runs": [
+  {
+   "enc_wall_s": 22.3259174823761,
+   "dec_wall_s": 22.01252818107605,
+   "fps": 209.9780475201994,
+   "psnr": 29.887751550385445,
+   "psnr_after_roundtrip": 29.767221797596324,
+   "enc_log_total_MB": 6.2885,
+   "bitstream_MB": 6.304781913757324
+  },
+  {
+   "enc_wall_s": 15.48599910736084,
+   "dec_wall_s": 19.052733182907104,
+   "fps": 209.9213727768344,
+   "psnr": 29.887751550385445,
+   "psnr_after_roundtrip": 29.767221797596324,
+   "enc_log_total_MB": 6.2885,
+   "bitstream_MB": 6.304781913757324
+  },
+  {
+   "enc_wall_s": 18.978365421295166,
+   "dec_wall_s": 19.50444269180298,
+   "fps": 210.51591230931936,
+   "psnr": 29.887751550385445,
+   "psnr_after_roundtrip": 29.767221797596324,
+   "enc_log_total_MB": 6.2885,
+   "bitstream_MB": 6.304781913757324
+  },
+  {
+   "enc_wall_s": 19.29030179977417,
+   "dec_wall_s": 20.30726909637451,
+   "fps": 210.05466333986172,
+   "psnr": 29.887751550385445,
+   "psnr_after_roundtrip": 29.767221797596324,
+   "enc_log_total_MB": 6.2885,
+   "bitstream_MB": 6.304781913757324
+  }
+ ],
+ "extra": {},
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "util_pct": 10,
+  "mem_used_MiB": 77,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "util_pct": 21,
+  "mem_used_MiB": 1811,
+  "other_compute_procs": [
+   "733315, 1726"
+  ]
+ },
+ "gpu_shared": true
+}
