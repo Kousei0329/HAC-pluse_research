@@ -1,0 +1,144 @@
+/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/HAC-plus/paper/scripts/measure_codec_timing.py --repo carl --model_path /workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.005 --out_json results/codec_timing_2026-12/local/carl_nerf_synthetic_lego_0.005.json --repeats 4 --repo_dir /workspace/HAC-plus
+
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+find synthetic nerf, use Channel_CTX_fea_tiny
+Loading trained model at iteration 30000
+Found transforms_train.json file, assuming Blender data set!
+Reading Training Transforms
+Reading Test Transforms
+Loading Training Cameras
+Loading Test Cameras
+[quantize_mlps_] fake-quantized 19 weight matrices in Sequential, Channel_CTX_fea_tiny, CausalKNNContext to 8 bits (per-output-channel scale)
+Start encoding ...
+ninja: no work to do.
+[RENO] compress_reno breakdown (s): setup=0.0002, fog=0.0057, prior=0.0053, fcg=0.0045, target=0.0059, pred_head=0.0022, cdf_prep=0.0052, torchac_enc=0.0071, pack_io=0.0001, total=0.0361
+[DEBUG2 conduct_encoding] hash_feats: -0.7041/0.3556 causal_ctx: -0.6952/0.2924 N_anchor=26818
+[DEBUG conduct_encoding] mean: 0.0618/1.3446 scale: 0.4028/0.3649 prob: 0.4721/4.8634 Q_feat: 1.447316/0.150717 min=0.567186 max=1.728050 feat: -0.0396/1.6056 N=1340900
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0079/0.0134 offsets_for_cond: -0.0004/0.8304 hash_feats_cond: -0.0442/1.1411 feat_context: 0.1945/1.4954
+encoding time: 0.9161717891693115
+codec time: 0.3826580047607422
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0051, fcg=0.0047, target=0.0058, pred_head=0.0019, cdf_prep=0.0049, torchac_dec=0.0098, total=0.0323
+decoding time: 0.8694798946380615
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 0.9167385101318359, "dec_wall_s": 0.8698980808258057, "enc_log_s": 0.9162, "dec_log_s": 0.8695, "fps": 514.9742289137358, "psnr": 33.35942876815796, "enc_log_total_MB": 0.6146, "bitstream_bytes": 389155}
+Start encoding ...
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0054, prior=0.0052, fcg=0.0044, target=0.0058, pred_head=0.0021, cdf_prep=0.0042, torchac_enc=0.0070, pack_io=0.0001, total=0.0343
+[DEBUG2 conduct_encoding] hash_feats: -0.7041/0.3556 causal_ctx: -0.6952/0.2924 N_anchor=26818
+[DEBUG conduct_encoding] mean: 0.0618/1.3446 scale: 0.4028/0.3649 prob: 0.4721/4.8634 Q_feat: 1.447316/0.150717 min=0.567186 max=1.728050 feat: -0.0396/1.6056 N=1340900
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0079/0.0134 offsets_for_cond: -0.0004/0.8304 hash_feats_cond: -0.0442/1.1411 feat_context: 0.1945/1.4954
+encoding time: 0.48278093338012695
+codec time: 0.3810875415802002
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0050, fcg=0.0046, target=0.0058, pred_head=0.0019, cdf_prep=0.0048, torchac_dec=0.0097, total=0.0320
+decoding time: 0.8613581657409668
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 0.48333263397216797, "dec_wall_s": 0.861736536026001, "enc_log_s": 0.4828, "dec_log_s": 0.8614, "fps": 520.8437537412852, "psnr": 33.35942876815796, "enc_log_total_MB": 0.6146, "bitstream_bytes": 389155}
+Start encoding ...
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0054, prior=0.0051, fcg=0.0044, target=0.0058, pred_head=0.0019, cdf_prep=0.0041, torchac_enc=0.0070, pack_io=0.0001, total=0.0341
+[DEBUG2 conduct_encoding] hash_feats: -0.7041/0.3556 causal_ctx: -0.6952/0.2924 N_anchor=26818
+[DEBUG conduct_encoding] mean: 0.0618/1.3446 scale: 0.4028/0.3649 prob: 0.4721/4.8634 Q_feat: 1.447316/0.150717 min=0.567186 max=1.728050 feat: -0.0396/1.6056 N=1340900
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0079/0.0134 offsets_for_cond: -0.0004/0.8304 hash_feats_cond: -0.0442/1.1411 feat_context: 0.1945/1.4954
+encoding time: 0.48555564880371094
+codec time: 0.3826138973236084
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0051, fcg=0.0047, target=0.0058, pred_head=0.0019, cdf_prep=0.0049, torchac_dec=0.0098, total=0.0323
+decoding time: 0.8499183654785156
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 0.48610997200012207, "dec_wall_s": 0.8502001762390137, "enc_log_s": 0.4856, "dec_log_s": 0.8499, "fps": 517.8707186777186, "psnr": 33.35942876815796, "enc_log_total_MB": 0.6146, "bitstream_bytes": 389155}
+Start encoding ...
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0054, prior=0.0052, fcg=0.0044, target=0.0058, pred_head=0.0020, cdf_prep=0.0041, torchac_enc=0.0071, pack_io=0.0001, total=0.0342
+[DEBUG2 conduct_encoding] hash_feats: -0.7041/0.3556 causal_ctx: -0.6952/0.2924 N_anchor=26818
+[DEBUG conduct_encoding] mean: 0.0618/1.3446 scale: 0.4028/0.3649 prob: 0.4721/4.8634 Q_feat: 1.447316/0.150717 min=0.567186 max=1.728050 feat: -0.0396/1.6056 N=1340900
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0079/0.0134 offsets_for_cond: -0.0004/0.8304 hash_feats_cond: -0.0442/1.1411 feat_context: 0.1945/1.4954
+encoding time: 0.4834320545196533
+codec time: 0.38180041313171387
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0050, fcg=0.0047, target=0.0057, pred_head=0.0019, cdf_prep=0.0048, torchac_dec=0.0098, total=0.0321
+decoding time: 0.8575971126556396
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 0.48397135734558105, "dec_wall_s": 0.8579683303833008, "enc_log_s": 0.4834, "dec_log_s": 0.8576, "fps": 515.0929308094982, "psnr": 33.35942876815796, "enc_log_total_MB": 0.6146, "bitstream_bytes": 389155}
+{
+ "enc_wall_s": 0.48397135734558105,
+ "dec_wall_s": 0.8579683303833008,
+ "enc_log_s": 0.4834,
+ "dec_log_s": 0.8576,
+ "fps": 517.8707186777186,
+ "psnr": 33.35942876815796,
+ "enc_log_total_MB": 0.6146
+} gpu_shared: False
+
+/workspace/HAC-plus/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/HAC-plus/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+
+Loading dataset:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading dataset:   0%|          | 0/100 [00:00<?, ?it/s, num=[33m0/100[0m]
+Loading dataset:  10%|█         | 10/100 [00:00<00:02, 33.51it/s, num=[33m10/100[0m]
+Loading dataset:  20%|██        | 20/100 [00:00<00:01, 67.01it/s, num=[33m10/100[0m]
+Loading dataset:  20%|██        | 20/100 [00:00<00:01, 67.01it/s, num=[33m20/100[0m]
+Loading dataset:  30%|███       | 30/100 [00:00<00:01, 48.14it/s, num=[33m20/100[0m]
+Loading dataset:  30%|███       | 30/100 [00:00<00:01, 48.14it/s, num=[33m30/100[0m]
+Loading dataset:  40%|████      | 40/100 [00:00<00:01, 42.40it/s, num=[33m30/100[0m]
+Loading dataset:  40%|████      | 40/100 [00:01<00:01, 42.40it/s, num=[33m40/100[0m]
+Loading dataset:  50%|█████     | 50/100 [00:01<00:01, 39.61it/s, num=[33m40/100[0m]
+Loading dataset:  50%|█████     | 50/100 [00:01<00:01, 39.61it/s, num=[33m50/100[0m]
+Loading dataset:  60%|██████    | 60/100 [00:01<00:01, 38.12it/s, num=[33m50/100[0m]
+Loading dataset:  60%|██████    | 60/100 [00:01<00:01, 38.12it/s, num=[33m60/100[0m]
+Loading dataset:  70%|███████   | 70/100 [00:01<00:00, 37.11it/s, num=[33m60/100[0m]
+Loading dataset:  70%|███████   | 70/100 [00:02<00:00, 37.11it/s, num=[33m70/100[0m]
+Loading dataset:  80%|████████  | 80/100 [00:02<00:00, 36.54it/s, num=[33m70/100[0m]
+Loading dataset:  80%|████████  | 80/100 [00:02<00:00, 36.54it/s, num=[33m80/100[0m]
+Loading dataset:  90%|█████████ | 90/100 [00:02<00:00, 36.13it/s, num=[33m80/100[0m]
+Loading dataset:  90%|█████████ | 90/100 [00:02<00:00, 36.13it/s, num=[33m90/100[0m]
+Loading dataset: 100%|██████████| 100/100 [00:02<00:00, 35.78it/s, num=[33m90/100[0m]
+Loading dataset: 100%|██████████| 100/100 [00:02<00:00, 35.37it/s, num=[33m90/100[0m]
+
+Loading dataset:   0%|          | 0/200 [00:00<?, ?it/s]
+Loading dataset:   0%|          | 0/200 [00:00<?, ?it/s, num=[33m0/200[0m]
+Loading dataset:   5%|▌         | 10/200 [00:00<00:06, 31.25it/s, num=[33m10/200[0m]
+Loading dataset:  10%|█         | 20/200 [00:00<00:02, 62.47it/s, num=[33m10/200[0m]
+Loading dataset:  10%|█         | 20/200 [00:00<00:02, 62.47it/s, num=[33m20/200[0m]
+Loading dataset:  15%|█▌        | 30/200 [00:00<00:03, 46.97it/s, num=[33m20/200[0m]
+Loading dataset:  15%|█▌        | 30/200 [00:00<00:03, 46.97it/s, num=[33m30/200[0m]
+Loading dataset:  20%|██        | 40/200 [00:00<00:03, 41.07it/s, num=[33m30/200[0m]
+Loading dataset:  20%|██        | 40/200 [00:01<00:03, 41.07it/s, num=[33m40/200[0m]
+Loading dataset:  25%|██▌       | 50/200 [00:01<00:03, 38.97it/s, num=[33m40/200[0m]
+Loading dataset:  25%|██▌       | 50/200 [00:01<00:03, 38.97it/s, num=[33m50/200[0m]
+Loading dataset:  30%|███       | 60/200 [00:01<00:03, 37.63it/s, num=[33m50/200[0m]
+Loading dataset:  30%|███       | 60/200 [00:01<00:03, 37.63it/s, num=[33m60/200[0m]
+Loading dataset:  35%|███▌      | 70/200 [00:01<00:03, 36.83it/s, num=[33m60/200[0m]
+Loading dataset:  35%|███▌      | 70/200 [00:02<00:03, 36.83it/s, num=[33m70/200[0m]
+Loading dataset:  40%|████      | 80/200 [00:02<00:03, 36.37it/s, num=[33m70/200[0m]
+Loading dataset:  40%|████      | 80/200 [00:02<00:03, 36.37it/s, num=[33m80/200[0m]
+Loading dataset:  45%|████▌     | 90/200 [00:02<00:03, 36.25it/s, num=[33m80/200[0m]
+Loading dataset:  45%|████▌     | 90/200 [00:02<00:03, 36.25it/s, num=[33m90/200[0m]
+Loading dataset:  50%|█████     | 100/200 [00:02<00:02, 36.22it/s, num=[33m90/200[0m]
+Loading dataset:  50%|█████     | 100/200 [00:02<00:02, 36.22it/s, num=[33m100/200[0m]
+Loading dataset:  55%|█████▌    | 110/200 [00:02<00:02, 36.32it/s, num=[33m100/200[0m]
+Loading dataset:  55%|█████▌    | 110/200 [00:03<00:02, 36.32it/s, num=[33m110/200[0m]
+Loading dataset:  60%|██████    | 120/200 [00:03<00:02, 36.36it/s, num=[33m110/200[0m]
+Loading dataset:  60%|██████    | 120/200 [00:03<00:02, 36.36it/s, num=[33m120/200[0m]
+Loading dataset:  65%|██████▌   | 130/200 [00:03<00:01, 36.26it/s, num=[33m120/200[0m]
+Loading dataset:  65%|██████▌   | 130/200 [00:03<00:01, 36.26it/s, num=[33m130/200[0m]
+Loading dataset:  70%|███████   | 140/200 [00:03<00:01, 36.29it/s, num=[33m130/200[0m]
+Loading dataset:  70%|███████   | 140/200 [00:03<00:01, 36.29it/s, num=[33m140/200[0m]
+Loading dataset:  75%|███████▌  | 150/200 [00:03<00:01, 36.22it/s, num=[33m140/200[0m]
+Loading dataset:  75%|███████▌  | 150/200 [00:04<00:01, 36.22it/s, num=[33m150/200[0m]
+Loading dataset:  80%|████████  | 160/200 [00:04<00:01, 36.12it/s, num=[33m150/200[0m]
+Loading dataset:  80%|████████  | 160/200 [00:04<00:01, 36.12it/s, num=[33m160/200[0m]
+Loading dataset:  85%|████████▌ | 170/200 [00:04<00:00, 35.73it/s, num=[33m160/200[0m]
+Loading dataset:  85%|████████▌ | 170/200 [00:04<00:00, 35.73it/s, num=[33m170/200[0m]
+Loading dataset:  90%|█████████ | 180/200 [00:04<00:00, 35.48it/s, num=[33m170/200[0m]
+Loading dataset:  90%|█████████ | 180/200 [00:05<00:00, 35.48it/s, num=[33m180/200[0m]
+Loading dataset:  95%|█████████▌| 190/200 [00:05<00:00, 35.18it/s, num=[33m180/200[0m]
+Loading dataset:  95%|█████████▌| 190/200 [00:05<00:00, 35.18it/s, num=[33m190/200[0m]
+Loading dataset: 100%|██████████| 200/200 [00:05<00:00, 35.27it/s, num=[33m190/200[0m]
+Loading dataset: 100%|██████████| 200/200 [00:05<00:00, 35.40it/s, num=[33m190/200[0m]

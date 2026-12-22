@@ -355,7 +355,7 @@ BungeeNeRF・Mip-NeRF360でも、INT8量子化はFP32と比べてPSNR・SSIM・L
 
 \subsection{符号化・復号時間の比較}
 \label{sec:enc-dec-time}
-表\ref{tab:enc-dec-time}に、CARL-GSの高レート点（$\lambda=0.001$）・低レート点（$\lambda=0.005$）における符号化・復号時間とレンダリングFPSを示す。量子化対象のネットワークは演算量を変えないため、これらは量子化幅に依存しない。Tanks and Temples・Deep Blendingの符号化・復号時間を報告した既存研究は見当たらなかったため、ContextGS\cite{wang2024contextgs}・CompGS\cite{liu2024compgs}・CAT-3DGS\cite{zhan2025cat3dgs}の公式実装で学習したチェックポイントを、同じGPU・同じ手順で計測した値を参考値として併記する。参考値のFPSには、各手法がアンカーから描画用のガウシアンを生成する計算（可視判定と属性の予測）を含めた。CARL-GS・HAC++の値は、NVIDIA GeForce RTX 4070 Ti SUPER 1枚で計測した。HAC++とTanks and TemplesのCARL-GSは、GPUを他の処理と共有しない状態で計測した。Deep Blending・NeRF SyntheticのCARL-GSは、GPUを他の処理と共有していた可能性のある時期の計測であり、時間・FPSは参考値である。符号化・復号時間は、ビットストリームのディスクへの書き出し・読み込みを含む全体の経過時間である。FPSは、テスト視点の描画（可視アンカーの選別を含む）1枚あたりの時間の逆数であり、最初の5視点を除いて平均した。各チェックポイントで符号化・復号・描画を4回繰り返し、1回目を除いた3回の中央値をとった。CARL-GSはINT8量子化・シーンごとに微調整したRENOを用いた、伝送サイズと同じ構成である。
+表\ref{tab:enc-dec-time}に、CARL-GSの高レート点（$\lambda=0.001$）・低レート点（$\lambda=0.005$）における符号化・復号時間とレンダリングFPSを示す。量子化対象のネットワークは演算量を変えないため、これらは量子化幅に依存しない。Tanks and Temples・Deep Blendingの符号化・復号時間を報告した既存研究は見当たらなかったため、ContextGS\cite{wang2024contextgs}・CompGS\cite{liu2024compgs}・CAT-3DGS\cite{zhan2025cat3dgs}の公式実装で学習したチェックポイントを、同じGPU・同じ手順で計測した値を参考値として併記する。参考値のFPSには、各手法がアンカーから描画用のガウシアンを生成する計算（可視判定と属性の予測）を含めた。CARL-GS・HAC++の値は、NVIDIA GeForce RTX 4070 Ti SUPER 1枚で計測した。Deep Blendingの低レート点のCARL-GSを除く全ての値は、GPUを他の処理と共有しない状態で計測した。Deep Blendingの低レート点のCARL-GSは、GPUを他の処理と共有していた可能性のある時期の計測であり、時間・FPSは参考値である。符号化・復号時間は、ビットストリームのディスクへの書き出し・読み込みを含む全体の経過時間である。FPSは、テスト視点の描画（可視アンカーの選別を含む）1枚あたりの時間の逆数であり、最初の5視点を除いて平均した。各チェックポイントで符号化・復号・描画を4回繰り返し、1回目を除いた3回の中央値をとった。CARL-GSはINT8量子化・シーンごとに微調整したRENOを用いた、伝送サイズと同じ構成である。
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.1}
@@ -372,33 +372,33 @@ BungeeNeRF・Mip-NeRF360でも、INT8量子化はFP32と比べてPSNR・SSIM・L
 \midrule
 CARL-GS & low & 4.27 & 4.47 & 7.90 & 206.0 \\
 CARL-GS & high & 8.36 & 7.90 & 13.96 & 166.1 \\
-HAC++$^{e}$ & low & 4.81 & 4.90 & 8.41 & 209.5 \\
-HAC++$^{e}$ & high & 8.51 & 7.67 & 13.21 & 174.5 \\
+HAC++$^{c}$ & low & 4.81 & 4.90 & 8.41 & 209.5 \\
+HAC++$^{c}$ & high & 8.51 & 7.67 & 13.21 & 174.5 \\
 \cmidrule(lr){1-6}
-ContextGS$^{c}$\cite{wang2024contextgs} & -- & 10.10 & 38.16 & 36.93 & 174.9 \\
-CompGS$^{c}$\cite{liu2024compgs} & -- & 9.46 & 3.67 & 2.88 & 37.3 \\
-CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & -- & 6.55 & 41.74 & 43.41 & 191.2 \\
+ContextGS$^{a}$\cite{wang2024contextgs} & -- & 10.10 & 38.16 & 36.93 & 174.9 \\
+CompGS$^{a}$\cite{liu2024compgs} & -- & 9.46 & 3.67 & 2.88 & 37.3 \\
+CAT-3DGS$^{a,b}$\cite{zhan2025cat3dgs} & -- & 6.55 & 41.74 & 43.41 & 191.2 \\
 \midrule
 \multicolumn{6}{l}{\textit{Deep Blending}} \\
 \midrule
 CARL-GS & low & 2.14 & 2.27 & 4.04 & 266.2 \\
-CARL-GS & high & 5.09 & 4.49 & 7.63 & 231.5 \\
-HAC++$^{e}$ & low & 2.59 & 2.47 & 4.31 & 298.5 \\
-HAC++$^{e}$ & high & 5.34 & 4.45 & 7.36 & 250.5 \\
+CARL-GS & high & 5.09 & 4.51 & 7.68 & 278.3 \\
+HAC++$^{c}$ & low & 2.59 & 2.47 & 4.31 & 298.5 \\
+HAC++$^{c}$ & high & 5.34 & 4.45 & 7.36 & 250.5 \\
 \cmidrule(lr){1-6}
-ContextGS$^{c}$\cite{wang2024contextgs} & -- & 5.47 & 16.91 & 17.40 & 260.2 \\
-CompGS$^{c}$\cite{liu2024compgs} & -- & 8.46 & 3.24 & 2.52 & 110.2 \\
-CAT-3DGS$^{c,d}$\cite{zhan2025cat3dgs} & -- & 3.57 & 16.59 & 17.88 & 311.8 \\
+ContextGS$^{a}$\cite{wang2024contextgs} & -- & 5.47 & 16.91 & 17.40 & 260.2 \\
+CompGS$^{a}$\cite{liu2024compgs} & -- & 8.46 & 3.24 & 2.52 & 110.2 \\
+CAT-3DGS$^{a,b}$\cite{zhan2025cat3dgs} & -- & 3.57 & 16.59 & 17.88 & 311.8 \\
 \midrule
 \multicolumn{6}{l}{\textit{NeRF Synthetic}} \\
 \midrule
-CARL-GS$^{b}$（8シーン平均） & low & 1.00 & 0.36 & 0.60 & 418.7 \\
-CARL-GS$^{b}$（8シーン平均） & high & 1.70 & 0.92 & 1.57 & 345.1 \\
+CARL-GS（8シーン平均） & low & 0.50 & 0.35 & 0.62 & 583.3 \\
+CARL-GS（8シーン平均） & high & 1.19 & 0.92 & 1.51 & 450.3 \\
 \bottomrule
 \end{tabular}
 
 \vspace{2pt}
-{\scriptsize $^{b}$FP8量子化。$^{c}$本研究の環境で実測した参考値（Tanks and Temples: \texttt{truck}・\texttt{train}平均、$\lambda$=0.001；Deep Blending: \texttt{drjohnson}・\texttt{playroom}平均、$\lambda$=0.001）。$^{d}$CAT-3DGSは$\lambda$=0.002。$^{e}$公式実装（FP32）。MBは実際に符号化したビットストリームの大きさ（参考値は各手法の実装が報告する大きさ）。}
+{\scriptsize $^{a}$本研究の環境で実測した参考値（Tanks and Temples: \texttt{truck}・\texttt{train}平均、$\lambda$=0.001；Deep Blending: \texttt{drjohnson}・\texttt{playroom}平均、$\lambda$=0.001）。$^{b}$CAT-3DGSは$\lambda$=0.002。$^{c}$公式実装（FP32）。MBは実際に符号化したビットストリームの大きさ（参考値は各手法の実装が報告する大きさ）。}
 \end{table}
 
 符号化・復号時間はアンカー数に強く依存し、Tanks and Templesで最も長く、NeRF Syntheticで最も短い。Tanks and Templesでは、CARL-GSの符号化・復号時間は同じ条件で計測したHAC++と同程度であり（高レート点で符号化$7.90$秒対$7.67$秒、復号$13.96$秒対$13.21$秒）、差はいずれの点でも$\pm10\%$以内であった。\texttt{causal\_knn}などの追加による符号化・復号時間の増加は小さい。ContextGSの符号化・復号時間は、Tanks and Templesで$38.16$秒・$36.93$秒、Deep Blendingで$16.91$秒・$17.40$秒であり、CARL-GSの高レート点より2〜5倍程度長い。CAT-3DGSもTanks and Templesで$41.74$秒・$43.41$秒、Deep Blendingで$16.59$秒・$17.88$秒と長い。ContextGSの階層的な自己回帰モデルは、\texttt{causal\_knn}より多くの逐次的な依存を含むためと考えられるが、実装の最適化の差も影響しうる。CompGSの符号化・復号時間はCARL-GSより短いが、レンダリングはTanks and Templesで$37.3$FPS、Deep Blendingで$110.2$FPSと、CARL-GSの2〜6倍程度遅い。CompGSは各視点で可視なアンカーからガウシアンの属性をMLPで予測しており、この計算が描画時間の大半を占める。

@@ -1,0 +1,142 @@
+[
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/db/drjohnson/lambda_0.001",
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/db/drjohnson/lambda_0.005",
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/db/playroom/lambda_0.001",
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/db/playroom/lambda_0.005",
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/chair/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "chair",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/chair/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "chair",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/drums/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "drums",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/drums/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "drums",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/ficus/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "ficus",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/ficus/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "ficus",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/hotdog/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "hotdog",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/hotdog/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "hotdog",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "lego",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "lego",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/materials/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "materials",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/materials/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "materials",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/mic/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "mic",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/mic/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "mic",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/ship/lambda_0.001",
+  "dataset": "nerf_synthetic",
+  "scene": "ship",
+  "lam": "0.001"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/nerf_synthetic/ship/lambda_0.005",
+  "dataset": "nerf_synthetic",
+  "scene": "ship",
+  "lam": "0.005"
+ }
+]

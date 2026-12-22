@@ -1,0 +1,303 @@
+/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/HAC-plus/paper/scripts/measure_codec_timing.py --repo carl --model_path /workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/db/playroom/lambda_0.001 --out_json results/codec_timing_2026-12/local/carl_db_playroom_0.001.json --repeats 4 --repo_dir /workspace/HAC-plus
+
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+Loading trained model at iteration 30000
+
+Reading camera 1/225
+Reading camera 2/225
+Reading camera 3/225
+Reading camera 4/225
+Reading camera 5/225
+Reading camera 6/225
+Reading camera 7/225
+Reading camera 8/225
+Reading camera 9/225
+Reading camera 10/225
+Reading camera 11/225
+Reading camera 12/225
+Reading camera 13/225
+Reading camera 14/225
+Reading camera 15/225
+Reading camera 16/225
+Reading camera 17/225
+Reading camera 18/225
+Reading camera 19/225
+Reading camera 20/225
+Reading camera 21/225
+Reading camera 22/225
+Reading camera 23/225
+Reading camera 24/225
+Reading camera 25/225
+Reading camera 26/225
+Reading camera 27/225
+Reading camera 28/225
+Reading camera 29/225
+Reading camera 30/225
+Reading camera 31/225
+Reading camera 32/225
+Reading camera 33/225
+Reading camera 34/225
+Reading camera 35/225
+Reading camera 36/225
+Reading camera 37/225
+Reading camera 38/225
+Reading camera 39/225
+Reading camera 40/225
+Reading camera 41/225
+Reading camera 42/225
+Reading camera 43/225
+Reading camera 44/225
+Reading camera 45/225
+Reading camera 46/225
+Reading camera 47/225
+Reading camera 48/225
+Reading camera 49/225
+Reading camera 50/225
+Reading camera 51/225
+Reading camera 52/225
+Reading camera 53/225
+Reading camera 54/225
+Reading camera 55/225
+Reading camera 56/225
+Reading camera 57/225
+Reading camera 58/225
+Reading camera 59/225
+Reading camera 60/225
+Reading camera 61/225
+Reading camera 62/225
+Reading camera 63/225
+Reading camera 64/225
+Reading camera 65/225
+Reading camera 66/225
+Reading camera 67/225
+Reading camera 68/225
+Reading camera 69/225
+Reading camera 70/225
+Reading camera 71/225
+Reading camera 72/225
+Reading camera 73/225
+Reading camera 74/225
+Reading camera 75/225
+Reading camera 76/225
+Reading camera 77/225
+Reading camera 78/225
+Reading camera 79/225
+Reading camera 80/225
+Reading camera 81/225
+Reading camera 82/225
+Reading camera 83/225
+Reading camera 84/225
+Reading camera 85/225
+Reading camera 86/225
+Reading camera 87/225
+Reading camera 88/225
+Reading camera 89/225
+Reading camera 90/225
+Reading camera 91/225
+Reading camera 92/225
+Reading camera 93/225
+Reading camera 94/225
+Reading camera 95/225
+Reading camera 96/225
+Reading camera 97/225
+Reading camera 98/225
+Reading camera 99/225
+Reading camera 100/225
+Reading camera 101/225
+Reading camera 102/225
+Reading camera 103/225
+Reading camera 104/225
+Reading camera 105/225
+Reading camera 106/225
+Reading camera 107/225
+Reading camera 108/225
+Reading camera 109/225
+Reading camera 110/225
+Reading camera 111/225
+Reading camera 112/225
+Reading camera 113/225
+Reading camera 114/225
+Reading camera 115/225
+Reading camera 116/225
+Reading camera 117/225
+Reading camera 118/225
+Reading camera 119/225
+Reading camera 120/225
+Reading camera 121/225
+Reading camera 122/225
+Reading camera 123/225
+Reading camera 124/225
+Reading camera 125/225
+Reading camera 126/225
+Reading camera 127/225
+Reading camera 128/225
+Reading camera 129/225
+Reading camera 130/225
+Reading camera 131/225
+Reading camera 132/225
+Reading camera 133/225
+Reading camera 134/225
+Reading camera 135/225
+Reading camera 136/225
+Reading camera 137/225
+Reading camera 138/225
+Reading camera 139/225
+Reading camera 140/225
+Reading camera 141/225
+Reading camera 142/225
+Reading camera 143/225
+Reading camera 144/225
+Reading camera 145/225
+Reading camera 146/225
+Reading camera 147/225
+Reading camera 148/225
+Reading camera 149/225
+Reading camera 150/225
+Reading camera 151/225
+Reading camera 152/225
+Reading camera 153/225
+Reading camera 154/225
+Reading camera 155/225
+Reading camera 156/225
+Reading camera 157/225
+Reading camera 158/225
+Reading camera 159/225
+Reading camera 160/225
+Reading camera 161/225
+Reading camera 162/225
+Reading camera 163/225
+Reading camera 164/225
+Reading camera 165/225
+Reading camera 166/225
+Reading camera 167/225
+Reading camera 168/225
+Reading camera 169/225
+Reading camera 170/225
+Reading camera 171/225
+Reading camera 172/225
+Reading camera 173/225
+Reading camera 174/225
+Reading camera 175/225
+Reading camera 176/225
+Reading camera 177/225
+Reading camera 178/225
+Reading camera 179/225
+Reading camera 180/225
+Reading camera 181/225
+Reading camera 182/225
+Reading camera 183/225
+Reading camera 184/225
+Reading camera 185/225
+Reading camera 186/225
+Reading camera 187/225
+Reading camera 188/225
+Reading camera 189/225
+Reading camera 190/225
+Reading camera 191/225
+Reading camera 192/225
+Reading camera 193/225
+Reading camera 194/225
+Reading camera 195/225
+Reading camera 196/225
+Reading camera 197/225
+Reading camera 198/225
+Reading camera 199/225
+Reading camera 200/225
+Reading camera 201/225
+Reading camera 202/225
+Reading camera 203/225
+Reading camera 204/225
+Reading camera 205/225
+Reading camera 206/225
+Reading camera 207/225
+Reading camera 208/225
+Reading camera 209/225
+Reading camera 210/225
+Reading camera 211/225
+Reading camera 212/225
+Reading camera 213/225
+Reading camera 214/225
+Reading camera 215/225
+Reading camera 216/225
+Reading camera 217/225
+Reading camera 218/225
+Reading camera 219/225
+Reading camera 220/225
+Reading camera 221/225
+Reading camera 222/225
+Reading camera 223/225
+Reading camera 224/225
+Reading camera 225/225
+start fetching data from ply file
+Loading Training Cameras
+Loading Test Cameras
+[quantize_mlps_] fake-quantized 23 weight matrices in Sequential, Channel_CTX_fea, CausalKNNContext to 8 bits (per-output-channel scale)
+Start encoding ...
+ninja: no work to do.
+[RENO] compress_reno breakdown (s): setup=0.0003, fog=0.0075, prior=0.0106, fcg=0.0086, target=0.0137, pred_head=0.0039, cdf_prep=0.0151, torchac_enc=0.0348, pack_io=0.0002, total=0.0947
+[DEBUG2 conduct_encoding] hash_feats: -0.0702/0.6533 causal_ctx: -0.0637/0.6312 N_anchor=149276
+[DEBUG conduct_encoding] mean: -914.7053/1226738.1250 scale: 235.5152/1125651.1250 prob: -1154.8412/1032295.5625 Q_feat: 0.602902/0.159078 min=0.040860 max=1.284258 feat: -0.0509/1.2222 N=7463800
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0424/0.1509 offsets_for_cond: 0.0276/1.4084 hash_feats_cond: -0.0065/1.0255 feat_context: -0.0061/1.1787
+encoding time: 4.281744003295898
+codec time: 3.3767526149749756
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0105, fcg=0.0082, target=0.0136, pred_head=0.0037, cdf_prep=0.0146, torchac_dec=0.0435, total=0.0943
+decoding time: 6.6665730476379395
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 4.282674312591553, "dec_wall_s": 6.669039726257324, "enc_log_s": 4.2817, "dec_log_s": 6.6666, "fps": 321.5042302643556, "psnr": 31.029502671340417, "enc_log_total_MB": 4.2669, "bitstream_bytes": 4008137}
+Start encoding ...
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0072, prior=0.0108, fcg=0.0077, target=0.0136, pred_head=0.0038, cdf_prep=0.0140, torchac_enc=0.0349, pack_io=0.0002, total=0.0925
+[DEBUG2 conduct_encoding] hash_feats: -0.0702/0.6533 causal_ctx: -0.0637/0.6312 N_anchor=149276
+[DEBUG conduct_encoding] mean: -914.7053/1226738.1250 scale: 235.5152/1125651.1250 prob: -1154.8412/1032295.5625 Q_feat: 0.602902/0.159078 min=0.040860 max=1.284258 feat: -0.0509/1.2222 N=7463800
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0424/0.1509 offsets_for_cond: 0.0276/1.4084 hash_feats_cond: -0.0065/1.0255 feat_context: -0.0061/1.1787
+encoding time: 3.866680860519409
+codec time: 3.350107431411743
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0105, fcg=0.0083, target=0.0136, pred_head=0.0037, cdf_prep=0.0146, torchac_dec=0.0435, total=0.0944
+decoding time: 6.666662931442261
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 3.867628812789917, "dec_wall_s": 6.669126510620117, "enc_log_s": 3.8667, "dec_log_s": 6.6667, "fps": 323.69700945398415, "psnr": 31.029502671340417, "enc_log_total_MB": 4.2669, "bitstream_bytes": 4008137}
+Start encoding ...
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0072, prior=0.0106, fcg=0.0076, target=0.0136, pred_head=0.0038, cdf_prep=0.0138, torchac_enc=0.0348, pack_io=0.0002, total=0.0916
+[DEBUG2 conduct_encoding] hash_feats: -0.0702/0.6533 causal_ctx: -0.0637/0.6312 N_anchor=149276
+[DEBUG conduct_encoding] mean: -914.7053/1226738.1250 scale: 235.5152/1125651.1250 prob: -1154.8412/1032295.5625 Q_feat: 0.602902/0.159078 min=0.040860 max=1.284258 feat: -0.0509/1.2222 N=7463800
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0424/0.1509 offsets_for_cond: 0.0276/1.4084 hash_feats_cond: -0.0065/1.0255 feat_context: -0.0061/1.1787
+encoding time: 3.9344875812530518
+codec time: 3.3458707332611084
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0105, fcg=0.0083, target=0.0136, pred_head=0.0037, cdf_prep=0.0146, torchac_dec=0.0435, total=0.0945
+decoding time: 6.6136322021484375
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 3.935492515563965, "dec_wall_s": 6.616100549697876, "enc_log_s": 3.9345, "dec_log_s": 6.6136, "fps": 326.61043587730285, "psnr": 31.029502671340417, "enc_log_total_MB": 4.2669, "bitstream_bytes": 4008137}
+Start encoding ...
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0071, prior=0.0105, fcg=0.0075, target=0.0135, pred_head=0.0037, cdf_prep=0.0139, torchac_enc=0.0348, pack_io=0.0002, total=0.0914
+[DEBUG2 conduct_encoding] hash_feats: -0.0702/0.6533 causal_ctx: -0.0637/0.6312 N_anchor=149276
+[DEBUG conduct_encoding] mean: -914.7053/1226738.1250 scale: 235.5152/1125651.1250 prob: -1154.8412/1032295.5625 Q_feat: 0.602902/0.159078 min=0.040860 max=1.284258 feat: -0.0509/1.2222 N=7463800
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0424/0.1509 offsets_for_cond: 0.0276/1.4084 hash_feats_cond: -0.0065/1.0255 feat_context: -0.0061/1.1787
+encoding time: 3.8899405002593994
+codec time: 3.3524346351623535
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0105, fcg=0.0081, target=0.0136, pred_head=0.0037, cdf_prep=0.0147, torchac_dec=0.0436, total=0.0943
+decoding time: 6.642035484313965
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 3.8909969329833984, "dec_wall_s": 6.64551043510437, "enc_log_s": 3.8899, "dec_log_s": 6.642, "fps": 326.33514228472507, "psnr": 31.029502671340417, "enc_log_total_MB": 4.2669, "bitstream_bytes": 4008137}
+{
+ "enc_wall_s": 3.8909969329833984,
+ "dec_wall_s": 6.64551043510437,
+ "enc_log_s": 3.8899,
+ "dec_log_s": 6.642,
+ "fps": 326.33514228472507,
+ "psnr": 31.029502671340417,
+ "enc_log_total_MB": 4.2669
+} gpu_shared: False
+
+/workspace/HAC-plus/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/HAC-plus/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
