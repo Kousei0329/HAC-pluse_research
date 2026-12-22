@@ -1,20 +1,61 @@
 {
  "tt": {
   "scenes": [
-   "train",
    "truck"
   ],
   "official": {
-   "median_sd": 0.7247100734378232,
-   "median_err": 0.49975816694596453,
-   "median_err_over_sd": 0.7917353090440433,
-   "bits_per_element": 1.831462312644419
+   "median_sd": 0.5229533559812416,
+   "median_err": 0.4396367902204788,
+   "median_err_over_sd": 0.8434242832468432,
+   "bits_per_element": 1.6904675232805746
   },
   "carl": {
-   "median_sd": 0.5797439538029978,
-   "median_err": 0.4313615051597255,
-   "median_err_over_sd": 0.875890653337445,
-   "bits_per_element": 1.5768377389056045
+   "median_sd": 0.3963883968814713,
+   "median_err": 0.3828369640192695,
+   "median_err_over_sd": 0.969707684567156,
+   "bits_per_element": 1.4224358460281799
+  }
+ },
+ "db": {
+  "scenes": [
+   "drjohnson",
+   "playroom"
+  ],
+  "official": {
+   "median_sd": 0.5364888157880078,
+   "median_err": 0.41825795954435885,
+   "median_err_over_sd": 0.8001851021626409,
+   "bits_per_element": 1.45557435689305
+  },
+  "carl": {
+   "median_sd": 0.374607554301821,
+   "median_err": 0.34785549979741526,
+   "median_err_over_sd": 0.9448386013742427,
+   "bits_per_element": 1.1266526712334324
+  }
+ },
+ "nf": {
+  "scenes": [
+   "chair",
+   "drums",
+   "ficus",
+   "hotdog",
+   "lego",
+   "materials",
+   "mic",
+   "ship"
+  ],
+  "official": {
+   "median_sd": 0.6288426047032496,
+   "median_err": 0.4566344535831925,
+   "median_err_over_sd": 0.7866318452340144,
+   "bits_per_element": 1.585186482127149
+  },
+  "carl": {
+   "median_sd": 0.4260456321353437,
+   "median_err": 0.3658143646021086,
+   "median_err_over_sd": 0.9312307490476721,
+   "bits_per_element": 1.1928977782357504
   }
  },
  "bg": {

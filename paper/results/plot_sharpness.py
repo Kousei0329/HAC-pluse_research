@@ -50,7 +50,7 @@ for ax, (ds, name, scenes, o, c) in zip(axes, panels):
                         f"median |err|/Q {so['median_err']:.2f}→{sc['median_err']:.2f}",
             transform=ax.transAxes, fontsize=6.3, color=INK, va="top")
     ax.set_title(f"{name} (n={len(scenes)})", fontsize=8, color=INK)
-    ax.set_xlim(-6, 4); ax.set_xticks([-6, -4, -2, 0, 2, 4])
+    ax.set_xlim(-6, 4); ax.set_ylim(0, 0.45); ax.set_xticks([-6, -4, -2, 0, 2, 4])
     ax.set_xticklabels([f"$2^{{{t}}}$" for t in (-6, -4, -2, 0, 2, 4)])
     ax.set_xlabel("value / Q (log scale)", fontsize=7, color=INK2)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
