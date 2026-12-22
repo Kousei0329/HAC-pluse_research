@@ -24,10 +24,13 @@ def load(repo, ds):
         out[os.path.basename(f)[len(repo) + len(ds) + 2:-5]] = json.load(open(f))
     return out
 
+EXCLUDE = {"tt": {"train"}}
 panels, summary = [], {}
 for ds, name in DS:
     o, c = load("official", ds), load("carl", ds)
-    scenes = sorted(set(o) & set(c))
+    # train (Tanks and Temples) is excluded from the local-information analyses: its CARL-GS
+    # checkpoints use an anchor_rate_weight chosen per lambda, unlike every other scene.
+    scenes = sorted((set(o) & set(c)) - EXCLUDE.get(ds, set()))
     if scenes:
         panels.append((ds, name, scenes, o, c))
 
