@@ -81,7 +81,7 @@ Scaffold-GS\cite{lu2024scaffold}は、アンカーとそこからのオフセッ
 本研究の主な貢献は以下の通りである。
 \begin{itemize}
   \item HAC++の学習済みモデル（5データセット・25シーン）でハッシュグリッドの衝突率を実測し、最高解像度レベルでデータセット平均$80.9$〜$98.8\%$の位置が他の位置と同じエントリを共有していることを示した。この観察を動機として、ハッシュグリッドで失われる局所的な文脈を補う因果的アンカー近傍文脈集約（\texttt{causal\_knn}）と、衝突の多い解像度レベルの寄与を調整する解像度レベルゲーティング（\texttt{LevelSEGate}）、および複数属性FiLM条件付け（\texttt{AnchorCondNorm}）を導入し、復号可能性を保証する構造上の要件を明らかにした。
-  \item 位置符号化への学習型点群コーデックRENOの統合と、エントロピー予測ネットワークのINT8量子化により、コンテキスト強化で増えた側情報を含めた全体の伝送サイズを削減した。RENOは\texttt{truck}シーンでアンカー1個あたりの位置符号長をG-PCCの$11.56$bitから$10.56$bitへ（$-8.6\%$）短縮した。
+  \item 位置符号化への学習型点群コーデックRENOの統合と、エントロピー予測ネットワークのINT8量子化により、コンテキスト強化で増えた側情報を含めた全体の伝送サイズを削減した。RENOは\texttt{rome}シーン（$\lambda=0.003$）でアンカー1個あたりの位置符号長をG-PCCの$20.20$bitから$19.27$bitへ（$-4.6\%$）短縮した。
   \item 本研究の環境で学習したHAC++公式実装を基準として、5データセット全てでBD-Rateが負（Deep Blending $-16.80\%$、NeRF Synthetic $-10.60\%$、BungeeNeRF $-19.51\%$、Mip-NeRF360 $-19.43\%$。Tanks and TemplesはPSNRの共通区間が狭いため参考値）となることを示した。
   \item エントロピーモデルの予測分布と実際の量子化値の分布を、要素あたりの符号長・正規化残差・確率積分変換（PIT）の3つの観点で比較し、CARL-GSの改善が較正の補正ではなく予測の鋭さの向上によるものであること、およびスケール属性の予測分布にはHAC++・CARL-GSに共通する較正のずれが残っていることを示した。
   \item エントロピー予測ネットワークの量子化幅（FP32〜INT2の8通り）を系統的に調査し、8bit前後はレンダリング画質に影響せずサイズを削減する一方、4bit以下では総サイズがむしろ悪化するという非単調な関係とその要因を明らかにした。
@@ -204,7 +204,7 @@ g_\ell = \sigma\big(W_2\,\mathrm{ReLU}(W_1 \mathbf{z} + b_1) + b_2\big)_\ell
 
 \subsection{学習型点群コーデックRENOの統合}
 \label{sec:reno}
-HAC/HAC++はアンカー位置をG-PCCで符号化する。G-PCCは汎用の符号化器であり、3DGSのアンカー分布の統計には適応しない。本研究は、学習型点群コーデックRENO\cite{reno}でアンカー位置を符号化する。事前学習済みのRENOを初期値とし、3DGSの学習中に一定間隔でRENOのパラメータも微調整して、シーンのアンカー分布に適応させる。RENOの寄与は\ref{sec:ablation-summary}節で評価する。
+HAC/HAC++はアンカー位置をG-PCCで符号化する。G-PCCは汎用の符号化器であり、3DGSのアンカー分布の統計には適応しない。本研究は、学習型点群コーデックRENO\cite{reno}でアンカー位置を符号化する。事前学習済みのRENOを初期値とし、3DGSの学習中に一定間隔でRENOのパラメータも微調整して、シーンのアンカー分布に適応させる。さらに、RENOで測ったアンカー1個あたりの位置符号長を、アンカー数に対するレートの価格として学習の損失に加える。RENOの符号長は、どのアンカーを残すかについて微分できない。そこで、一定間隔で測った符号長の指数移動平均を定数とみなし、マスクから求めたアンカー数（ストレートスルー推定で微分可能）に掛け、格子特徴等のレート項と同じ正規化・同じ$\lambda$で損失に加える。これにより、位置の符号化コストに見合わないアンカーを刈り込む方向の勾配がマスクに与えられる。RENOの寄与は\ref{sec:ablation-summary}節で評価する。
 
 \subsection{量子化対象とスキーム}
 \label{sec:quant-target-scheme}
@@ -422,7 +422,7 @@ CARL-GSの改善がコンテキストの改善によるものかを確かめる�
 
 \subsection{アブレーション研究の要約}
 \label{sec:ablation-summary}
-CARL-GSのエントロピーモデルに加えた3つの機構（\texttt{causal\_knn}・\texttt{AnchorCondNorm}・\texttt{LevelSEGate}）の寄与を、BungeeNeRFの\texttt{rome}で分離した。\texttt{rome}は$\lambda$に応じてPSNRが単調に変化し、レート歪み曲線を安定に描けるシーンである。各機構を無効化した構成を、ON（フルモデル）と同じコード・同じ学習設定で5点の$\lambda$について学習し、ONを基準としたBD-Rate（\ref{sec:quant-target-scheme}節と同じ方法）を求めた（表\ref{tab:ablation-summary}）。正の値は、その機構を外すと同じPSNRを得るのにより大きな伝送サイズを要することを示す。各構成のレート歪み曲線を図\ref{fig:ablation-rome}に示す。
+CARL-GSのエントロピーモデルに加えた3つの機構（\texttt{causal\_knn}・\texttt{AnchorCondNorm}・\texttt{LevelSEGate}）とRENOの寄与を、BungeeNeRFの\texttt{rome}で分離した。\texttt{rome}は$\lambda$に応じてPSNRが単調に変化し、レート歪み曲線を安定に描けるシーンである。各機構を無効化した構成を、ON（フルモデル）と同じコード・同じ学習設定で5点の$\lambda$について学習し、ONを基準としたBD-Rate（\ref{sec:quant-target-scheme}節と同じ方法）を求めた（表\ref{tab:ablation-summary}）。正の値は、その機構を外すと同じPSNRを得るのにより大きな伝送サイズを要することを示す。各構成のレート歪み曲線を図\ref{fig:ablation-rome}に示す。
 
 \Figure[t!](topskip=0pt,midskip=5pt,botskip=0pt)[width=0.98\columnwidth]{figures/fig_ablation_rome.pdf}{\texttt{rome}（BungeeNeRF）における機構ごとのアブレーションのレート歪み曲線（INT8、5点の$\lambda$）。括弧内はONを基準としたBD-Rate\label{fig:ablation-rome}}
 
@@ -441,18 +441,19 @@ ON（フルモデル） & -- & -- & 11.21 & 26.40 \\
 \texttt{AnchorCondNorm} OFF & $+8.60\%$ & 0.94 & 11.34 & 26.34 \\
 \texttt{causal\_knn}＋\texttt{AnchorCondNorm} OFF & $+13.09\%$ & 1.04 & 11.15 & 26.39 \\
 \texttt{LevelSEGate} OFF & $+46.10\%$ & 0.76 & 11.55 & 25.86 \\
+RENO OFF（G-PCC）$^{b}$ & $+18.02\%$ & 0.86 & 13.15 & 26.39 \\
 \bottomrule
 \end{tabular}
 
 \vspace{2pt}
-{\scriptsize 全ての構成を同一のコード・同一の学習設定（seed=42）で各1回学習した。$^{a}$$\lambda=0.003$の値。学習中に損失が非有限値となった場合は、同じ設定で学習をやり直した。やり直しが生じなかったのは\texttt{causal\_knn}＋\texttt{AnchorCondNorm} OFFのみであり、\texttt{LevelSEGate} OFFでは5点中3点で生じた。}
+{\scriptsize 全ての構成を同一のコード・同一の学習設定（seed=42）で各1回学習した。$^{a}$$\lambda=0.003$の値。$^{b}$アンカー位置をG-PCCで符号化し、RENOの微調整とアンカー数のレート項（\ref{sec:reno}節）も無効にした構成。学習中に損失が非有限値となった場合は、同じ設定で学習をやり直した。やり直しが生じなかったのは\texttt{causal\_knn}＋\texttt{AnchorCondNorm} OFFのみであり、\texttt{LevelSEGate} OFFでは5点中3点、RENO OFFでは5点中2点で生じた。}
 \end{table*}
 
 \textbf{\texttt{LevelSEGate}：} 無効化した場合の悪化が最も大きく、BD-Rateは$+46.1\%$であった。5点の$\lambda$全てでONのレート歪み曲線を下回り、$\lambda=0.003$ではサイズが$3.0\%$大きく、PSNRが$0.54$dB低い。\texttt{rome}のONは、PSNRを$0.5$dB上げるのに伝送サイズが約$1.5$倍必要であるため、このPSNRの低下が大きなBD-Rateとして現れている。\texttt{LevelSEGate}自体のパラメータは無視できるほど小さく、その寄与は格子特徴等の符号化効率と画質を通じてのみ現れる。
 
 \textbf{\texttt{causal\_knn}・\texttt{AnchorCondNorm}：} 単独で無効化した場合のBD-Rateは、それぞれ$+4.3\%$・$+8.6\%$であった。2機構を同時に無効化すると$+13.1\%$となり、単独の値の和（$12.9\%$）とほぼ等しい。2機構の寄与は互いに重複せず、ほぼ加法的である。一方、\texttt{causal\_knn}は学習時間への影響が大きく、無効化すると学習時間は約半分になる（付録\ref{sec:training-time-rome}）。
 
-\textbf{RENO：} \texttt{truck}シーンの$\lambda=0.003$で、アンカー位置の符号化をRENOからG-PCCに置き換えると（他の設定は同一）、伝送サイズはINT8で$+2.2\%$増えた。位置情報だけを見ると、アンカー1個あたりの符号長はG-PCCで$11.56$bit、RENO（シーンごとに微調整した重み）で$10.56$bitであり、RENOは位置符号長を$8.6\%$短縮した。なお、微調整前の事前学習済みの重みのままでは$12.90$bitとなり、G-PCCより長くなる。RENOの効果は、シーンごとの微調整によって得られている。
+\textbf{RENO：} RENOを無効化した構成（アンカー位置をG-PCCで符号化し、RENOの微調整とアンカー数のレート項も外す）のBD-Rateは$+18.0\%$であった。この値には、位置の符号化方式の差と、学習中のアンカー数のレート項の有無による差の両方が含まれる。符号化方式の差だけを見るため、ONの学習済みモデルのアンカー位置をG-PCCとRENOで符号化し直して比べた（いずれも可逆に復号できることを確認した）。$\lambda=0.003$では、アンカー1個あたりの位置符号長はG-PCCで$20.20$bit、シーンごとに微調整したRENOで$19.27$bitであり（$-4.6\%$）、5点の$\lambda$で$2.1$〜$6.2\%$短い。微調整前の事前学習済みの重みのままでは$25.6$bitとなり、G-PCCより長い。RENOによる位置符号長の短縮は、シーンごとの微調整によって得られている。ただし、\texttt{rome}では位置情報が伝送サイズの$6$〜$11\%$にとどまるため、ONのアンカー位置のビットストリームだけをG-PCCのものに置き換えた場合のBD-Rateは$+0.5\%$である。残りの差は、アンカー数のレート項を外したことによる学習結果の違いと、各構成1回の学習によるばらつきによる。RENO OFFでは、$\lambda=0.003$でアンカー数が$1.6\%$多く、位置以外の伝送サイズが$18.4\%$大きかった。このレート項がアンカー数以外の属性の符号長にどう作用したかは確認していない。
 
 量子化幅については、8bit前後（FP16・FP8・INT8・INT6）はレンダリング画質に一切影響を与えずに伝送サイズを削減する一方、4bit以下（INT4・FP4・INT2）では符号化コストの増大により総伝送サイズがむしろ悪化するという非単調な関係が確認された（付録\ref{sec:quant-sweep}、要因分析は付録\ref{sec:appendix-quant-detail}）。
 \end{CJK}

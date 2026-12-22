@@ -24,6 +24,7 @@ SERIES = [
     ("anchor_cond_norm_OFF", "AnchorCondNorm OFF", "#00b894", "^", "--"),
     ("context_OFF", "causal_knn + AnchorCondNorm OFF", "#8a5cd1", "D", "--"),
     ("levelgate_OFF", "LevelSEGate OFF", "#d6336c", "v", "--"),
+    ("reno_OFF", "RENO OFF (G-PCC)", "#0e9aa7", "P", ":"),
 ]
 
 plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42, "ps.fonttype": 42})
@@ -40,8 +41,9 @@ for key, name, color, marker, ls in SERIES:
 ax.set_xscale("log")
 ax.set_xticks([8, 10, 12, 15, 20])
 ax.set_xticklabels(["8", "10", "12", "15", "20"])
+ax.set_xlim(7.2, 22.5)
 ax.minorticks_off()
-ax.set_ylim(25.6, 27.45)
+ax.set_ylim(25.6, 27.6)
 ax.set_xlabel("Size (MB, log scale)")
 ax.set_ylabel("PSNR (dB)")
 ax.grid(True, color="#e3e3e3", linewidth=0.5)
