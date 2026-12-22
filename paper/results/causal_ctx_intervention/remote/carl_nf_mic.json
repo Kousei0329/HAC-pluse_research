@@ -1,0 +1,83 @@
+{
+ "model_path": "/workspace/outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/mic/lambda_0.003",
+ "code_dir": "/workspace",
+ "conditions": {
+  "true": {
+   "anchor": 0.0236,
+   "feat": 0.0673,
+   "scaling": 0.0253,
+   "offsets": 0.0288,
+   "hash": 0.01,
+   "masks": 0.0089,
+   "MLPs": 0.6903,
+   "Total": 0.8543,
+   "attrs": 0.12140000000000001,
+   "fixed_symbols_MB": {
+    "feat": 0.06733266469166675,
+    "scaling": 0.025306826031725793,
+    "offsets": 0.028823142938557055,
+    "attrs": 0.12146263366194959
+   }
+  },
+  "shuffled": {
+   "anchor": 0.0236,
+   "feat": 0.0773,
+   "scaling": 0.0285,
+   "offsets": 0.029,
+   "hash": 0.01,
+   "masks": 0.0089,
+   "MLPs": 0.6903,
+   "Total": 0.8676,
+   "attrs": 0.1348,
+   "fixed_symbols_MB": {
+    "feat": 0.076699026246042,
+    "scaling": 0.0280896816945775,
+    "offsets": 0.02896598984360759,
+    "attrs": 0.13375469778422708,
+    "feat_vs_true_pct": 13.910576088539162,
+    "attrs_vs_true_pct": 10.12003753886015
+   },
+   "attrs_vs_true_pct": 11.037891268533762
+  },
+  "zero_ctx": {
+   "anchor": 0.0236,
+   "feat": 0.1781,
+   "scaling": 0.0401,
+   "offsets": 0.0317,
+   "hash": 0.01,
+   "masks": 0.0089,
+   "MLPs": 0.6903,
+   "Total": 0.9828,
+   "attrs": 0.2499,
+   "fixed_symbols_MB": {
+    "feat": 0.1843237238208813,
+    "scaling": 0.04197686891188675,
+    "offsets": 0.031880629994771856,
+    "attrs": 0.2581812227275399,
+    "feat_vs_true_pct": 173.75082311823854,
+    "attrs_vs_true_pct": 112.56020468492439
+   },
+   "attrs_vs_true_pct": 105.84843492586491
+  },
+  "no_corr": {
+   "anchor": 0.0236,
+   "feat": 0.3618,
+   "scaling": 0.046,
+   "offsets": 0.0389,
+   "hash": 0.01,
+   "masks": 0.0089,
+   "MLPs": 0.6903,
+   "Total": 1.1796,
+   "attrs": 0.4467,
+   "fixed_symbols_MB": {
+    "feat": 0.39096097053420414,
+    "scaling": 0.05028833570988848,
+    "offsets": 0.039434686356522884,
+    "attrs": 0.4806839926006155,
+    "feat_vs_true_pct": 480.6408707044538,
+    "attrs_vs_true_pct": 295.74639385676244
+   },
+   "attrs_vs_true_pct": 267.95716639209223
+  }
+ }
+}

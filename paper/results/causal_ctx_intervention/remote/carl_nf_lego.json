@@ -1,0 +1,83 @@
+{
+ "model_path": "/workspace/outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.003",
+ "code_dir": "/workspace",
+ "conditions": {
+  "true": {
+   "anchor": 0.0626,
+   "feat": 0.2105,
+   "scaling": 0.0986,
+   "offsets": 0.1164,
+   "hash": 0.0271,
+   "masks": 0.0287,
+   "MLPs": 0.6903,
+   "Total": 1.2343,
+   "attrs": 0.4255,
+   "fixed_symbols_MB": {
+    "feat": 0.2105479596802859,
+    "scaling": 0.09860424362200035,
+    "offsets": 0.11642634567801458,
+    "attrs": 0.4255785489803008
+   }
+  },
+  "shuffled": {
+   "anchor": 0.0626,
+   "feat": 0.2439,
+   "scaling": 0.102,
+   "offsets": 0.1166,
+   "hash": 0.0271,
+   "masks": 0.0287,
+   "MLPs": 0.6903,
+   "Total": 1.2712,
+   "attrs": 0.46249999999999997,
+   "fixed_symbols_MB": {
+    "feat": 0.24410720545798686,
+    "scaling": 0.10138742453148847,
+    "offsets": 0.11665207242586517,
+    "attrs": 0.4621467024153405,
+    "feat_vs_true_pct": 15.939003079706971,
+    "attrs_vs_true_pct": 8.592574396115161
+   },
+   "attrs_vs_true_pct": 8.695652173913038
+  },
+  "zero_ctx": {
+   "anchor": 0.0626,
+   "feat": 0.8712,
+   "scaling": 0.167,
+   "offsets": 0.1791,
+   "hash": 0.0271,
+   "masks": 0.0287,
+   "MLPs": 0.6903,
+   "Total": 2.026,
+   "attrs": 1.2173,
+   "fixed_symbols_MB": {
+    "feat": 0.8581386368691539,
+    "scaling": 0.18290227539473003,
+    "offsets": 0.1810861590114979,
+    "attrs": 1.2221270712753818,
+    "feat_vs_true_pct": 307.5739504539609,
+    "attrs_vs_true_pct": 187.1683909359707
+   },
+   "attrs_vs_true_pct": 186.08695652173915
+  },
+  "no_corr": {
+   "anchor": 0.0626,
+   "feat": 1.0498,
+   "scaling": 0.2165,
+   "offsets": 0.3749,
+   "hash": 0.0271,
+   "masks": 0.0287,
+   "MLPs": 0.6903,
+   "Total": 2.4499,
+   "attrs": 1.6412,
+   "fixed_symbols_MB": {
+    "feat": 1.0558143579561,
+    "scaling": 0.23225713823817742,
+    "offsets": 0.37395575730263986,
+    "attrs": 1.6620272534969174,
+    "feat_vs_true_pct": 401.46026566077353,
+    "attrs_vs_true_pct": 290.53360595339814
+   },
+   "attrs_vs_true_pct": 285.710928319624
+  }
+ }
+}

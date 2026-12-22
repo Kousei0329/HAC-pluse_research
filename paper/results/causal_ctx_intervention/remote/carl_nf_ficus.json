@@ -1,0 +1,83 @@
+{
+ "model_path": "/workspace/outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ficus/lambda_0.003",
+ "code_dir": "/workspace",
+ "conditions": {
+  "true": {
+   "anchor": 0.0334,
+   "feat": 0.124,
+   "scaling": 0.0323,
+   "offsets": 0.0389,
+   "hash": 0.0163,
+   "masks": 0.0136,
+   "MLPs": 0.6903,
+   "Total": 0.9488,
+   "attrs": 0.19519999999999998,
+   "fixed_symbols_MB": {
+    "feat": 0.12396746238469657,
+    "scaling": 0.0323312168865874,
+    "offsets": 0.03886190669925075,
+    "attrs": 0.1951605859705347
+   }
+  },
+  "shuffled": {
+   "anchor": 0.0334,
+   "feat": 0.1529,
+   "scaling": 0.0358,
+   "offsets": 0.0392,
+   "hash": 0.0163,
+   "masks": 0.0136,
+   "MLPs": 0.6903,
+   "Total": 0.9815,
+   "attrs": 0.2279,
+   "fixed_symbols_MB": {
+    "feat": 0.15396606590806433,
+    "scaling": 0.034890893004365195,
+    "offsets": 0.039157377998847165,
+    "attrs": 0.2280143369112767,
+    "feat_vs_true_pct": 24.198771957012323,
+    "attrs_vs_true_pct": 16.834214130563364
+   },
+   "attrs_vs_true_pct": 16.752049180327866
+  },
+  "zero_ctx": {
+   "anchor": 0.0334,
+   "feat": 0.3278,
+   "scaling": 0.0697,
+   "offsets": 0.06,
+   "hash": 0.0163,
+   "masks": 0.0136,
+   "MLPs": 0.6903,
+   "Total": 1.2112,
+   "attrs": 0.45749999999999996,
+   "fixed_symbols_MB": {
+    "feat": 0.3240291766084447,
+    "scaling": 0.07334734979034538,
+    "offsets": 0.06043228198685846,
+    "attrs": 0.4578088083856485,
+    "feat_vs_true_pct": 161.38243888780707,
+    "attrs_vs_true_pct": 134.58056661849147
+   },
+   "attrs_vs_true_pct": 134.375
+  },
+  "no_corr": {
+   "anchor": 0.0334,
+   "feat": 0.6494,
+   "scaling": 0.0988,
+   "offsets": 0.1056,
+   "hash": 0.0163,
+   "masks": 0.0136,
+   "MLPs": 0.6903,
+   "Total": 1.6076,
+   "attrs": 0.8538,
+   "fixed_symbols_MB": {
+    "feat": 0.6601340521278776,
+    "scaling": 0.10320821629151217,
+    "offsets": 0.10684214364028097,
+    "attrs": 0.8701844120596708,
+    "feat_vs_true_pct": 432.5059006849278,
+    "attrs_vs_true_pct": 345.881225316187
+   },
+   "attrs_vs_true_pct": 337.39754098360663
+  }
+ }
+}
