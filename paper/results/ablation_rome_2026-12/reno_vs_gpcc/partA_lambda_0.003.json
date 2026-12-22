@@ -1,0 +1,38 @@
+{
+  "model_path": "outputs/experiments/carl_retrain_bungee_mip360_2026-12/bungeenerf/rome/lambda_0.003",
+  "N_anchors": 422415,
+  "voxel_size": 4.399655153974891e-05,
+  "existing_bitstreams_xyz_gpcc_npz_bytes": 1017737,
+  "reno_adapted_pt_exists": true,
+  "methods": {
+    "gpcc": {
+      "bytes": 1066761,
+      "N_anchors": 422415,
+      "bits_per_anchor": 20.203089378928304,
+      "enc_time_sec": 0.6930217742919922,
+      "dec_time_sec": 0.22286081314086914,
+      "decode_exact_match": true,
+      "decode_max_abs_diff": 0.0
+    },
+    "reno_adapted": {
+      "bytes": 1017677,
+      "N_anchors": 422415,
+      "bits_per_anchor": 19.273501177751736,
+      "enc_time_sec": 1.2294089794158936,
+      "dec_time_sec": 0.8793184757232666,
+      "decode_exact_match": true,
+      "decode_max_abs_diff": 0.0,
+      "matches_existing_bitstreams_xyz_gpcc_npz": false,
+      "existing_bitstreams_xyz_gpcc_npz_bytes": 1017737
+    },
+    "reno_pretrained": {
+      "bytes": 1353303,
+      "N_anchors": 422415,
+      "bits_per_anchor": 25.629828486204325,
+      "enc_time_sec": 0.9854073524475098,
+      "dec_time_sec": 0.9224541187286377,
+      "decode_exact_match": true,
+      "decode_max_abs_diff": 0.0
+    }
+  }
+}

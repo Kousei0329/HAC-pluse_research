@@ -14,5 +14,9 @@
   "anchor_cond_norm_OFF": {
     "bd_rate_pct": 8.6,
     "psnr_overlap_dB": 0.936
+  },
+  "reno_OFF": {
+    "bd_rate_pct": 18.02,
+    "psnr_overlap_dB": 0.861
   }
 }

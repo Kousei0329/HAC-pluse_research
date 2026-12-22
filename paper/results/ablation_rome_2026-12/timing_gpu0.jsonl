@@ -12,3 +12,6 @@
 {"config": "levelgate_OFF", "lam": 0.001, "train_min": 183.01, "eval_min": 0.28}
 {"config": "levelgate_OFF", "lam": 0.005, "train_min": 161.11, "eval_min": 0.28}
 {"config": "levelgate_OFF", "lam": 0.002, "train_min": 177.48, "eval_min": 0.29}
+{"config": "reno_OFF", "lam": 0.003, "train_min": 174.02, "eval_min": 0.04}
+{"config": "reno_OFF", "lam": 0.001, "train_min": 185.89, "eval_min": 0.04}
+{"config": "reno_OFF", "lam": 0.005, "train_min": 168.24, "eval_min": 0.04}

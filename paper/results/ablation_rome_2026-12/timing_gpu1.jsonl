@@ -9,3 +9,4 @@
 {"config": "anchor_cond_norm_OFF", "lam": 0.002, "train_min": 179.33, "eval_min": 0.29}
 {"config": "anchor_cond_norm_OFF", "lam": 0.004, "train_min": 168.75, "eval_min": 0.31}
 {"config": "levelgate_OFF", "lam": 0.004, "train_min": 167.62, "eval_min": 0.29}
+{"config": "reno_OFF", "lam": 0.002, "train_min": 253.94, "eval_min": 0.04}
