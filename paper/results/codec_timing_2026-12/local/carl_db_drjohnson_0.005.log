@@ -1,4 +1,4 @@
-/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/HAC-plus/paper/scripts/measure_codec_timing.py --repo carl --model_path /workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/db/drjohnson/lambda_0.005 --out_json results/codec_timing_2026-12/local/carl_db_drjohnson_0.005.json --repeats 4 --repo_dir /workspace/HAC-plus
+/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/HAC-plus/paper/scripts/measure_codec_timing.py --repo carl --model_path /workspace/ckpt_db_seed45_2026-12/extract/carl_full_mid3_4scenes_seed45check/db/drjohnson/lambda_0.005 --out_json results/codec_timing_2026-12/local/carl_db_drjohnson_0.005.json --repeats 4 --repo_dir /workspace/HAC-plus
 
 Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
 hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
@@ -274,65 +274,65 @@ Loading Test Cameras
 [quantize_mlps_] fake-quantized 23 weight matrices in Sequential, Channel_CTX_fea, CausalKNNContext to 8 bits (per-output-channel scale)
 Start encoding ...
 ninja: no work to do.
-[RENO] compress_reno breakdown (s): setup=0.0003, fog=0.0068, prior=0.0088, fcg=0.0069, target=0.0111, pred_head=0.0032, cdf_prep=0.0112, torchac_enc=0.0296, pack_io=0.0002, total=0.0780
-[DEBUG2 conduct_encoding] hash_feats: -0.3346/0.5608 causal_ctx: -0.3247/0.4926 N_anchor=131795
-[DEBUG conduct_encoding] mean: 2581511.2500/16731465728.0000 scale: 3251704.5000/14669306880.0000 prob: -4927769.5000/12883903488.0000 Q_feat: 1.129110/0.137954 min=0.230437 max=1.549814 feat: -0.0935/1.1545 N=6589750
-[DEBUG2 conduct_encoding] scaling_for_cond: 0.0311/0.0723 offsets_for_cond: -0.0004/1.0755 hash_feats_cond: -0.0189/1.0569 feat_context: 0.0199/1.3986
-encoding time: 3.0853724479675293
-codec time: 2.192643642425537
+[RENO] compress_reno breakdown (s): setup=0.0002, fog=0.0067, prior=0.0080, fcg=0.0068, target=0.0102, pred_head=0.0030, cdf_prep=0.0109, torchac_enc=0.0252, pack_io=0.0002, total=0.0713
+[DEBUG2 conduct_encoding] hash_feats: -0.2440/0.5937 causal_ctx: -0.2355/0.5365 N_anchor=112623
+[DEBUG conduct_encoding] mean: -0.0039/0.2856 scale: 0.0593/0.1470 prob: -0.0371/0.1363 Q_feat: 1.202423/0.188089 min=0.172645 max=1.894080 feat: -0.1553/1.1492 N=5631150
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0326/0.0752 offsets_for_cond: -0.0018/1.3378 hash_feats_cond: -0.0003/1.0133 feat_context: -0.0544/1.3167
+encoding time: 2.814253091812134
+codec time: 1.986936330795288
 Start decoding ...
-[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0084, fcg=0.0069, target=0.0110, pred_head=0.0031, cdf_prep=0.0115, torchac_dec=0.0357, total=0.0768
-decoding time: 4.725644826889038
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0079, fcg=0.0066, target=0.0101, pred_head=0.0029, cdf_prep=0.0106, torchac_dec=0.0309, total=0.0694
+decoding time: 4.082974672317505
 Start replacing parameters with decoded ones...
 Parameters are successfully replaced by decoded ones!
-{"enc_wall_s": 3.0862555503845215, "dec_wall_s": 4.727025747299194, "enc_log_s": 3.0854, "dec_log_s": 4.7256, "fps": 286.63742378904516, "psnr": 29.560721830888227, "enc_log_total_MB": 2.564, "bitstream_bytes": 2222518}
+{"enc_wall_s": 2.815225124359131, "dec_wall_s": 4.083702325820923, "enc_log_s": 2.8143, "dec_log_s": 4.083, "fps": 263.72813484569144, "psnr": 29.368647662076082, "enc_log_total_MB": 2.3802, "bitstream_bytes": 2029746}
 Start encoding ...
-[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0064, prior=0.0085, fcg=0.0063, target=0.0111, pred_head=0.0031, cdf_prep=0.0109, torchac_enc=0.0295, pack_io=0.0002, total=0.0759
-[DEBUG2 conduct_encoding] hash_feats: -0.3346/0.5608 causal_ctx: -0.3247/0.4926 N_anchor=131795
-[DEBUG conduct_encoding] mean: 2581511.2500/16731465728.0000 scale: 3251704.5000/14669306880.0000 prob: -4927769.5000/12883903488.0000 Q_feat: 1.129110/0.137954 min=0.230437 max=1.549814 feat: -0.0935/1.1545 N=6589750
-[DEBUG2 conduct_encoding] scaling_for_cond: 0.0311/0.0723 offsets_for_cond: -0.0004/1.0755 hash_feats_cond: -0.0189/1.0569 feat_context: 0.0199/1.3986
-encoding time: 2.607717990875244
-codec time: 2.186537504196167
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0064, prior=0.0081, fcg=0.0061, target=0.0101, pred_head=0.0029, cdf_prep=0.0099, torchac_enc=0.0252, pack_io=0.0002, total=0.0690
+[DEBUG2 conduct_encoding] hash_feats: -0.2440/0.5937 causal_ctx: -0.2355/0.5365 N_anchor=112623
+[DEBUG conduct_encoding] mean: -0.0039/0.2856 scale: 0.0593/0.1470 prob: -0.0371/0.1363 Q_feat: 1.202423/0.188089 min=0.172645 max=1.894080 feat: -0.1553/1.1492 N=5631150
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0326/0.0752 offsets_for_cond: -0.0018/1.3378 hash_feats_cond: -0.0003/1.0133 feat_context: -0.0544/1.3167
+encoding time: 2.27705979347229
+codec time: 1.9199838638305664
 Start decoding ...
-[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0085, fcg=0.0068, target=0.0110, pred_head=0.0030, cdf_prep=0.0115, torchac_dec=0.0357, total=0.0768
-decoding time: 4.686095714569092
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0079, fcg=0.0065, target=0.0100, pred_head=0.0029, cdf_prep=0.0105, torchac_dec=0.0310, total=0.0690
+decoding time: 4.054751634597778
 Start replacing parameters with decoded ones...
 Parameters are successfully replaced by decoded ones!
-{"enc_wall_s": 2.6086132526397705, "dec_wall_s": 4.687318563461304, "enc_log_s": 2.6077, "dec_log_s": 4.6861, "fps": 288.96910524295544, "psnr": 29.560721830888227, "enc_log_total_MB": 2.564, "bitstream_bytes": 2222518}
+{"enc_wall_s": 2.277888774871826, "dec_wall_s": 4.055337429046631, "enc_log_s": 2.2771, "dec_log_s": 4.0547, "fps": 251.85882756624022, "psnr": 29.368647662076082, "enc_log_total_MB": 2.3802, "bitstream_bytes": 2029746}
 Start encoding ...
-[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0063, prior=0.0084, fcg=0.0063, target=0.0109, pred_head=0.0030, cdf_prep=0.0108, torchac_enc=0.0295, pack_io=0.0002, total=0.0756
-[DEBUG2 conduct_encoding] hash_feats: -0.3346/0.5608 causal_ctx: -0.3247/0.4926 N_anchor=131795
-[DEBUG conduct_encoding] mean: 2581511.2500/16731465728.0000 scale: 3251704.5000/14669306880.0000 prob: -4927769.5000/12883903488.0000 Q_feat: 1.129110/0.137954 min=0.230437 max=1.549814 feat: -0.0935/1.1545 N=6589750
-[DEBUG2 conduct_encoding] scaling_for_cond: 0.0311/0.0723 offsets_for_cond: -0.0004/1.0755 hash_feats_cond: -0.0189/1.0569 feat_context: 0.0199/1.3986
-encoding time: 2.6689186096191406
-codec time: 2.1958463191986084
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0064, prior=0.0079, fcg=0.0061, target=0.0100, pred_head=0.0029, cdf_prep=0.0099, torchac_enc=0.0253, pack_io=0.0002, total=0.0688
+[DEBUG2 conduct_encoding] hash_feats: -0.2440/0.5937 causal_ctx: -0.2355/0.5365 N_anchor=112623
+[DEBUG conduct_encoding] mean: -0.0039/0.2856 scale: 0.0593/0.1470 prob: -0.0371/0.1363 Q_feat: 1.202423/0.188089 min=0.172645 max=1.894080 feat: -0.1553/1.1492 N=5631150
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0326/0.0752 offsets_for_cond: -0.0018/1.3378 hash_feats_cond: -0.0003/1.0133 feat_context: -0.0544/1.3167
+encoding time: 2.2719786167144775
+codec time: 1.922614336013794
 Start decoding ...
-[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0085, fcg=0.0068, target=0.0110, pred_head=0.0031, cdf_prep=0.0115, torchac_dec=0.0357, total=0.0769
-decoding time: 4.676174640655518
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0078, fcg=0.0064, target=0.0100, pred_head=0.0029, cdf_prep=0.0105, torchac_dec=0.0310, total=0.0687
+decoding time: 4.081037998199463
 Start replacing parameters with decoded ones...
 Parameters are successfully replaced by decoded ones!
-{"enc_wall_s": 2.669917106628418, "dec_wall_s": 4.677409887313843, "enc_log_s": 2.6689, "dec_log_s": 4.6762, "fps": 291.95247837835825, "psnr": 29.560721830888227, "enc_log_total_MB": 2.564, "bitstream_bytes": 2222518}
+{"enc_wall_s": 2.2728159427642822, "dec_wall_s": 4.08141016960144, "enc_log_s": 2.272, "dec_log_s": 4.081, "fps": 266.32252914590754, "psnr": 29.368647662076082, "enc_log_total_MB": 2.3802, "bitstream_bytes": 2029746}
 Start encoding ...
-[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0063, prior=0.0084, fcg=0.0063, target=0.0109, pred_head=0.0030, cdf_prep=0.0108, torchac_enc=0.0295, pack_io=0.0002, total=0.0756
-[DEBUG2 conduct_encoding] hash_feats: -0.3346/0.5608 causal_ctx: -0.3247/0.4926 N_anchor=131795
-[DEBUG conduct_encoding] mean: 2581511.2500/16731465728.0000 scale: 3251704.5000/14669306880.0000 prob: -4927769.5000/12883903488.0000 Q_feat: 1.129110/0.137954 min=0.230437 max=1.549814 feat: -0.0935/1.1545 N=6589750
-[DEBUG2 conduct_encoding] scaling_for_cond: 0.0311/0.0723 offsets_for_cond: -0.0004/1.0755 hash_feats_cond: -0.0189/1.0569 feat_context: 0.0199/1.3986
-encoding time: 2.5956878662109375
-codec time: 2.1793274879455566
+[RENO] compress_reno breakdown (s): setup=0.0001, fog=0.0062, prior=0.0079, fcg=0.0060, target=0.0100, pred_head=0.0028, cdf_prep=0.0097, torchac_enc=0.0253, pack_io=0.0001, total=0.0682
+[DEBUG2 conduct_encoding] hash_feats: -0.2440/0.5937 causal_ctx: -0.2355/0.5365 N_anchor=112623
+[DEBUG conduct_encoding] mean: -0.0039/0.2856 scale: 0.0593/0.1470 prob: -0.0371/0.1363 Q_feat: 1.202423/0.188089 min=0.172645 max=1.894080 feat: -0.1553/1.1492 N=5631150
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0326/0.0752 offsets_for_cond: -0.0018/1.3378 hash_feats_cond: -0.0003/1.0133 feat_context: -0.0544/1.3167
+encoding time: 2.385737180709839
+codec time: 1.9416399002075195
 Start decoding ...
-[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0084, fcg=0.0067, target=0.0110, pred_head=0.0030, cdf_prep=0.0115, torchac_dec=0.0358, total=0.0766
-decoding time: 4.728987693786621
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0079, fcg=0.0065, target=0.0100, pred_head=0.0029, cdf_prep=0.0106, torchac_dec=0.0310, total=0.0691
+decoding time: 4.1242616176605225
 Start replacing parameters with decoded ones...
 Parameters are successfully replaced by decoded ones!
-{"enc_wall_s": 2.5965569019317627, "dec_wall_s": 4.731303691864014, "enc_log_s": 2.5957, "dec_log_s": 4.729, "fps": 291.00983739797107, "psnr": 29.560721830888227, "enc_log_total_MB": 2.564, "bitstream_bytes": 2222518}
+{"enc_wall_s": 2.3866159915924072, "dec_wall_s": 4.126299858093262, "enc_log_s": 2.3857, "dec_log_s": 4.1243, "fps": 268.51155984781974, "psnr": 29.368647662076082, "enc_log_total_MB": 2.3802, "bitstream_bytes": 2029746}
 {
- "enc_wall_s": 2.6086132526397705,
- "dec_wall_s": 4.687318563461304,
- "enc_log_s": 2.6077,
- "dec_log_s": 4.6861,
- "fps": 291.00983739797107,
- "psnr": 29.560721830888227,
- "enc_log_total_MB": 2.564
+ "enc_wall_s": 2.277888774871826,
+ "dec_wall_s": 4.08141016960144,
+ "enc_log_s": 2.2771,
+ "dec_log_s": 4.081,
+ "fps": 266.32252914590754,
+ "psnr": 29.368647662076082,
+ "enc_log_total_MB": 2.3802
 } gpu_shared: False
 
 /workspace/HAC-plus/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.

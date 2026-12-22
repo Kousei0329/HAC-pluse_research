@@ -1,0 +1,16 @@
+[
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_db_seed45_2026-12/extract/carl_full_mid3_4scenes_seed45check/db/drjohnson/lambda_0.005",
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": "0.005"
+ },
+ {
+  "repo": "carl",
+  "dir": "/workspace/ckpt_db_seed45_2026-12/extract/carl_full_mid3_4scenes_seed45check/db/playroom/lambda_0.005",
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": "0.005"
+ }
+]

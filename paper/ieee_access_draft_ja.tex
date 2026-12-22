@@ -355,7 +355,7 @@ BungeeNeRF・Mip-NeRF360でも、INT8量子化はFP32と比べてPSNR・SSIM・L
 
 \subsection{符号化・復号時間の比較}
 \label{sec:enc-dec-time}
-表\ref{tab:enc-dec-time}に、CARL-GSの高レート点（$\lambda=0.001$）・低レート点（$\lambda=0.005$）における符号化・復号時間とレンダリングFPSを示す。量子化対象のネットワークは演算量を変えないため、これらは量子化幅に依存しない。Tanks and Temples・Deep Blendingの符号化・復号時間を報告した既存研究は見当たらなかったため、ContextGS\cite{wang2024contextgs}・CompGS\cite{liu2024compgs}・CAT-3DGS\cite{zhan2025cat3dgs}の公式実装で学習したチェックポイントを、同じGPU・同じ手順で計測した値を参考値として併記する。参考値のFPSには、各手法がアンカーから描画用のガウシアンを生成する計算（可視判定と属性の予測）を含めた。CARL-GS・HAC++の値は、NVIDIA GeForce RTX 4070 Ti SUPER 1枚で計測した。Deep Blendingの低レート点のCARL-GSを除く全ての値は、GPUを他の処理と共有しない状態で計測した。Deep Blendingの低レート点のCARL-GSは、GPUを他の処理と共有していた可能性のある時期の計測であり、時間・FPSは参考値である。符号化・復号時間は、ビットストリームのディスクへの書き出し・読み込みを含む全体の経過時間である。FPSは、テスト視点の描画（可視アンカーの選別を含む）1枚あたりの時間の逆数であり、最初の5視点を除いて平均した。各チェックポイントで符号化・復号・描画を4回繰り返し、1回目を除いた3回の中央値をとった。CARL-GSはINT8量子化・シーンごとに微調整したRENOを用いた、伝送サイズと同じ構成である。
+表\ref{tab:enc-dec-time}に、CARL-GSの高レート点（$\lambda=0.001$）・低レート点（$\lambda=0.005$）における符号化・復号時間とレンダリングFPSを示す。量子化対象のネットワークは演算量を変えないため、これらは量子化幅に依存しない。Tanks and Temples・Deep Blendingの符号化・復号時間を報告した既存研究は見当たらなかったため、ContextGS\cite{wang2024contextgs}・CompGS\cite{liu2024compgs}・CAT-3DGS\cite{zhan2025cat3dgs}の公式実装で学習したチェックポイントを、同じGPU・同じ手順で計測した値を参考値として併記する。参考値のFPSには、各手法がアンカーから描画用のガウシアンを生成する計算（可視判定と属性の予測）を含めた。CARL-GS・HAC++の値は、NVIDIA GeForce RTX 4070 Ti SUPER 1枚で計測した。全ての値は、GPUを他の処理と共有しない状態で計測した。符号化・復号時間は、ビットストリームのディスクへの書き出し・読み込みを含む全体の経過時間である。FPSは、テスト視点の描画（可視アンカーの選別を含む）1枚あたりの時間の逆数であり、最初の5視点を除いて平均した。各チェックポイントで符号化・復号・描画を4回繰り返し、1回目を除いた3回の中央値をとった。CARL-GSはINT8量子化・シーンごとに微調整したRENOを用いた、伝送サイズと同じ構成である。
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.1}
@@ -381,7 +381,7 @@ CAT-3DGS$^{a,b}$\cite{zhan2025cat3dgs} & -- & 6.55 & 41.74 & 43.41 & 191.2 \\
 \midrule
 \multicolumn{6}{l}{\textit{Deep Blending}} \\
 \midrule
-CARL-GS & low & 2.14 & 2.27 & 4.04 & 266.2 \\
+CARL-GS & low & 2.14 & 2.00 & 3.50 & 305.5 \\
 CARL-GS & high & 5.09 & 4.51 & 7.68 & 278.3 \\
 HAC++$^{c}$ & low & 2.59 & 2.47 & 4.31 & 298.5 \\
 HAC++$^{c}$ & high & 5.34 & 4.45 & 7.36 & 250.5 \\

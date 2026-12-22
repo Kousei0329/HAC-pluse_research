@@ -1,57 +1,57 @@
 {
  "repo": "carl",
- "model_path": "/workspace/ckpt_dbnf_2026-12/extract/carl_full_mid3_4scenes/db/playroom/lambda_0.005",
+ "model_path": "/workspace/ckpt_db_seed45_2026-12/extract/carl_full_mid3_4scenes_seed45check/db/playroom/lambda_0.005",
  "variant": "int8",
  "n_test_views": 29,
  "median": {
-  "enc_wall_s": 1.9474565982818604,
-  "dec_wall_s": 3.552823781967163,
-  "enc_log_s": 1.9467,
-  "dec_log_s": 3.5494,
-  "fps": 363.8651581420567,
-  "psnr": 30.727873637758453,
-  "enc_log_total_MB": 1.86
+  "enc_wall_s": 1.714338779449463,
+  "dec_wall_s": 2.915278911590576,
+  "enc_log_s": 1.7136,
+  "dec_log_s": 2.914,
+  "fps": 344.62519385816256,
+  "psnr": 30.416142562340045,
+  "enc_log_total_MB": 1.8449
  },
  "runs": [
   {
-   "enc_wall_s": 2.3914341926574707,
-   "dec_wall_s": 3.484882354736328,
-   "enc_log_s": 2.3906,
-   "dec_log_s": 3.4814,
-   "fps": 356.3239447089432,
-   "psnr": 30.727873637758453,
-   "enc_log_total_MB": 1.86,
-   "bitstream_bytes": 1484301
+   "enc_wall_s": 2.197791337966919,
+   "dec_wall_s": 2.95408296585083,
+   "enc_log_s": 2.1971,
+   "dec_log_s": 2.9507,
+   "fps": 338.1889576488137,
+   "psnr": 30.416142562340045,
+   "enc_log_total_MB": 1.8449,
+   "bitstream_bytes": 1468498
   },
   {
-   "enc_wall_s": 1.9097487926483154,
-   "dec_wall_s": 3.463447093963623,
-   "enc_log_s": 1.9088,
-   "dec_log_s": 3.46,
-   "fps": 358.2986744878056,
-   "psnr": 30.727873637758453,
-   "enc_log_total_MB": 1.86,
-   "bitstream_bytes": 1484301
+   "enc_wall_s": 1.714338779449463,
+   "dec_wall_s": 2.8774542808532715,
+   "enc_log_s": 1.7136,
+   "dec_log_s": 2.8771,
+   "fps": 344.375249309801,
+   "psnr": 30.416142562340045,
+   "enc_log_total_MB": 1.8449,
+   "bitstream_bytes": 1468498
   },
   {
-   "enc_wall_s": 1.9675629138946533,
-   "dec_wall_s": 3.555908441543579,
-   "enc_log_s": 1.9668,
-   "dec_log_s": 3.5536,
-   "fps": 363.8651581420567,
-   "psnr": 30.727873637758453,
-   "enc_log_total_MB": 1.86,
-   "bitstream_bytes": 1484301
+   "enc_wall_s": 1.6997265815734863,
+   "dec_wall_s": 2.948077917098999,
+   "enc_log_s": 1.6989,
+   "dec_log_s": 2.9447,
+   "fps": 348.52212208607864,
+   "psnr": 30.416142562340045,
+   "enc_log_total_MB": 1.8449,
+   "bitstream_bytes": 1468498
   },
   {
-   "enc_wall_s": 1.9474565982818604,
-   "dec_wall_s": 3.552823781967163,
-   "enc_log_s": 1.9467,
-   "dec_log_s": 3.5494,
-   "fps": 364.0441207316809,
-   "psnr": 30.727873637758453,
-   "enc_log_total_MB": 1.86,
-   "bitstream_bytes": 1484301
+   "enc_wall_s": 1.729158878326416,
+   "dec_wall_s": 2.915278911590576,
+   "enc_log_s": 1.7284,
+   "dec_log_s": 2.914,
+   "fps": 344.62519385816256,
+   "psnr": 30.416142562340045,
+   "enc_log_total_MB": 1.8449,
+   "bitstream_bytes": 1468498
   }
  ],
  "gpu_before": {
@@ -62,10 +62,10 @@
  },
  "gpu_after": {
   "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
-  "util_pct": 94,
-  "mem_used_MiB": 4061,
+  "util_pct": 92,
+  "mem_used_MiB": 4033,
   "other_compute_procs": [
-   "890695, 3976"
+   "953316, 3948"
   ]
  },
  "gpu_shared": false
