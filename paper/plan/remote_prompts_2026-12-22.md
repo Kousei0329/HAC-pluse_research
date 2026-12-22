@@ -56,3 +56,44 @@ rome の5点は、依頼5（アブレーション）の ON として、すでに
 6. 失敗した実行・λ に対して単調にならなかった点と、その理由の推測
 7. 作成したファイルの一覧
 ```
+
+---
+## 依頼8：Deep Blending・NeRF Synthetic の CARL-GS チェックポイントの共有（表7の測り直し用）
+
+```
+HAC-plus リポジトリ（/workspace または /root/HAC-pluse_research）で、Deep Blending と NeRF Synthetic の CARL-GS のチェックポイントを、もう一方の PC に渡せる形にまとめてください。学習・評価はしません。既存の出力ディレクトリの変更・削除と、論文(.tex)の編集はしないでください。結果は日本語で報告し、報告ファイルだけをコミットして push してください（チェックポイント本体は git に入れないでください）。
+
+## 背景
+表7（符号化・復号時間と FPS）の HAC++ と参考手法は、もう一方の PC（RTX 4070 Ti SUPER）で測っています。DB・NF の CARL-GS の行だけが、GPU を共有していた可能性のある時期の古い計測のままです。また NF の行は FP8 で測っていて、本文の INT8 と食い違っています。そちらの RTX 3090 の値は GPU が違うため HAC++ と比べられないので、チェックポイントを向こうに移して、同じ GPU・同じ手順で測り直します。
+
+## 対象（依頼1の計測と同じチェックポイント）
+outputs/experiments/carl_full_mid3_4scenes/ の下の、λ = 0.001 と 0.005 の計20個
+- db/{drjohnson, playroom}/lambda_{0.001, 0.005}
+- nerf_synthetic/{chair, drums, ficus, hotdog, lego, materials, mic, ship}/lambda_{0.001, 0.005}
+
+## 各チェックポイントから含めるもの（measure_codec_timing.py が読むものだけ）
+- cfg_args、outputs.log、cameras.json
+- reno_adapted.pt
+- bitstreams/ 全体（x_bound_min.pkl、x_bound_max.pkl、xyz_gpcc.npz など）
+- point_cloud/ の中の最後の iteration_* ディレクトリだけ（point_cloud.ply、checkpoint.pth など中身すべて）
+- 含めないもの：test/（レンダリング画像）、train/、input.ply、それより前の iteration_*
+- 上のファイルのどれかが無いチェックポイントがあれば、報告してください。
+
+## 手順
+1. 上の20個を、ディレクトリ構成を保ったまま1つにまとめる：
+   carl_dbnf_ckpt_2026-12.tar.gz（tar のルートは carl_full_mid3_4scenes/ から始める）
+2. 圧縮前後の大きさと、sha256 を記録する。
+3. 次のどちらかで渡す（上から順に試す）：
+   a. GitHub のリリース（リポジトリは private のまま）：
+      gh release create ckpt-dbnf-2026-12 carl_dbnf_ckpt_2026-12.tar.gz --title "CARL-GS DB/NF checkpoints (Table 7 re-timing)" --notes "Not for publication. Checkpoints for re-measuring Table 7 on the RTX 4070 Ti SUPER."
+      1ファイルが 2 GiB を超える場合は、split -b 1900M で分けて、分けたファイルをすべてアップロードする。
+   b. a ができない場合は、作ったファイルの場所と大きさを報告して止まる（こちらで受け取り方を決めます）。
+4. 学習に使ったデータのパス（cfg_args の source_path）を、シーンごとに記録する。
+
+## 報告してほしいこと（paper/results/codec_timing_2026-12/remote/ckpt_share_dbnf_ja.md に書いてコミット・push）
+1. 学習に使ったコードのコミットハッシュ（outputs.log・training.log などから分かる範囲で）
+2. 各チェックポイントの最後の iteration、含めたファイルの一覧、無かったファイル
+3. causal_knn.correction.0.weight の入力次元（194 のはず）と gate.weight の有無
+4. 各チェックポイントの source_path
+5. tar.gz の大きさと sha256、渡した方法（リリースの URL か、ファイルの場所）
+```
