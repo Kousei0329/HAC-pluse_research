@@ -1,0 +1,27 @@
+{
+ "levelgate_OFF": {
+  "bd_rate_pct": null,
+  "psnr_overlap_dB": 0.0,
+  "note": "BD-Rate not computable: ON has only 1 point(s) for garden"
+ },
+ "causal_knn_OFF": {
+  "bd_rate_pct": null,
+  "psnr_overlap_dB": 0.0,
+  "note": "BD-Rate not computable: ON has only 1 point(s) for garden"
+ },
+ "context_OFF": {
+  "bd_rate_pct": null,
+  "psnr_overlap_dB": 0.0,
+  "note": "BD-Rate not computable: ON has only 1 point(s) for garden"
+ },
+ "anchor_cond_norm_OFF": {
+  "bd_rate_pct": null,
+  "psnr_overlap_dB": 0.0,
+  "note": "BD-Rate not computable: ON has only 1 point(s) for garden"
+ },
+ "reno_OFF": {
+  "bd_rate_pct": null,
+  "psnr_overlap_dB": 0.0,
+  "note": "BD-Rate not computable: ON has only 1 point(s) for garden"
+ }
+}

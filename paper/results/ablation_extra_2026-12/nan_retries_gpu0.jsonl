@@ -1,0 +1,3 @@
+{"dataset": "mipnerf360", "scene": "garden", "config": "levelgate_OFF", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_extra_2026-12/mipnerf360/garden/levelgate_OFF/lambda_0.003", "killed_early": true}
+{"dataset": "mipnerf360", "scene": "garden", "config": "causal_knn_OFF", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_extra_2026-12/mipnerf360/garden/causal_knn_OFF/lambda_0.003", "killed_early": true}
+{"dataset": "mipnerf360", "scene": "garden", "config": "levelgate_OFF", "lam": 0.004, "attempt": 1, "out_dir": "outputs/experiments/ablation_extra_2026-12/mipnerf360/garden/levelgate_OFF/lambda_0.004", "killed_early": true}
