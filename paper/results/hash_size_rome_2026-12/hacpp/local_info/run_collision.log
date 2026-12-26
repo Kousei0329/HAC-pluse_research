@@ -1,0 +1,63 @@
+=== collision log2=13 ===
+/workspace/hacpp_official/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/hacpp_official/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=1766272, size=0.2105560302734375MB.
+21381744 58213152.0 17786472.0 21170758.0 1481020.125 3524021.5
+L 0 res=  18 hashed=0 pairs=0 (too few)
+L 1 res=  24 hashed=1 pairs=  2736  hash_level: +0.856/+0.181 (ex +0.675)  feat: +0.070/-0.003 (ex +0.073)  pred_mean: +0.103/-0.004 (ex +0.108)  pred_logsd: +0.025/+0.007 (ex +0.018)
+L 2 res=  33 hashed=1 pairs=  7550  hash_level: +0.865/+0.665 (ex +0.200)  feat: -0.007/-0.003 (ex -0.005)  pred_mean: -0.022/-0.004 (ex -0.018)  pred_logsd: -0.029/+0.007 (ex -0.035)
+L 3 res=  44 hashed=1 pairs= 12445  hash_level: +0.760/+0.195 (ex +0.566)  feat: +0.039/-0.003 (ex +0.042)  pred_mean: +0.063/-0.004 (ex +0.068)  pred_logsd: +0.013/+0.007 (ex +0.006)
+L 4 res=  59 hashed=1 pairs= 15514  hash_level: +0.826/+0.437 (ex +0.389)  feat: +0.026/-0.003 (ex +0.029)  pred_mean: +0.041/-0.004 (ex +0.045)  pred_logsd: +0.001/+0.007 (ex -0.005)
+L 5 res=  80 hashed=1 pairs= 20000  hash_level: +0.720/+0.245 (ex +0.475)  feat: +0.034/-0.003 (ex +0.037)  pred_mean: +0.052/-0.004 (ex +0.057)  pred_logsd: +0.010/+0.007 (ex +0.003)
+L 6 res= 108 hashed=1 pairs= 20000  hash_level: +0.787/+0.492 (ex +0.295)  feat: +0.019/-0.003 (ex +0.022)  pred_mean: +0.031/-0.004 (ex +0.035)  pred_logsd: +0.006/+0.007 (ex -0.000)
+L 7 res= 148 hashed=1 pairs= 20000  hash_level: +0.811/+0.460 (ex +0.351)  feat: +0.016/-0.003 (ex +0.018)  pred_mean: +0.022/-0.004 (ex +0.027)  pred_logsd: -0.000/+0.007 (ex -0.007)
+L 8 res= 201 hashed=1 pairs= 20000  hash_level: +0.848/+0.639 (ex +0.209)  feat: +0.010/-0.003 (ex +0.013)  pred_mean: +0.014/-0.004 (ex +0.019)  pred_logsd: +0.005/+0.007 (ex -0.002)
+L 9 res= 275 hashed=1 pairs= 20000  hash_level: +0.819/+0.582 (ex +0.237)  feat: -0.000/-0.003 (ex +0.003)  pred_mean: -0.001/-0.004 (ex +0.004)  pred_logsd: -0.003/+0.007 (ex -0.010)
+L10 res= 376 hashed=1 pairs= 20000  hash_level: +0.916/+0.784 (ex +0.132)  feat: +0.002/-0.003 (ex +0.005)  pred_mean: -0.000/-0.004 (ex +0.004)  pred_logsd: +0.003/+0.007 (ex -0.004)
+L11 res= 514 hashed=1 pairs= 20000  hash_level: +0.903/+0.753 (ex +0.151)  feat: -0.003/-0.003 (ex -0.000)  pred_mean: -0.007/-0.004 (ex -0.002)  pred_logsd: -0.003/+0.007 (ex -0.010)
+saved /workspace/paper/results/hash_size_rome_2026-12/hacpp/local_info/collision_contamination_log2_13.json
+=== collision log2=15 ===
+/workspace/hacpp_official/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/hacpp_official/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+hash_params: True 4 15 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=2771840, size=0.3304290771484375MB.
+21908256 57710728.0 18459992.0 20107264.0 1808121.25 3476945.0
+L 0 res=  18 hashed=0 pairs=0 (too few)
+L 1 res=  24 hashed=0 pairs=0 (too few)
+L 2 res=  33 hashed=1 pairs=  3534  hash_level: +0.548/+0.453 (ex +0.095)  feat: +0.004/-0.002 (ex +0.007)  pred_mean: -0.012/-0.004 (ex -0.008)  pred_logsd: -0.029/-0.001 (ex -0.028)
+L 3 res=  44 hashed=1 pairs=  3657  hash_level: +0.880/+0.672 (ex +0.208)  feat: +0.028/-0.002 (ex +0.031)  pred_mean: +0.039/-0.004 (ex +0.043)  pred_logsd: +0.011/-0.001 (ex +0.012)
+L 4 res=  59 hashed=1 pairs=  3625  hash_level: +0.727/+0.405 (ex +0.323)  feat: +0.048/-0.002 (ex +0.050)  pred_mean: +0.071/-0.004 (ex +0.075)  pred_logsd: +0.021/-0.001 (ex +0.022)
+L 5 res=  80 hashed=1 pairs= 10905  hash_level: +0.824/+0.540 (ex +0.285)  feat: +0.032/-0.002 (ex +0.035)  pred_mean: +0.046/-0.004 (ex +0.050)  pred_logsd: +0.014/-0.001 (ex +0.015)
+L 6 res= 108 hashed=1 pairs= 18289  hash_level: +0.732/+0.395 (ex +0.336)  feat: +0.031/-0.002 (ex +0.033)  pred_mean: +0.046/-0.004 (ex +0.049)  pred_logsd: +0.009/-0.001 (ex +0.010)
+L 7 res= 148 hashed=1 pairs= 20000  hash_level: +0.644/+0.099 (ex +0.545)  feat: +0.025/-0.002 (ex +0.027)  pred_mean: +0.037/-0.004 (ex +0.041)  pred_logsd: +0.008/-0.001 (ex +0.009)
+L 8 res= 201 hashed=1 pairs= 20000  hash_level: +0.638/+0.134 (ex +0.504)  feat: +0.017/-0.002 (ex +0.019)  pred_mean: +0.027/-0.004 (ex +0.030)  pred_logsd: -0.002/-0.001 (ex -0.001)
+L 9 res= 275 hashed=1 pairs= 20000  hash_level: +0.586/+0.091 (ex +0.495)  feat: +0.017/-0.002 (ex +0.019)  pred_mean: +0.024/-0.004 (ex +0.028)  pred_logsd: +0.000/-0.001 (ex +0.001)
+L10 res= 376 hashed=1 pairs= 20000  hash_level: +0.666/+0.211 (ex +0.455)  feat: +0.006/-0.002 (ex +0.009)  pred_mean: +0.008/-0.004 (ex +0.012)  pred_logsd: +0.001/-0.001 (ex +0.002)
+L11 res= 514 hashed=1 pairs= 20000  hash_level: +0.609/+0.125 (ex +0.485)  feat: +0.007/-0.002 (ex +0.009)  pred_mean: +0.010/-0.004 (ex +0.014)  pred_logsd: +0.004/-0.001 (ex +0.005)
+saved /workspace/paper/results/hash_size_rome_2026-12/hacpp/local_info/collision_contamination_log2_15.json
+=== collision log2=17 ===
+/workspace/hacpp_official/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/hacpp_official/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+hash_params: True 4 17 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=6139936, size=0.7319374084472656MB.
+23410992 61318428.0 18952064.0 19244060.0 2073471.0 3512610.0
+L 0 res=  18 hashed=0 pairs=0 (too few)
+L 1 res=  24 hashed=0 pairs=0 (too few)
+L 2 res=  33 hashed=0 pairs=0 (too few)
+L 3 res=  44 hashed=0 pairs=0 (too few)
+L 4 res=  59 hashed=1 pairs=   794  hash_level: +0.601/+0.309 (ex +0.292)  feat: +0.012/-0.004 (ex +0.017)  pred_mean: +0.015/-0.008 (ex +0.023)  pred_logsd: -0.000/+0.000 (ex -0.001)
+L 5 res=  80 hashed=1 pairs=  5974  hash_level: +0.766/+0.167 (ex +0.598)  feat: +0.021/-0.004 (ex +0.026)  pred_mean: +0.034/-0.008 (ex +0.042)  pred_logsd: -0.001/+0.000 (ex -0.001)
+L 6 res= 108 hashed=1 pairs=  7165  hash_level: +0.686/+0.300 (ex +0.387)  feat: +0.022/-0.004 (ex +0.026)  pred_mean: +0.036/-0.008 (ex +0.044)  pred_logsd: +0.000/+0.000 (ex +0.000)
+L 7 res= 148 hashed=1 pairs= 10567  hash_level: +0.597/+0.074 (ex +0.523)  feat: +0.024/-0.004 (ex +0.028)  pred_mean: +0.036/-0.008 (ex +0.044)  pred_logsd: -0.000/+0.000 (ex -0.000)
+L 8 res= 201 hashed=1 pairs= 19643  hash_level: +0.518/+0.121 (ex +0.397)  feat: +0.016/-0.004 (ex +0.021)  pred_mean: +0.026/-0.008 (ex +0.034)  pred_logsd: +0.006/+0.000 (ex +0.005)
+L 9 res= 275 hashed=1 pairs= 20000  hash_level: +0.586/+0.112 (ex +0.474)  feat: +0.023/-0.004 (ex +0.028)  pred_mean: +0.036/-0.008 (ex +0.044)  pred_logsd: +0.006/+0.000 (ex +0.006)
+L10 res= 376 hashed=1 pairs= 20000  hash_level: +0.597/+0.257 (ex +0.341)  feat: +0.014/-0.004 (ex +0.019)  pred_mean: +0.022/-0.008 (ex +0.030)  pred_logsd: +0.002/+0.000 (ex +0.002)
+L11 res= 514 hashed=1 pairs= 20000  hash_level: +0.580/+0.204 (ex +0.376)  feat: +0.016/-0.004 (ex +0.021)  pred_mean: +0.024/-0.008 (ex +0.032)  pred_logsd: +0.005/+0.000 (ex +0.005)
+saved /workspace/paper/results/hash_size_rome_2026-12/hacpp/local_info/collision_contamination_log2_17.json

@@ -1,0 +1,36 @@
+=== local_info log2=13 ===
+/workspace/hacpp_official/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/hacpp_official/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=1766272, size=0.2105560302734375MB.
+21381744 58213152.0 17786472.0 21170758.0 1481020.125 3524021.5
+kNN(k=8) corr_raw=+0.295 corr_resid=+0.054 retained=0.183
+by rank retained: [0.233, 0.211, 0.194, 0.18, 0.168, 0.159, 0.15, 0.144]
+by dist quintile (raw/resid): [(0.314, 0.083), (0.27, 0.061), (0.264, 0.051), (0.262, 0.043), (0.248, 0.037)]
+random corr_raw=+0.000 corr_resid=-0.000
+=== local_info log2=15 ===
+/workspace/hacpp_official/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/hacpp_official/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+hash_params: True 4 15 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=2771840, size=0.3304290771484375MB.
+21908256 57710728.0 18459992.0 20107264.0 1808121.25 3476945.0
+kNN(k=8) corr_raw=+0.307 corr_resid=+0.054 retained=0.174
+by rank retained: [0.226, 0.205, 0.185, 0.17, 0.16, 0.148, 0.14, 0.134]
+by dist quintile (raw/resid): [(0.332, 0.087), (0.285, 0.062), (0.281, 0.05), (0.274, 0.041), (0.254, 0.034)]
+random corr_raw=+0.001 corr_resid=+0.000
+=== local_info log2=17 ===
+/workspace/hacpp_official/utils/encodings.py:95: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/hacpp_official/utils/encodings.py:173: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+hash_params: True 4 17 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False
+encoding_param_num=6139936, size=0.7319374084472656MB.
+23410992 61318428.0 18952064.0 19244060.0 2073471.0 3512610.0
+kNN(k=8) corr_raw=+0.297 corr_resid=+0.053 retained=0.177
+by rank retained: [0.226, 0.207, 0.188, 0.174, 0.162, 0.154, 0.144, 0.138]
+by dist quintile (raw/resid): [(0.319, 0.084), (0.282, 0.06), (0.273, 0.049), (0.269, 0.041), (0.247, 0.034)]
+random corr_raw=-0.000 corr_resid=-0.001

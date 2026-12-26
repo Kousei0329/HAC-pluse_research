@@ -1,0 +1,113 @@
+{
+  "13": {
+    "n_anchors": 445453,
+    "local_info_residual": {
+      "all_knn": {
+        "n_pairs": 3563624,
+        "corr_raw": 0.2945654183254306,
+        "corr_resid": 0.05386780051872651,
+        "retained": 0.1828721131793357
+      },
+      "by_rank_retained": [
+        0.2325,
+        0.2111,
+        0.1938,
+        0.1798,
+        0.1675,
+        0.159,
+        0.1504,
+        0.1437
+      ]
+    },
+    "collision_contamination": {
+      "n_levels_valid": 11,
+      "L11": {
+        "res": 514,
+        "n_colliding_pairs": 20000,
+        "hash_level_excess": 0.1505103080419714,
+        "feat_excess": -1.830855105117721e-05,
+        "pred_mean_excess": -0.00224112822921737
+      },
+      "all_level_avg": {
+        "n_colliding_pairs_mean": 16204.09090909091,
+        "hash_level_excess": 0.3344264733793011,
+        "feat_excess": 0.021416651407551758,
+        "pred_mean_excess": 0.031459263899706484
+      }
+    }
+  },
+  "15": {
+    "n_anchors": 456422,
+    "local_info_residual": {
+      "all_knn": {
+        "n_pairs": 3651376,
+        "corr_raw": 0.3071918502005178,
+        "corr_resid": 0.053556608485926534,
+        "retained": 0.17434254343325759
+      },
+      "by_rank_retained": [
+        0.2258,
+        0.2047,
+        0.1849,
+        0.1698,
+        0.1602,
+        0.1479,
+        0.1403,
+        0.134
+      ]
+    },
+    "collision_contamination": {
+      "n_levels_valid": 10,
+      "L11": {
+        "res": 514,
+        "n_colliding_pairs": 20000,
+        "hash_level_excess": 0.4845822449723706,
+        "feat_excess": 0.008991744569683218,
+        "pred_mean_excess": 0.013767083244882452
+      },
+      "all_level_avg": {
+        "n_colliding_pairs_mean": 14001.0,
+        "hash_level_excess": 0.37308847268313516,
+        "feat_excess": 0.023850576956419338,
+        "pred_mean_excess": 0.03340320598909248
+      }
+    }
+  },
+  "17": {
+    "n_anchors": 487729,
+    "local_info_residual": {
+      "all_knn": {
+        "n_pairs": 3901832,
+        "corr_raw": 0.29733641418586393,
+        "corr_resid": 0.05275269243992977,
+        "retained": 0.17741753086103423
+      },
+      "by_rank_retained": [
+        0.2262,
+        0.2069,
+        0.1876,
+        0.1738,
+        0.1619,
+        0.1541,
+        0.144,
+        0.138
+      ]
+    },
+    "collision_contamination": {
+      "n_levels_valid": 8,
+      "L11": {
+        "res": 514,
+        "n_colliding_pairs": 20000,
+        "hash_level_excess": 0.37597520622818414,
+        "feat_excess": 0.020720603140881734,
+        "pred_mean_excess": 0.03247019371567884
+      },
+      "all_level_avg": {
+        "n_colliding_pairs_mean": 13017.875,
+        "hash_level_excess": 0.4234986900099708,
+        "feat_excess": 0.023185542852801232,
+        "pred_mean_excess": 0.03657345681108387
+      }
+    }
+  }
+}
