@@ -1,0 +1,52 @@
+--- /tmp/claude-0/s/114759515521/scratchpad/measure_codec_timing.py	2026-12-26 22:46:53.982341016 +0900
++++ scripts/measure_codec_timing.py	2026-12-26 22:46:53.991218515 +0900
+@@ -34,6 +34,8 @@
+ p.add_argument("--mlp_grid_hidden_mult", type=int, default=4)
+ p.add_argument("--no_level_gate", action="store_true")
+ p.add_argument("--variant", default="int8", help="CARL-GS MLP quantization (int8 / fp32)")
++p.add_argument("--quality", action="store_true",
++               help="also compute SSIM/LPIPS(vgg) on the decoded model (last run only, outside the timed loop; same definition as train.py evaluate)")
+ args = p.parse_args()
+
+ REPO = args.repo_dir or ("/workspace/HAC-plus" if args.repo == "carl" else "/workspace/HAC-plus-origin")
+@@ -120,6 +122,21 @@
+             img = render(v, g, pipe, bg, visible_mask=m)["render"]
+             torch.cuda.synchronize(); ts.append(time.time() - a)
+             ps.append(psnr(torch.clamp(img, 0, 1), torch.clamp(v.original_image.cuda(), 0, 1)).mean().item())
++        q = {}
++        if args.quality and r == args.repeats - 1:
++            from utils.loss_utils import ssim as _ssim
++            import lpips as _lp
++            _lf = _lp.LPIPS(net="vgg").to("cuda")
++            ss, ll = [], []
++            with torch.no_grad():
++                for v in cams:
++                    m = prefilter_voxel(v, g, pipe, bg)
++                    img = torch.round(torch.clamp(render(v, g, pipe, bg, visible_mask=m)["render"], 0, 1) * 255) / 255
++                    gt = torch.clamp(v.original_image.cuda(), 0, 1)
++                    ss.append(_ssim(img[None], gt[None]).mean().item())
++                    ll.append(_lf(img[None], gt[None], normalize=False).mean().item())
++            q = dict(ssim=sum(ss) / len(ss), lpips=sum(ll) / len(ll))
++            del _lf
+         enc_tot = re.findall(r"Encoded time in s:.*?Total ([0-9.]+)", str(enc_log))
+         dec_tot = re.findall(r"Decoded time in s:.*?Total ([0-9.]+)", str(dec_log))
+         size = re.findall(r"Encoded sizes in MB:.*?Total ([0-9.]+)", str(enc_log))
+@@ -128,14 +145,14 @@
+                          dec_log_s=float(dec_tot[-1]) if dec_tot else None,
+                          fps=1.0 / (sum(ts[5:]) / len(ts[5:])), psnr=sum(ps) / len(ps),
+                          enc_log_total_MB=float(size[-1]) if size else None,
+-                         bitstream_bytes=bytes_on_disk))
++                         bitstream_bytes=bytes_on_disk, **q))
+         print(json.dumps(runs[-1]), flush=True)
+ after = gpu_state()
+
+ meas = runs[1:] if len(runs) > 1 else runs
+-med = {k: statistics.median([x[k] for x in meas if x[k] is not None])
+-       for k in ("enc_wall_s", "dec_wall_s", "enc_log_s", "dec_log_s", "fps", "psnr", "enc_log_total_MB")
+-       if any(x[k] is not None for x in meas)}
++med = {k: statistics.median([x[k] for x in meas if x.get(k) is not None])
++       for k in ("enc_wall_s", "dec_wall_s", "enc_log_s", "dec_log_s", "fps", "psnr", "enc_log_total_MB", "ssim", "lpips")
++       if any(x.get(k) is not None for x in meas)}
+ res = dict(repo=args.repo, model_path=MP, variant=args.variant if args.repo == "carl" else "fp32",
+            n_test_views=len(cams), median=med, runs=runs, gpu_before=before, gpu_after=after,
+            # nvidia-smi may report this process under a host PID (containers), so one

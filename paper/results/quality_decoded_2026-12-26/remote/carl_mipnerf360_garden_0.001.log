@@ -1,0 +1,234 @@
+/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/paper/scripts/measure_codec_timing.py --repo carl --model_path /workspace/hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/garden/lambda_0.001 --out_json /workspace/paper/results/quality_decoded_2026-12-26/remote/carl_mipnerf360_garden_0.001.json --repeats 1 --repo_dir /hac_pre_f0610df --quality
+
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+Loading trained model at iteration 30000
+
+Reading camera 1/185
+Reading camera 2/185
+Reading camera 3/185
+Reading camera 4/185
+Reading camera 5/185
+Reading camera 6/185
+Reading camera 7/185
+Reading camera 8/185
+Reading camera 9/185
+Reading camera 10/185
+Reading camera 11/185
+Reading camera 12/185
+Reading camera 13/185
+Reading camera 14/185
+Reading camera 15/185
+Reading camera 16/185
+Reading camera 17/185
+Reading camera 18/185
+Reading camera 19/185
+Reading camera 20/185
+Reading camera 21/185
+Reading camera 22/185
+Reading camera 23/185
+Reading camera 24/185
+Reading camera 25/185
+Reading camera 26/185
+Reading camera 27/185
+Reading camera 28/185
+Reading camera 29/185
+Reading camera 30/185
+Reading camera 31/185
+Reading camera 32/185
+Reading camera 33/185
+Reading camera 34/185
+Reading camera 35/185
+Reading camera 36/185
+Reading camera 37/185
+Reading camera 38/185
+Reading camera 39/185
+Reading camera 40/185
+Reading camera 41/185
+Reading camera 42/185
+Reading camera 43/185
+Reading camera 44/185
+Reading camera 45/185
+Reading camera 46/185
+Reading camera 47/185
+Reading camera 48/185
+Reading camera 49/185
+Reading camera 50/185
+Reading camera 51/185
+Reading camera 52/185
+Reading camera 53/185
+Reading camera 54/185
+Reading camera 55/185
+Reading camera 56/185
+Reading camera 57/185
+Reading camera 58/185
+Reading camera 59/185
+Reading camera 60/185
+Reading camera 61/185
+Reading camera 62/185
+Reading camera 63/185
+Reading camera 64/185
+Reading camera 65/185
+Reading camera 66/185
+Reading camera 67/185
+Reading camera 68/185
+Reading camera 69/185
+Reading camera 70/185
+Reading camera 71/185
+Reading camera 72/185
+Reading camera 73/185
+Reading camera 74/185
+Reading camera 75/185
+Reading camera 76/185
+Reading camera 77/185
+Reading camera 78/185
+Reading camera 79/185
+Reading camera 80/185
+Reading camera 81/185
+Reading camera 82/185
+Reading camera 83/185
+Reading camera 84/185
+Reading camera 85/185
+Reading camera 86/185
+Reading camera 87/185
+Reading camera 88/185
+Reading camera 89/185
+Reading camera 90/185
+Reading camera 91/185
+Reading camera 92/185
+Reading camera 93/185
+Reading camera 94/185
+Reading camera 95/185
+Reading camera 96/185
+Reading camera 97/185
+Reading camera 98/185
+Reading camera 99/185
+Reading camera 100/185
+Reading camera 101/185
+Reading camera 102/185
+Reading camera 103/185
+Reading camera 104/185
+Reading camera 105/185
+Reading camera 106/185
+Reading camera 107/185
+Reading camera 108/185
+Reading camera 109/185
+Reading camera 110/185
+Reading camera 111/185
+Reading camera 112/185
+Reading camera 113/185
+Reading camera 114/185
+Reading camera 115/185
+Reading camera 116/185
+Reading camera 117/185
+Reading camera 118/185
+Reading camera 119/185
+Reading camera 120/185
+Reading camera 121/185
+Reading camera 122/185
+Reading camera 123/185
+Reading camera 124/185
+Reading camera 125/185
+Reading camera 126/185
+Reading camera 127/185
+Reading camera 128/185
+Reading camera 129/185
+Reading camera 130/185
+Reading camera 131/185
+Reading camera 132/185
+Reading camera 133/185
+Reading camera 134/185
+Reading camera 135/185
+Reading camera 136/185
+Reading camera 137/185
+Reading camera 138/185
+Reading camera 139/185
+Reading camera 140/185
+Reading camera 141/185
+Reading camera 142/185
+Reading camera 143/185
+Reading camera 144/185
+Reading camera 145/185
+Reading camera 146/185
+Reading camera 147/185
+Reading camera 148/185
+Reading camera 149/185
+Reading camera 150/185
+Reading camera 151/185
+Reading camera 152/185
+Reading camera 153/185
+Reading camera 154/185
+Reading camera 155/185
+Reading camera 156/185
+Reading camera 157/185
+Reading camera 158/185
+Reading camera 159/185
+Reading camera 160/185
+Reading camera 161/185
+Reading camera 162/185
+Reading camera 163/185
+Reading camera 164/185
+Reading camera 165/185
+Reading camera 166/185
+Reading camera 167/185
+Reading camera 168/185
+Reading camera 169/185
+Reading camera 170/185
+Reading camera 171/185
+Reading camera 172/185
+Reading camera 173/185
+Reading camera 174/185
+Reading camera 175/185
+Reading camera 176/185
+Reading camera 177/185
+Reading camera 178/185
+Reading camera 179/185
+Reading camera 180/185
+Reading camera 181/185
+Reading camera 182/185
+Reading camera 183/185
+Reading camera 184/185
+Reading camera 185/185
+start fetching data from ply file
+Loading Training Cameras
+[ INFO ] Encountered quite large input images (>1.6K pixels width), rescaling to 1.6K.
+ If this is not desired, please explicitly specify '--resolution/-r' as 1
+Loading Test Cameras
+[quantize_mlps_] fake-quantized 22 weight matrices in Sequential, Channel_CTX_fea, CausalKNNContext to 8 bits (per-output-channel scale)
+Start encoding ...
+ninja: no work to do.
+[RENO] compress_reno breakdown (s): setup=0.0004, fog=0.0270, prior=0.0717, fcg=0.0412, target=0.0887, pred_head=0.0337, cdf_prep=0.1188, torchac_enc=0.2649, pack_io=0.0022, total=0.6485
+[DEBUG2 conduct_encoding] hash_feats: -0.1089/0.6384 causal_ctx: -0.1093/0.6018 N_anchor=593098
+[DEBUG conduct_encoding] mean: -0.0280/0.3501 scale: 0.1292/0.2422 prob: -0.0661/0.2176 Q_feat: 0.488130/0.297038 min=0.003407 max=1.855194 feat: -0.0413/1.4449 N=29654900
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0203/0.0465 offsets_for_cond: 0.0502/1.2641 hash_feats_cond: 0.0434/0.9934 feat_context: 0.0035/1.1757
+encoding time: 27.577452659606934
+codec time: 24.727505922317505
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0016, prior=0.0723, fcg=0.0420, target=0.0887, pred_head=0.0332, cdf_prep=0.1181, torchac_dec=0.3118, total=0.6677
+decoding time: 47.96925449371338
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+{"enc_wall_s": 27.58445382118225, "dec_wall_s": 47.97153615951538, "enc_log_s": 27.5775, "dec_log_s": 47.9693, "fps": 71.65766222649036, "psnr": 27.554335514704388, "enc_log_total_MB": 21.5726, "bitstream_bytes": 22154917, "ssim": 0.8511468395590782, "lpips": 0.13850011862814426}
+{
+ "enc_wall_s": 27.58445382118225,
+ "dec_wall_s": 47.97153615951538,
+ "enc_log_s": 27.5775,
+ "dec_log_s": 47.9693,
+ "fps": 71.65766222649036,
+ "psnr": 27.554335514704388,
+ "enc_log_total_MB": 21.5726,
+ "ssim": 0.8511468395590782,
+ "lpips": 0.13850011862814426
+} gpu_shared: True
+
+/hac_pre_f0610df/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/hac_pre_f0610df/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/envs/HAC_env_pytorch2/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)

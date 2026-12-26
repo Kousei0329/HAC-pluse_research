@@ -1,0 +1,49 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/bicycle/lambda_0.005",
+ "variant": "int8",
+ "n_test_views": 25,
+ "median": {
+  "enc_wall_s": 13.545382499694824,
+  "dec_wall_s": 25.13783550262451,
+  "enc_log_s": 13.5436,
+  "dec_log_s": 25.1367,
+  "fps": 93.67680494570534,
+  "psnr": 25.022061004638672,
+  "enc_log_total_MB": 8.29,
+  "ssim": 0.7180416035652161,
+  "lpips": 0.31117138981819153
+ },
+ "runs": [
+  {
+   "enc_wall_s": 13.545382499694824,
+   "dec_wall_s": 25.13783550262451,
+   "enc_log_s": 13.5436,
+   "dec_log_s": 25.1367,
+   "fps": 93.67680494570534,
+   "psnr": 25.022061004638672,
+   "enc_log_total_MB": 8.29,
+   "bitstream_bytes": 8227039,
+   "ssim": 0.7180416035652161,
+   "lpips": 0.31117138981819153
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": [
+   "2883810, 5248"
+  ]
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 99,
+  "mem_used_MiB": 8913,
+  "other_compute_procs": [
+   "3141941, 8810",
+   "2883810, 5248"
+  ]
+ },
+ "gpu_shared": true
+}

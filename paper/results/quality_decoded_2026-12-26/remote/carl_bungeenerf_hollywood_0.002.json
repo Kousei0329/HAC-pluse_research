@@ -1,0 +1,49 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/hollywood/lambda_0.002",
+ "variant": "int8",
+ "n_test_views": 31,
+ "median": {
+  "enc_wall_s": 17.993303775787354,
+  "dec_wall_s": 29.002320289611816,
+  "enc_log_s": 17.9912,
+  "dec_log_s": 29.0001,
+  "fps": 196.77461985539438,
+  "psnr": 24.855086788054436,
+  "enc_log_total_MB": 14.6505,
+  "ssim": 0.7896792158003776,
+  "lpips": 0.30098376735564203
+ },
+ "runs": [
+  {
+   "enc_wall_s": 17.993303775787354,
+   "dec_wall_s": 29.002320289611816,
+   "enc_log_s": 17.9912,
+   "dec_log_s": 29.0001,
+   "fps": 196.77461985539438,
+   "psnr": 24.855086788054436,
+   "enc_log_total_MB": 14.6505,
+   "bitstream_bytes": 14300327,
+   "ssim": 0.7896792158003776,
+   "lpips": 0.30098376735564203
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": [
+   "2883810, 5248"
+  ]
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 99,
+  "mem_used_MiB": 6849,
+  "other_compute_procs": [
+   "3177256, 6746",
+   "2883810, 5248"
+  ]
+ },
+ "gpu_shared": true
+}
