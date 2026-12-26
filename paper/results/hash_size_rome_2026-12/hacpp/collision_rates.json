@@ -1,0 +1,83 @@
+[
+ {
+  "dataset": "hash_size_rome_2026-12",
+  "scene": "log2_13",
+  "lam": "0.003",
+  "log2": 13,
+  "log2_2D": 15,
+  "voxel_size": 0.0,
+  "n_anchors": 445453,
+  "occupied_L11_cells": 212549,
+  "anchors_per_L11_cell": 2.096,
+  "collision_L11": 99.02,
+  "collision_all_levels": 96.32,
+  "collision_per_level": [
+   1.97,
+   17.53,
+   27.79,
+   40.05,
+   55.04,
+   73.11,
+   84.99,
+   91.88,
+   95.47,
+   97.43,
+   98.47,
+   99.02
+  ]
+ },
+ {
+  "dataset": "hash_size_rome_2026-12",
+  "scene": "log2_15",
+  "lam": "0.003",
+  "log2": 15,
+  "log2_2D": 15,
+  "voxel_size": 0.0,
+  "n_anchors": 456422,
+  "occupied_L11_cells": 218720,
+  "anchors_per_L11_cell": 2.087,
+  "collision_L11": 96.16,
+  "collision_all_levels": 88.76,
+  "collision_per_level": [
+   2.01,
+   1.28,
+   5.94,
+   11.76,
+   20.29,
+   33.51,
+   50.86,
+   68.73,
+   82.09,
+   89.87,
+   93.97,
+   96.16
+  ]
+ },
+ {
+  "dataset": "hash_size_rome_2026-12",
+  "scene": "log2_17",
+  "lam": "0.003",
+  "log2": 17,
+  "log2_2D": 15,
+  "voxel_size": 0.0,
+  "n_anchors": 487729,
+  "occupied_L11_cells": 221518,
+  "anchors_per_L11_cell": 2.202,
+  "collision_L11": 84.23,
+  "collision_all_levels": 68.75,
+  "collision_per_level": [
+   1.32,
+   0.6,
+   0.19,
+   0.01,
+   5.72,
+   11.3,
+   17.95,
+   32.12,
+   44.17,
+   61.61,
+   75.26,
+   84.23
+  ]
+ }
+]

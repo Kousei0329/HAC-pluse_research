@@ -1,0 +1,9 @@
+{"log2": 13, "lam": 0.003, "attempt": 1, "rc": 0, "minutes": 50.17}
+{"log2": 15, "lam": 0.003, "attempt": 1, "rc": 0, "minutes": 51.53}
+{"log2": 17, "lam": 0.003, "attempt": 1, "rc": 0, "minutes": 49.71}
+{"log2": 13, "lam": 0.001, "attempt": 2, "rc": 1, "minutes": 51.43}
+{"log2": 15, "lam": 0.001, "attempt": 1, "rc": 0, "minutes": 48.57}
+{"log2": 17, "lam": 0.001, "attempt": 1, "rc": 1, "minutes": 51.31}
+{"log2": 13, "lam": 0.005, "attempt": 1, "rc": 0, "minutes": 50.44}
+{"log2": 15, "lam": 0.005, "attempt": 1, "rc": 0, "minutes": 51.78}
+{"log2": 17, "lam": 0.005, "attempt": 1, "rc": 0, "minutes": 49.18}

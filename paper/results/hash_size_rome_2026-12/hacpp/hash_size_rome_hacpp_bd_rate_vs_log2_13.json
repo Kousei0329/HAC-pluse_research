@@ -1,0 +1,14 @@
+{
+ "log2_15_vs_log2_13": {
+  "bd_rate_total_pct": 7.89,
+  "psnr_overlap_total_dB": 0.678,
+  "bd_rate_feat_pct": 8.69,
+  "psnr_overlap_feat_dB": 0.678
+ },
+ "log2_17_vs_log2_13": {
+  "bd_rate_total_pct": 28.5,
+  "psnr_overlap_total_dB": 0.483,
+  "bd_rate_feat_pct": 35.76,
+  "psnr_overlap_feat_dB": 0.483
+ }
+}
