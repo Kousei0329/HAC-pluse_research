@@ -1,0 +1,105 @@
+/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/paper/scripts/measure_codec_timing.py --repo carl --model_path /workspace/outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ficus/lambda_0.003 --out_json results/real_encoded_2026-12-26/remote/carl_nf_ficus_0.003.json --repeats 1 --repo_dir /workspace
+
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+find synthetic nerf, use Channel_CTX_fea_tiny
+Loading trained model at iteration 30000
+Found transforms_train.json file, assuming Blender data set!
+Reading Training Transforms
+Reading Test Transforms
+Loading Training Cameras
+Loading Test Cameras
+[quantize_mlps_] fake-quantized 19 weight matrices in Sequential, Channel_CTX_fea_tiny, CausalKNNContext to 8 bits (per-output-channel scale)
+Start encoding ...
+ninja: no work to do.
+[RENO] compress_reno breakdown (s): setup=0.0002, fog=0.0070, prior=0.0062, fcg=0.0056, target=0.0071, pred_head=0.0025, cdf_prep=0.0052, torchac_enc=0.0047, pack_io=0.0002, total=0.0387
+[DEBUG2 conduct_encoding] hash_feats: -0.7280/0.3329 causal_ctx: -0.7111/0.2971 N_anchor=19759
+[DEBUG conduct_encoding] mean: -0.0622/29.0872 scale: 0.4932/8.5788 prob: -0.5201/100.9865 Q_feat: 1.428320/0.286390 min=0.201860 max=1.960329 feat: -0.0770/1.6233 N=987950
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0050/0.0057 offsets_for_cond: -0.0021/0.6125 hash_feats_cond: 0.0024/1.0304 feat_context: 0.2044/1.4238
+encoding time: 1.0340521335601807
+codec time: 0.41298747062683105
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0002, prior=0.0061, fcg=0.0057, target=0.0069, pred_head=0.0023, cdf_prep=0.0051, torchac_dec=0.0076, total=0.0340
+decoding time: 0.9622688293457031
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 1.034736156463623, "dec_wall_s": 0.9626891613006592, "enc_log_s": 1.0341, "dec_log_s": 0.9623, "fps": 425.0464626202101, "psnr": 34.59078126907349, "enc_log_total_MB": 0.4944, "bitstream_bytes": 263126}
+{
+ "enc_wall_s": 1.034736156463623,
+ "dec_wall_s": 0.9626891613006592,
+ "enc_log_s": 1.0341,
+ "dec_log_s": 0.9623,
+ "fps": 425.0464626202101,
+ "psnr": 34.59078126907349,
+ "enc_log_total_MB": 0.4944
+} gpu_shared: True
+
+/workspace/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/workspace/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):
+
+Loading dataset:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading dataset:   0%|          | 0/100 [00:00<?, ?it/s, num=[33m0/100[0m]
+Loading dataset:  10%|█         | 10/100 [00:00<00:02, 30.14it/s, num=[33m10/100[0m]
+Loading dataset:  20%|██        | 20/100 [00:00<00:01, 60.26it/s, num=[33m10/100[0m]
+Loading dataset:  20%|██        | 20/100 [00:00<00:01, 60.26it/s, num=[33m20/100[0m]
+Loading dataset:  30%|███       | 30/100 [00:00<00:01, 44.19it/s, num=[33m20/100[0m]
+Loading dataset:  30%|███       | 30/100 [00:00<00:01, 44.19it/s, num=[33m30/100[0m]
+Loading dataset:  40%|████      | 40/100 [00:00<00:01, 38.49it/s, num=[33m30/100[0m]
+Loading dataset:  40%|████      | 40/100 [00:01<00:01, 38.49it/s, num=[33m40/100[0m]
+Loading dataset:  50%|█████     | 50/100 [00:01<00:01, 35.30it/s, num=[33m40/100[0m]
+Loading dataset:  50%|█████     | 50/100 [00:01<00:01, 35.30it/s, num=[33m50/100[0m]
+Loading dataset:  60%|██████    | 60/100 [00:01<00:01, 34.18it/s, num=[33m50/100[0m]
+Loading dataset:  60%|██████    | 60/100 [00:01<00:01, 34.18it/s, num=[33m60/100[0m]
+Loading dataset:  70%|███████   | 70/100 [00:01<00:00, 33.37it/s, num=[33m60/100[0m]
+Loading dataset:  70%|███████   | 70/100 [00:02<00:00, 33.37it/s, num=[33m70/100[0m]
+Loading dataset:  80%|████████  | 80/100 [00:02<00:00, 32.81it/s, num=[33m70/100[0m]
+Loading dataset:  80%|████████  | 80/100 [00:02<00:00, 32.81it/s, num=[33m80/100[0m]
+Loading dataset:  90%|█████████ | 90/100 [00:02<00:00, 32.41it/s, num=[33m80/100[0m]
+Loading dataset:  90%|█████████ | 90/100 [00:02<00:00, 32.41it/s, num=[33m90/100[0m]
+Loading dataset: 100%|██████████| 100/100 [00:02<00:00, 32.28it/s, num=[33m90/100[0m]
+Loading dataset: 100%|██████████| 100/100 [00:03<00:00, 31.75it/s, num=[33m90/100[0m]
+
+Loading dataset:   0%|          | 0/200 [00:00<?, ?it/s]
+Loading dataset:   0%|          | 0/200 [00:00<?, ?it/s, num=[33m0/200[0m]
+Loading dataset:   5%|▌         | 10/200 [00:00<00:06, 30.60it/s, num=[33m10/200[0m]
+Loading dataset:  10%|█         | 20/200 [00:00<00:02, 61.19it/s, num=[33m10/200[0m]
+Loading dataset:  10%|█         | 20/200 [00:00<00:02, 61.19it/s, num=[33m20/200[0m]
+Loading dataset:  15%|█▌        | 30/200 [00:00<00:03, 44.10it/s, num=[33m20/200[0m]
+Loading dataset:  15%|█▌        | 30/200 [00:00<00:03, 44.10it/s, num=[33m30/200[0m]
+Loading dataset:  20%|██        | 40/200 [00:00<00:04, 38.16it/s, num=[33m30/200[0m]
+Loading dataset:  20%|██        | 40/200 [00:01<00:04, 38.16it/s, num=[33m40/200[0m]
+Loading dataset:  25%|██▌       | 50/200 [00:01<00:04, 35.38it/s, num=[33m40/200[0m]
+Loading dataset:  25%|██▌       | 50/200 [00:01<00:04, 35.38it/s, num=[33m50/200[0m]
+Loading dataset:  30%|███       | 60/200 [00:01<00:04, 34.11it/s, num=[33m50/200[0m]
+Loading dataset:  30%|███       | 60/200 [00:01<00:04, 34.11it/s, num=[33m60/200[0m]
+Loading dataset:  35%|███▌      | 70/200 [00:01<00:03, 33.01it/s, num=[33m60/200[0m]
+Loading dataset:  35%|███▌      | 70/200 [00:02<00:03, 33.01it/s, num=[33m70/200[0m]
+Loading dataset:  40%|████      | 80/200 [00:02<00:03, 32.14it/s, num=[33m70/200[0m]
+Loading dataset:  40%|████      | 80/200 [00:02<00:03, 32.14it/s, num=[33m80/200[0m]
+Loading dataset:  45%|████▌     | 90/200 [00:02<00:03, 31.89it/s, num=[33m80/200[0m]
+Loading dataset:  45%|████▌     | 90/200 [00:02<00:03, 31.89it/s, num=[33m90/200[0m]
+Loading dataset:  50%|█████     | 100/200 [00:02<00:03, 31.81it/s, num=[33m90/200[0m]
+Loading dataset:  50%|█████     | 100/200 [00:03<00:03, 31.81it/s, num=[33m100/200[0m]
+Loading dataset:  55%|█████▌    | 110/200 [00:03<00:02, 31.68it/s, num=[33m100/200[0m]
+Loading dataset:  55%|█████▌    | 110/200 [00:03<00:02, 31.68it/s, num=[33m110/200[0m]
+Loading dataset:  60%|██████    | 120/200 [00:03<00:02, 31.60it/s, num=[33m110/200[0m]
+Loading dataset:  60%|██████    | 120/200 [00:03<00:02, 31.60it/s, num=[33m120/200[0m]
+Loading dataset:  65%|██████▌   | 130/200 [00:03<00:02, 31.54it/s, num=[33m120/200[0m]
+Loading dataset:  65%|██████▌   | 130/200 [00:04<00:02, 31.54it/s, num=[33m130/200[0m]
+Loading dataset:  70%|███████   | 140/200 [00:04<00:01, 31.18it/s, num=[33m130/200[0m]
+Loading dataset:  70%|███████   | 140/200 [00:04<00:01, 31.18it/s, num=[33m140/200[0m]
+Loading dataset:  75%|███████▌  | 150/200 [00:04<00:01, 31.29it/s, num=[33m140/200[0m]
+Loading dataset:  75%|███████▌  | 150/200 [00:04<00:01, 31.29it/s, num=[33m150/200[0m]
+Loading dataset:  80%|████████  | 160/200 [00:04<00:01, 31.16it/s, num=[33m150/200[0m]
+Loading dataset:  80%|████████  | 160/200 [00:05<00:01, 31.16it/s, num=[33m160/200[0m]
+Loading dataset:  85%|████████▌ | 170/200 [00:05<00:00, 31.05it/s, num=[33m160/200[0m]
+Loading dataset:  85%|████████▌ | 170/200 [00:05<00:00, 31.05it/s, num=[33m170/200[0m]
+Loading dataset:  90%|█████████ | 180/200 [00:05<00:00, 31.27it/s, num=[33m170/200[0m]
+Loading dataset:  90%|█████████ | 180/200 [00:05<00:00, 31.27it/s, num=[33m180/200[0m]
+Loading dataset:  95%|█████████▌| 190/200 [00:05<00:00, 31.56it/s, num=[33m180/200[0m]
+Loading dataset:  95%|█████████▌| 190/200 [00:06<00:00, 31.56it/s, num=[33m190/200[0m]
+Loading dataset: 100%|██████████| 200/200 [00:06<00:00, 31.21it/s, num=[33m190/200[0m]
+Loading dataset: 100%|██████████| 200/200 [00:06<00:00, 31.39it/s, num=[33m190/200[0m]

@@ -1,0 +1,42 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.002",
+ "variant": "int8",
+ "n_test_views": 200,
+ "median": {
+  "enc_wall_s": 1.6881024837493896,
+  "dec_wall_s": 2.1694416999816895,
+  "enc_log_s": 1.6873,
+  "dec_log_s": 2.169,
+  "fps": 297.33794887567046,
+  "psnr": 35.17728588104248,
+  "enc_log_total_MB": 0.9896
+ },
+ "runs": [
+  {
+   "enc_wall_s": 1.6881024837493896,
+   "dec_wall_s": 2.1694416999816895,
+   "enc_log_s": 1.6873,
+   "dec_log_s": 2.169,
+   "fps": 297.33794887567046,
+   "psnr": 35.17728588104248,
+   "enc_log_total_MB": 0.9896,
+   "bitstream_bytes": 782389
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 71,
+  "mem_used_MiB": 3687,
+  "other_compute_procs": [
+   "2650005, 3584"
+  ]
+ },
+ "gpu_shared": false
+}

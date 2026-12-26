@@ -1,0 +1,42 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/amsterdam/lambda_0.002",
+ "variant": "int8",
+ "n_test_views": 31,
+ "median": {
+  "enc_wall_s": 22.830729961395264,
+  "dec_wall_s": 38.04565477371216,
+  "enc_log_s": 22.8286,
+  "dec_log_s": 38.0418,
+  "fps": 141.57694095286564,
+  "psnr": 27.303425635060957,
+  "enc_log_total_MB": 17.8869
+ },
+ "runs": [
+  {
+   "enc_wall_s": 22.830729961395264,
+   "dec_wall_s": 38.04565477371216,
+   "enc_log_s": 22.8286,
+   "dec_log_s": 38.0418,
+   "fps": 141.57694095286564,
+   "psnr": 27.303425635060957,
+   "enc_log_total_MB": 17.8869,
+   "bitstream_bytes": 17693963
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 48,
+  "mem_used_MiB": 5179,
+  "other_compute_procs": [
+   "2668386, 5076"
+  ]
+ },
+ "gpu_shared": false
+}

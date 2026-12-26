@@ -1,0 +1,380 @@
+[
+ {
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/db/drjohnson/lambda_0.002",
+  "psnr": 29.7579
+ },
+ {
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/db/drjohnson/lambda_0.003",
+  "psnr": 29.7412
+ },
+ {
+  "dataset": "db",
+  "scene": "drjohnson",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/db/drjohnson/lambda_0.004",
+  "psnr": 29.5382
+ },
+ {
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/db/playroom/lambda_0.002",
+  "psnr": 30.9272
+ },
+ {
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/db/playroom/lambda_0.003",
+  "psnr": 30.6523
+ },
+ {
+  "dataset": "db",
+  "scene": "playroom",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/db/playroom/lambda_0.004",
+  "psnr": 30.7225
+ },
+ {
+  "dataset": "nf",
+  "scene": "chair",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/chair/lambda_0.002",
+  "psnr": 34.4627
+ },
+ {
+  "dataset": "nf",
+  "scene": "chair",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/chair/lambda_0.003",
+  "psnr": 33.6898
+ },
+ {
+  "dataset": "nf",
+  "scene": "chair",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/chair/lambda_0.004",
+  "psnr": 32.8441
+ },
+ {
+  "dataset": "nf",
+  "scene": "drums",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/drums/lambda_0.002",
+  "psnr": 26.2719
+ },
+ {
+  "dataset": "nf",
+  "scene": "drums",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/drums/lambda_0.003",
+  "psnr": 26.2021
+ },
+ {
+  "dataset": "nf",
+  "scene": "drums",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/drums/lambda_0.004",
+  "psnr": 26.0144
+ },
+ {
+  "dataset": "nf",
+  "scene": "ficus",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ficus/lambda_0.002",
+  "psnr": 35.2103
+ },
+ {
+  "dataset": "nf",
+  "scene": "ficus",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ficus/lambda_0.003",
+  "psnr": 34.5924
+ },
+ {
+  "dataset": "nf",
+  "scene": "ficus",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ficus/lambda_0.004",
+  "psnr": 34.3999
+ },
+ {
+  "dataset": "nf",
+  "scene": "hotdog",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/hotdog/lambda_0.002",
+  "psnr": 36.9076
+ },
+ {
+  "dataset": "nf",
+  "scene": "hotdog",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/hotdog/lambda_0.003",
+  "psnr": 36.1863
+ },
+ {
+  "dataset": "nf",
+  "scene": "hotdog",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/hotdog/lambda_0.004",
+  "psnr": 35.6381
+ },
+ {
+  "dataset": "nf",
+  "scene": "lego",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.002",
+  "psnr": 35.1982
+ },
+ {
+  "dataset": "nf",
+  "scene": "lego",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.003",
+  "psnr": 34.6245
+ },
+ {
+  "dataset": "nf",
+  "scene": "lego",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/lego/lambda_0.004",
+  "psnr": 33.934
+ },
+ {
+  "dataset": "nf",
+  "scene": "materials",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/materials/lambda_0.002",
+  "psnr": 30.2938
+ },
+ {
+  "dataset": "nf",
+  "scene": "materials",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/materials/lambda_0.003",
+  "psnr": 30.1228
+ },
+ {
+  "dataset": "nf",
+  "scene": "materials",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/materials/lambda_0.004",
+  "psnr": 29.8712
+ },
+ {
+  "dataset": "nf",
+  "scene": "ship",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ship/lambda_0.002",
+  "psnr": 29.9841
+ },
+ {
+  "dataset": "nf",
+  "scene": "ship",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ship/lambda_0.003",
+  "psnr": 30.641
+ },
+ {
+  "dataset": "nf",
+  "scene": "ship",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ship/lambda_0.004",
+  "psnr": 29.3424
+ },
+ {
+  "dataset": "nf",
+  "scene": "mic",
+  "lam": "0.002",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/mic/lambda_0.002",
+  "psnr": 35.5247
+ },
+ {
+  "dataset": "nf",
+  "scene": "mic",
+  "lam": "0.003",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/mic/lambda_0.003",
+  "psnr": 34.648
+ },
+ {
+  "dataset": "nf",
+  "scene": "mic",
+  "lam": "0.004",
+  "dir": "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/mic/lambda_0.004",
+  "psnr": 34.1315
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "amsterdam",
+  "lam": "0.002",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/amsterdam/lambda_0.002",
+  "psnr": 27.3179,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "amsterdam",
+  "lam": "0.003",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/amsterdam/lambda_0.003",
+  "psnr": 27.0972,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "bilbao",
+  "lam": "0.002",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/bilbao/lambda_0.002",
+  "psnr": 28.1633,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "bilbao",
+  "lam": "0.003",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/bilbao/lambda_0.003",
+  "psnr": 28.1756,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "hollywood",
+  "lam": "0.002",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/hollywood/lambda_0.002",
+  "psnr": 24.8561,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "hollywood",
+  "lam": "0.003",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/hollywood/lambda_0.003",
+  "psnr": 24.6405,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "pompidou",
+  "lam": "0.002",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/pompidou/lambda_0.002",
+  "psnr": 25.8544,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "pompidou",
+  "lam": "0.003",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/pompidou/lambda_0.003",
+  "psnr": 25.6098,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "quebec",
+  "lam": "0.002",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/quebec/lambda_0.002",
+  "psnr": 30.2861,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "quebec",
+  "lam": "0.003",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/quebec/lambda_0.003",
+  "psnr": 30.0011,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "rome",
+  "lam": "0.002",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/rome/lambda_0.002",
+  "psnr": 26.7366,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "rome",
+  "lam": "0.003",
+  "dir": "hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/rome/lambda_0.003",
+  "psnr": 26.4557,
+  "old_code": true,
+  "extra": [
+   "--causal_knn_hidden_mult",
+   "8",
+   "--mlp_grid_hidden_mult",
+   "8"
+  ]
+ }
+]

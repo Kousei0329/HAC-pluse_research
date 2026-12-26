@@ -1,0 +1,42 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/hotdog/lambda_0.004",
+ "variant": "int8",
+ "n_test_views": 200,
+ "median": {
+  "enc_wall_s": 0.7935631275177002,
+  "dec_wall_s": 0.5554995536804199,
+  "enc_log_s": 0.7929,
+  "dec_log_s": 0.5551,
+  "fps": 469.7438171220104,
+  "psnr": 35.61739624977112,
+  "enc_log_total_MB": 0.3739
+ },
+ "runs": [
+  {
+   "enc_wall_s": 0.7935631275177002,
+   "dec_wall_s": 0.5554995536804199,
+   "enc_log_s": 0.7929,
+   "dec_log_s": 0.5551,
+   "fps": 469.7438171220104,
+   "psnr": 35.61739624977112,
+   "enc_log_total_MB": 0.3739,
+   "bitstream_bytes": 136714
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 3559,
+  "other_compute_procs": [
+   "2649427, 3456"
+  ]
+ },
+ "gpu_shared": false
+}

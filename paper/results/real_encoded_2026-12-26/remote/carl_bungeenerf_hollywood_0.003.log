@@ -1,0 +1,168 @@
+/opt/conda/envs/HAC_env_pytorch2/bin/python /workspace/paper/scripts/measure_codec_timing.py --repo carl --model_path /workspace/hac_outputs/experiments/mipnerf_bungeenerf_lowhigh_reno_fp16_2026-09-19_10-51-33/bungeenerf/hollywood/lambda_0.003 --out_json results/real_encoded_2026-12-26/remote/carl_bungeenerf_hollywood_0.003.json --repeats 1 --repo_dir /root/.claude/projects/-root/91039a28-ccc8-44a4-9fd7-f75cf057b2d9/scratchpad/hacplus_oldcode_f0610df_parent --causal_knn_hidden_mult 8 --mlp_grid_hidden_mult 8
+
+Warning: mamba-ssm not installed. Install with: pip install mamba-ssm
+hash_params: True 4 13 (18, 24, 33, 44, 59, 80, 108, 148, 201, 275, 376, 514) 15 (130, 258, 514, 1026) True False False plane_fusion= concat use_level_gate= True
+encoding_param_num=1766674, size=0.21060395240783691MB.
+Loading trained model at iteration 30000
+
+Reading camera 1/125
+Reading camera 2/125
+Reading camera 3/125
+Reading camera 4/125
+Reading camera 5/125
+Reading camera 6/125
+Reading camera 7/125
+Reading camera 8/125
+Reading camera 9/125
+Reading camera 10/125
+Reading camera 11/125
+Reading camera 12/125
+Reading camera 13/125
+Reading camera 14/125
+Reading camera 15/125
+Reading camera 16/125
+Reading camera 17/125
+Reading camera 18/125
+Reading camera 19/125
+Reading camera 20/125
+Reading camera 21/125
+Reading camera 22/125
+Reading camera 23/125
+Reading camera 24/125
+Reading camera 25/125
+Reading camera 26/125
+Reading camera 27/125
+Reading camera 28/125
+Reading camera 29/125
+Reading camera 30/125
+Reading camera 31/125
+Reading camera 32/125
+Reading camera 33/125
+Reading camera 34/125
+Reading camera 35/125
+Reading camera 36/125
+Reading camera 37/125
+Reading camera 38/125
+Reading camera 39/125
+Reading camera 40/125
+Reading camera 41/125
+Reading camera 42/125
+Reading camera 43/125
+Reading camera 44/125
+Reading camera 45/125
+Reading camera 46/125
+Reading camera 47/125
+Reading camera 48/125
+Reading camera 49/125
+Reading camera 50/125
+Reading camera 51/125
+Reading camera 52/125
+Reading camera 53/125
+Reading camera 54/125
+Reading camera 55/125
+Reading camera 56/125
+Reading camera 57/125
+Reading camera 58/125
+Reading camera 59/125
+Reading camera 60/125
+Reading camera 61/125
+Reading camera 62/125
+Reading camera 63/125
+Reading camera 64/125
+Reading camera 65/125
+Reading camera 66/125
+Reading camera 67/125
+Reading camera 68/125
+Reading camera 69/125
+Reading camera 70/125
+Reading camera 71/125
+Reading camera 72/125
+Reading camera 73/125
+Reading camera 74/125
+Reading camera 75/125
+Reading camera 76/125
+Reading camera 77/125
+Reading camera 78/125
+Reading camera 79/125
+Reading camera 80/125
+Reading camera 81/125
+Reading camera 82/125
+Reading camera 83/125
+Reading camera 84/125
+Reading camera 85/125
+Reading camera 86/125
+Reading camera 87/125
+Reading camera 88/125
+Reading camera 89/125
+Reading camera 90/125
+Reading camera 91/125
+Reading camera 92/125
+Reading camera 93/125
+Reading camera 94/125
+Reading camera 95/125
+Reading camera 96/125
+Reading camera 97/125
+Reading camera 98/125
+Reading camera 99/125
+Reading camera 100/125
+Reading camera 101/125
+Reading camera 102/125
+Reading camera 103/125
+Reading camera 104/125
+Reading camera 105/125
+Reading camera 106/125
+Reading camera 107/125
+Reading camera 108/125
+Reading camera 109/125
+Reading camera 110/125
+Reading camera 111/125
+Reading camera 112/125
+Reading camera 113/125
+Reading camera 114/125
+Reading camera 115/125
+Reading camera 116/125
+Reading camera 117/125
+Reading camera 118/125
+Reading camera 119/125
+Reading camera 120/125
+Reading camera 121/125
+Reading camera 122/125
+Reading camera 123/125
+Reading camera 124/125
+Reading camera 125/125
+using lod, using eval
+test_cam_infos: 31
+start fetching data from ply file
+Loading Training Cameras
+[ INFO ] Encountered quite large input images (>1.6K pixels width), rescaling to 1.6K.
+ If this is not desired, please explicitly specify '--resolution/-r' as 1
+Loading Test Cameras
+[quantize_mlps_] fake-quantized 22 weight matrices in Sequential, Channel_CTX_fea, CausalKNNContext to 8 bits (per-output-channel scale)
+Start encoding ...
+ninja: no work to do.
+[RENO] compress_reno breakdown (s): setup=0.0003, fog=0.0197, prior=0.0674, fcg=0.0362, target=0.0784, pred_head=0.0289, cdf_prep=0.1147, torchac_enc=0.1698, pack_io=0.0007, total=0.5160
+[DEBUG2 conduct_encoding] hash_feats: -0.3051/0.5917 causal_ctx: -0.3041/0.5155 N_anchor=369462
+[DEBUG conduct_encoding] mean: 0.0337/0.2366 scale: 0.1245/0.2141 prob: -0.0154/0.1950 Q_feat: 0.627516/0.326485 min=0.045783 max=1.903032 feat: -0.0119/1.5183 N=18473100
+[DEBUG2 conduct_encoding] scaling_for_cond: 0.0078/0.0135 offsets_for_cond: 0.0219/1.0144 hash_feats_cond: 0.0075/1.0541 feat_context: -0.1341/1.2870
+encoding time: 14.738437175750732
+codec time: 12.874788761138916
+Start decoding ...
+[RENO] decompress_reno breakdown (s): header_io=0.0003, prior=0.0672, fcg=0.0370, target=0.0782, pred_head=0.0286, cdf_prep=0.0934, torchac_dec=0.2332, total=0.5379
+decoding time: 22.913909196853638
+Start replacing parameters with decoded ones...
+Parameters are successfully replaced by decoded ones!
+{"enc_wall_s": 14.74022126197815, "dec_wall_s": 22.91495966911316, "enc_log_s": 14.7384, "dec_log_s": 22.9139, "fps": 211.46343326850246, "psnr": 24.632023534467145, "enc_log_total_MB": 12.0985, "bitstream_bytes": 11624449}
+{
+ "enc_wall_s": 14.74022126197815,
+ "dec_wall_s": 22.91495966911316,
+ "enc_log_s": 14.7384,
+ "dec_log_s": 22.9139,
+ "fps": 211.46343326850246,
+ "psnr": 24.632023534467145,
+ "enc_log_total_MB": 12.0985
+} gpu_shared: False
+
+/root/.claude/projects/-root/91039a28-ccc8-44a4-9fd7-f75cf057b2d9/scratchpad/hacplus_oldcode_f0610df_parent/utils/encodings.py:205: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, inputs, embeddings, offsets_list, resolutions_list, calc_grad_inputs=False, min_level_id=None, n_levels_calc=1, binary_vxl=None, PV=0):
+/root/.claude/projects/-root/91039a28-ccc8-44a4-9fd7-f75cf057b2d9/scratchpad/hacplus_oldcode_f0610df_parent/utils/encodings.py:283: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad):

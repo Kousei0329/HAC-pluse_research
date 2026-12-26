@@ -1,0 +1,42 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/ship/lambda_0.003",
+ "variant": "int8",
+ "n_test_views": 200,
+ "median": {
+  "enc_wall_s": 2.070131301879883,
+  "dec_wall_s": 3.5879220962524414,
+  "enc_log_s": 2.0693,
+  "dec_log_s": 3.5874,
+  "fps": 262.011398718405,
+  "psnr": 30.64057321548462,
+  "enc_log_total_MB": 1.041
+ },
+ "runs": [
+  {
+   "enc_wall_s": 2.070131301879883,
+   "dec_wall_s": 3.5879220962524414,
+   "enc_log_s": 2.0693,
+   "dec_log_s": 3.5874,
+   "fps": 262.011398718405,
+   "psnr": 30.64057321548462,
+   "enc_log_total_MB": 1.041,
+   "bitstream_bytes": 836227
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 82,
+  "mem_used_MiB": 3723,
+  "other_compute_procs": [
+   "2653485, 3620"
+  ]
+ },
+ "gpu_shared": false
+}

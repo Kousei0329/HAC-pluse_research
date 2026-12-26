@@ -1,0 +1,42 @@
+{
+ "repo": "carl",
+ "model_path": "/workspace/outputs/experiments/carl_full_mid3_4scenes/db/playroom/lambda_0.002",
+ "variant": "int8",
+ "n_test_views": 29,
+ "median": {
+  "enc_wall_s": 4.739142417907715,
+  "dec_wall_s": 7.182025194168091,
+  "enc_log_s": 4.7381,
+  "dec_log_s": 7.1784,
+  "fps": 249.39868788773708,
+  "psnr": 30.923319783704034,
+  "enc_log_total_MB": 3.1648
+ },
+ "runs": [
+  {
+   "enc_wall_s": 4.739142417907715,
+   "dec_wall_s": 7.182025194168091,
+   "enc_log_s": 4.7381,
+   "dec_log_s": 7.1784,
+   "fps": 249.39868788773708,
+   "psnr": 30.923319783704034,
+   "enc_log_total_MB": 3.1648,
+   "bitstream_bytes": 2852451
+  }
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 95,
+  "other_compute_procs": []
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "util_pct": 0,
+  "mem_used_MiB": 4227,
+  "other_compute_procs": [
+   "2643341, 4124"
+  ]
+ },
+ "gpu_shared": false
+}
