@@ -1,0 +1,262 @@
+[
+ {
+  "dataset": "bungeenerf",
+  "scene": "amsterdam",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/amsterdam/lambda_0.001",
+  "psnr": 27.496441748834425,
+  "paper_size_MB": 23.9375,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "amsterdam",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/amsterdam/lambda_0.005",
+  "psnr": 26.576337937385805,
+  "paper_size_MB": 9.48,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "bilbao",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/bilbao/lambda_0.001",
+  "psnr": 28.33993124192761,
+  "paper_size_MB": 17.9434,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "bilbao",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/bilbao/lambda_0.005",
+  "psnr": 27.695216640349358,
+  "paper_size_MB": 7.2349,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "hollywood",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/hollywood/lambda_0.001",
+  "psnr": 24.930403678647934,
+  "paper_size_MB": 18.7148,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "hollywood",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/hollywood/lambda_0.005",
+  "psnr": 24.066531519736014,
+  "paper_size_MB": 8.0301,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "pompidou",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/pompidou/lambda_0.001",
+  "psnr": 25.864573817099295,
+  "paper_size_MB": 20.7611,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "pompidou",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/pompidou/lambda_0.005",
+  "psnr": 25.296728810956402,
+  "paper_size_MB": 8.6091,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "quebec",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/quebec/lambda_0.001",
+  "psnr": 30.512951327908425,
+  "paper_size_MB": 15.939,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "quebec",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/quebec/lambda_0.005",
+  "psnr": 29.482901542417466,
+  "paper_size_MB": 6.977,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "rome",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/rome/lambda_0.001",
+  "psnr": 26.960064303490423,
+  "paper_size_MB": 20.2833,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "bungeenerf",
+  "scene": "rome",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/bungeenerf/rome/lambda_0.005",
+  "psnr": 25.652525009647494,
+  "paper_size_MB": 8.7518,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "bicycle",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/bicycle/lambda_0.001",
+  "psnr": 25.12300964355469,
+  "paper_size_MB": 21.7497,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "bicycle",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/bicycle/lambda_0.005",
+  "psnr": 25.012132110595704,
+  "paper_size_MB": 8.361,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "bonsai",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/bonsai/lambda_0.001",
+  "psnr": 33.38831984030234,
+  "paper_size_MB": 8.3149,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "bonsai",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/bonsai/lambda_0.005",
+  "psnr": 32.47401484927616,
+  "paper_size_MB": 3.9764,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "counter",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/counter/lambda_0.001",
+  "psnr": 29.869879277547202,
+  "paper_size_MB": 7.5026,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "counter",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/counter/lambda_0.005",
+  "psnr": 29.254777590433758,
+  "paper_size_MB": 3.6222,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "garden",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/garden/lambda_0.001",
+  "psnr": 27.557829697926838,
+  "paper_size_MB": 21.5267,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "garden",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/garden/lambda_0.005",
+  "psnr": 26.955222209294636,
+  "paper_size_MB": 9.1784,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "kitchen",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/kitchen/lambda_0.001",
+  "psnr": 31.836550303867885,
+  "paper_size_MB": 8.6149,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "kitchen",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/kitchen/lambda_0.005",
+  "psnr": 30.976790945870537,
+  "paper_size_MB": 4.1543,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "room",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/room/lambda_0.001",
+  "psnr": 32.145401196602066,
+  "paper_size_MB": 5.138,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "room",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/room/lambda_0.005",
+  "psnr": 31.521649091671673,
+  "paper_size_MB": 2.2923,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "stump",
+  "lam": 0.001,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/stump/lambda_0.001",
+  "psnr": 26.837297201156616,
+  "paper_size_MB": 14.2093,
+  "repo": "carl",
+  "old_code": true
+ },
+ {
+  "dataset": "mipnerf360",
+  "scene": "stump",
+  "lam": 0.005,
+  "dir": "hac_outputs/experiments/shrunk_causalknn_bungee_mip360_2026-10-15_07-09-07/mipnerf360/stump/lambda_0.005",
+  "psnr": 26.644896030426025,
+  "paper_size_MB": 5.7025,
+  "repo": "carl",
+  "old_code": true
+ }
+]
