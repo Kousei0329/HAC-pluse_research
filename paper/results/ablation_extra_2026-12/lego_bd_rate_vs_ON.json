@@ -1,27 +1,27 @@
 {
  "levelgate_OFF": {
-  "bd_rate_pct": -1.58,
-  "psnr_overlap_dB": 2.318,
+  "bd_rate_pct": -1.15,
+  "psnr_overlap_dB": 2.292,
   "note": null
  },
  "causal_knn_OFF": {
-  "bd_rate_pct": 4.29,
-  "psnr_overlap_dB": 2.426,
+  "bd_rate_pct": 5.23,
+  "psnr_overlap_dB": 2.352,
   "note": null
  },
  "context_OFF": {
-  "bd_rate_pct": 5.16,
-  "psnr_overlap_dB": 2.432,
+  "bd_rate_pct": 6.15,
+  "psnr_overlap_dB": 2.388,
   "note": null
  },
  "anchor_cond_norm_OFF": {
-  "bd_rate_pct": 1.11,
-  "psnr_overlap_dB": 2.43,
+  "bd_rate_pct": 1.89,
+  "psnr_overlap_dB": 2.356,
   "note": null
  },
  "reno_OFF": {
-  "bd_rate_pct": 2.46,
-  "psnr_overlap_dB": 2.361,
+  "bd_rate_pct": 3.14,
+  "psnr_overlap_dB": 2.335,
   "note": null
  }
 }

@@ -1,13 +1,12 @@
 """Regenerates figures/fig_ablation_garden.pdf: RD curves of the garden
-(Mip-NeRF 360) component ablation (all 5 component-OFF configs, 5 lambdas,
-INT8, transmission size). ON is plotted as a single marker (only lambda=0.003
-was trained for ON on garden before this ablation batch started -- see
-command_comparison_precheck.md) since a 5-point ON curve is not available and
-BD-Rate vs ON is therefore not computable for garden (see
-garden_bd_rate_vs_ON.json); the legend shows a size delta at the one
-overlapping lambda (0.003) instead of a BD-Rate percentage.
+(Mip-NeRF 360) component ablation (ON vs each of the 5 component-OFF configs,
+5 lambdas, INT8, transmission size). ON was retrained at all 5 lambdas
+(2026-12) using the same train_cmd()/eval_cmd_noacn_int8() pipeline as the OFF
+configs -- see command_comparison_precheck_ON_retrain.md -- so BD-Rate vs ON
+is now computable for garden, same as lego.
 
 Data: paper/results/ablation_extra_2026-12/garden_ablation_raw_metrics.json
+BD-Rate values in the legend: paper/results/ablation_extra_2026-12/garden_bd_rate_vs_ON.json
 """
 import json
 from pathlib import Path
@@ -19,11 +18,10 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results" / "ablation_extra_2026-12"
 raw = json.loads((RES / "garden_ablation_raw_metrics.json").read_text())
-
-ON_LAMBDA = 0.003
-on_pt = next(p for p in raw["ON"] if p["lambda"] == ON_LAMBDA)
+bd = json.loads((RES / "garden_bd_rate_vs_ON.json").read_text())
 
 SERIES = [
+    ("ON", "ON (full model)", "#f47230", "o", "-"),
     ("causal_knn_OFF", "causal_knn OFF", "#257de0", "s", "--"),
     ("anchor_cond_norm_OFF", "AnchorCondNorm OFF", "#00b894", "^", "--"),
     ("context_OFF", "causal_knn + AnchorCondNorm OFF", "#8a5cd1", "D", "--"),
@@ -33,20 +31,14 @@ SERIES = [
 
 plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42, "ps.fonttype": 42})
 fig, ax = plt.subplots(figsize=(3.45, 2.6))
-
 for key, name, color, marker, ls in SERIES:
     pts = sorted(raw[key], key=lambda p: p["transmission_MB"])
-    at_on_lambda = next(p for p in pts if p["lambda"] == ON_LAMBDA)
-    delta_pct = (at_on_lambda["transmission_MB"] / on_pt["transmission_MB"] - 1) * 100
     x = [p["transmission_MB"] for p in pts]
     y = [p["psnr"] for p in pts]
-    label = f"{name} ({delta_pct:+.1f}% @ $\\lambda$=0.003)"
+    label = name if key == "ON" else f"{name} ({bd[key]['bd_rate_pct']:+.1f}%)"
     ax.plot(x, y, ls, color=color, marker=marker, markersize=4.5, linewidth=1.4,
-            markeredgecolor="white", markeredgewidth=0.6, label=label, zorder=3)
-
-ax.plot([on_pt["transmission_MB"]], [on_pt["psnr"]], "o", color="#f47230",
-        markersize=7, markeredgecolor="white", markeredgewidth=0.8,
-        label=f"ON (full model, $\\lambda$=0.003 only)", zorder=5)
+            markeredgecolor="white", markeredgewidth=0.6, label=label,
+            zorder=5 if key == "ON" else 3)
 
 ax.set_xscale("log")
 ax.set_xlabel("Transmission size (MB, log scale)")
@@ -54,9 +46,8 @@ ax.set_ylabel("PSNR (dB)")
 ax.grid(True, color="#e3e3e3", linewidth=0.5)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
-ax.legend(fontsize=5.2, loc="lower left", frameon=False,
-          title="(size delta vs ON @ $\\lambda$=0.003)", title_fontsize=5.2,
-          alignment="left", handlelength=2.6, borderaxespad=0.2)
+ax.legend(fontsize=5.2, loc="lower right", frameon=False, title="(BD-Rate vs ON)",
+          title_fontsize=5.2, alignment="left", handlelength=2.6, borderaxespad=0.2)
 ax.set_title("garden (Mip-NeRF 360) ablation", fontsize=8)
 fig.tight_layout(pad=0.3)
 out = ROOT / "figures" / "fig_ablation_garden.pdf"

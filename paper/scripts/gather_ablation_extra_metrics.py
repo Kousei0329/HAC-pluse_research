@@ -39,9 +39,9 @@ CONFIGS = ["levelgate_OFF", "causal_knn_OFF", "context_OFF", "anchor_cond_norm_O
 
 SCENES = {
     "garden": dict(ds="mipnerf360", scene="garden",
-                   on_dir=os.path.join(REPO, "outputs/experiments/carl_retrain_bungee_mip360_2026-12/mipnerf360/garden")),
+                   on_dir=os.path.join(REPO, "outputs/experiments/ablation_extra_2026-12/mipnerf360/garden/ON")),
     "lego": dict(ds="nerf_synthetic", scene="lego",
-                 on_dir=os.path.join(REPO, "outputs/experiments/carl_full_mid3_4scenes/nerf_synthetic/lego")),
+                 on_dir=os.path.join(REPO, "outputs/experiments/ablation_extra_2026-12/nerf_synthetic/lego/ON")),
 }
 
 

@@ -1,0 +1,3 @@
+{"dataset": "mipnerf360", "scene": "garden", "config": "ON", "lam": 0.003, "train_min": 201.61, "eval_min": 0.88}
+{"dataset": "mipnerf360", "scene": "garden", "config": "ON", "lam": 0.001, "train_min": 215.26, "eval_min": 0.89}
+{"dataset": "mipnerf360", "scene": "garden", "config": "ON", "lam": 0.005, "train_min": 190.51, "eval_min": 0.89}

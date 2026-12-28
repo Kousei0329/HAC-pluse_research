@@ -1,0 +1,7 @@
+{"dataset": "nerf_synthetic", "scene": "lego", "config": "ON", "lam": 0.003, "train_min": 45.06, "eval_min": 0.79}
+{"dataset": "nerf_synthetic", "scene": "lego", "config": "ON", "lam": 0.001, "train_min": 37.3, "eval_min": 0.44}
+{"dataset": "nerf_synthetic", "scene": "lego", "config": "ON", "lam": 0.005, "train_min": 34.48, "eval_min": 0.43}
+{"dataset": "nerf_synthetic", "scene": "lego", "config": "ON", "lam": 0.002, "train_min": 36.45, "eval_min": 0.44}
+{"dataset": "nerf_synthetic", "scene": "lego", "config": "ON", "lam": 0.004, "train_min": 36.2, "eval_min": 0.43}
+{"dataset": "mipnerf360", "scene": "garden", "config": "ON", "lam": 0.002, "train_min": 204.85, "eval_min": 0.89}
+{"dataset": "mipnerf360", "scene": "garden", "config": "ON", "lam": 0.004, "train_min": 187.65, "eval_min": 0.86}
