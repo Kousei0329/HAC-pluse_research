@@ -1,0 +1,42 @@
+{
+ "causal_knn_OFF": {
+  "bd_rate_pct": 16.8,
+  "psnr_overlap_dB_for_bd_rate": 0.58,
+  "bd_psnr_dB": -0.1034,
+  "psnr_overlap_dB_for_bd_psnr": 0.93,
+  "n_on_points": 5,
+  "n_test_points": 5
+ },
+ "anchor_cond_norm_OFF": {
+  "bd_rate_pct": 2.54,
+  "psnr_overlap_dB_for_bd_rate": 0.499,
+  "bd_psnr_dB": -0.0165,
+  "psnr_overlap_dB_for_bd_psnr": 0.891,
+  "n_on_points": 5,
+  "n_test_points": 5
+ },
+ "context_OFF": {
+  "bd_rate_pct": 6.72,
+  "psnr_overlap_dB_for_bd_rate": 0.593,
+  "bd_psnr_dB": -0.0836,
+  "psnr_overlap_dB_for_bd_psnr": 0.616,
+  "n_on_points": 5,
+  "n_test_points": 5
+ },
+ "levelgate_OFF": {
+  "bd_rate_pct": 21.95,
+  "psnr_overlap_dB_for_bd_rate": 0.504,
+  "bd_psnr_dB": -0.1435,
+  "psnr_overlap_dB_for_bd_psnr": 0.542,
+  "n_on_points": 5,
+  "n_test_points": 5
+ },
+ "reno_OFF": {
+  "bd_rate_pct": -0.5,
+  "psnr_overlap_dB_for_bd_rate": 0.577,
+  "bd_psnr_dB": 0.0085,
+  "psnr_overlap_dB_for_bd_psnr": 0.882,
+  "n_on_points": 5,
+  "n_test_points": 5
+ }
+}

@@ -1,0 +1,15 @@
+{"config": "ON", "lam": 0.003, "train_min": 159.8, "eval_min": 0.26}
+{"config": "ON", "lam": 0.001, "train_min": 172.19, "eval_min": 0.27}
+{"config": "ON", "lam": 0.005, "train_min": 149.03, "eval_min": 0.26}
+{"config": "ON", "lam": 0.002, "train_min": 165.08, "eval_min": 0.27}
+{"config": "ON", "lam": 0.004, "train_min": 155.89, "eval_min": 0.27}
+{"config": "levelgate_OFF", "lam": 0.003, "train_min": 164.08, "eval_min": 0.27}
+{"config": "levelgate_OFF", "lam": 0.001, "train_min": 176.53, "eval_min": 0.27}
+{"config": "levelgate_OFF", "lam": 0.005, "train_min": 151.84, "eval_min": 0.27}
+{"config": "levelgate_OFF", "lam": 0.002, "train_min": 170.0, "eval_min": 0.27}
+{"config": "levelgate_OFF", "lam": 0.004, "train_min": 157.2, "eval_min": 0.26}
+{"config": "causal_knn_OFF", "lam": 0.003, "train_min": 76.25, "eval_min": 0.26}
+{"config": "causal_knn_OFF", "lam": 0.001, "train_min": 78.02, "eval_min": 0.27}
+{"config": "causal_knn_OFF", "lam": 0.005, "train_min": 75.25, "eval_min": 0.26}
+{"config": "causal_knn_OFF", "lam": 0.002, "train_min": 78.91, "eval_min": 0.29}
+{"config": "causal_knn_OFF", "lam": 0.004, "train_min": 79.15, "eval_min": 0.27}

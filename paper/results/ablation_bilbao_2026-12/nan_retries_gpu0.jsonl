@@ -1,0 +1,13 @@
+{"config": "ON", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/ON/lambda_0.003", "killed_early": true}
+{"config": "levelgate_OFF", "lam": 0.001, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/levelgate_OFF/lambda_0.001", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.003", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.003, "attempt": 2, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.003", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.003, "attempt": 3, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.003", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.001, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.001", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.001, "attempt": 2, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.001", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.005, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.005", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.005, "attempt": 2, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.005", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.005, "attempt": 3, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.005", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.002, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.002", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.002, "attempt": 2, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.002", "killed_early": true}
+{"config": "causal_knn_OFF", "lam": 0.004, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/causal_knn_OFF/lambda_0.004", "killed_early": true}

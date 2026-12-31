@@ -1,0 +1,15 @@
+{"config": "anchor_cond_norm_OFF", "lam": 0.003, "train_min": 155.84, "eval_min": 0.27}
+{"config": "anchor_cond_norm_OFF", "lam": 0.001, "train_min": 170.16, "eval_min": 0.28}
+{"config": "anchor_cond_norm_OFF", "lam": 0.005, "train_min": 149.78, "eval_min": 0.27}
+{"config": "anchor_cond_norm_OFF", "lam": 0.002, "train_min": 163.23, "eval_min": 0.27}
+{"config": "anchor_cond_norm_OFF", "lam": 0.004, "train_min": 153.05, "eval_min": 0.27}
+{"config": "reno_OFF", "lam": 0.003, "train_min": 159.66, "eval_min": 0.25}
+{"config": "reno_OFF", "lam": 0.001, "train_min": 169.19, "eval_min": 0.26}
+{"config": "reno_OFF", "lam": 0.005, "train_min": 148.0, "eval_min": null, "note": "train crashed in post-train render_sets (CUDA illegal memory access) after checkpoint+bitstream already saved; eval rerun manually, train_min from original attempt, eval rerun separately"}
+{"config": "reno_OFF", "lam": 0.002, "train_min": 164.41, "eval_min": 0.26}
+{"config": "reno_OFF", "lam": 0.004, "train_min": 154.16, "eval_min": 0.25}
+{"config": "context_OFF", "lam": 0.003, "train_min": 76.25, "eval_min": 0.27}
+{"config": "context_OFF", "lam": 0.001, "train_min": 78.06, "eval_min": 0.27}
+{"config": "context_OFF", "lam": 0.005, "train_min": 75.23, "eval_min": 0.26}
+{"config": "context_OFF", "lam": 0.002, "train_min": 77.35, "eval_min": 0.27}
+{"config": "context_OFF", "lam": 0.004, "train_min": 75.69, "eval_min": 0.27}

@@ -1,0 +1,6 @@
+{"config": "anchor_cond_norm_OFF", "lam": 0.003, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/anchor_cond_norm_OFF/lambda_0.003", "killed_early": true}
+{"config": "anchor_cond_norm_OFF", "lam": 0.005, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/anchor_cond_norm_OFF/lambda_0.005", "killed_early": true}
+{"config": "reno_OFF", "lam": 0.004, "attempt": 1, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/reno_OFF/lambda_0.004", "killed_early": true}
+{"config": "reno_OFF", "lam": 0.004, "attempt": 2, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/reno_OFF/lambda_0.004", "killed_early": true}
+{"config": "reno_OFF", "lam": 0.004, "attempt": 3, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/reno_OFF/lambda_0.004", "killed_early": true}
+{"config": "reno_OFF", "lam": 0.004, "attempt": 4, "out_dir": "outputs/experiments/ablation_bilbao_2026-12/reno_OFF/lambda_0.004", "killed_early": true}
